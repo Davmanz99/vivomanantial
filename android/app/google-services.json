@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "796125528946",
+    "project_id": "vivo-manantial",
+    "storage_bucket": "vivo-manantial.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:796125528946:android:c933d2a191f0f953e593eb",
+        "android_client_info": {
+          "package_name": "com.example.vivo_manantial"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4DSIvNUW8i-LNE1sTcUkra_2Wzn861Fo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
