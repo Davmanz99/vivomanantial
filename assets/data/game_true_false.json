@@ -1,0 +1,338 @@
+[
+  {
+    "id": "vf01",
+    "statement": "Jesús nació en Nazaret.",
+    "isTrue": false,
+    "explanation": "Nació en Belén de Judea; Nazaret fue la aldea donde creció.",
+    "reference": "Mateo 2:1"
+  },
+  {
+    "id": "vf02",
+    "statement": "La primera ave que Noé envió desde el arca fue un cuervo.",
+    "isTrue": true,
+    "explanation": "Envió un cuervo, y después la paloma que volvió con una hoja de olivo.",
+    "reference": "Génesis 8:7"
+  },
+  {
+    "id": "vf03",
+    "statement": "Moisés entró en la tierra prometida junto con el pueblo.",
+    "isTrue": false,
+    "explanation": "Dios se la mostró desde el monte Nebo, pero le dijo que no pasaría allá.",
+    "reference": "Deuteronomio 34:4"
+  },
+  {
+    "id": "vf04",
+    "statement": "El primer milagro de Jesús fue sanar a un leproso.",
+    "isTrue": false,
+    "explanation": "Su primera señal fue convertir el agua en vino en Caná de Galilea.",
+    "reference": "Juan 2:11"
+  },
+  {
+    "id": "vf05",
+    "statement": "Jonás fue enviado a predicar a la ciudad de Nínive.",
+    "isTrue": true,
+    "explanation": "Jehová le mandó ir a Nínive, pero él huyó a Tarsis.",
+    "reference": "Jonás 1:2"
+  },
+  {
+    "id": "vf06",
+    "statement": "Sansón fue nazareo de Dios desde el vientre de su madre.",
+    "isTrue": true,
+    "explanation": "El ángel anunció que navaja no subiría sobre su cabeza.",
+    "reference": "Jueces 13:5"
+  },
+  {
+    "id": "vf07",
+    "statement": "Antes de convertirse, el apóstol Pablo se llamaba Simón.",
+    "isTrue": false,
+    "explanation": "Se llamaba Saulo; la Escritura dice \"Saulo, que también es Pablo\".",
+    "reference": "Hechos 13:9"
+  },
+  {
+    "id": "vf08",
+    "statement": "Jesús lloró junto al sepulcro de Lázaro.",
+    "isTrue": true,
+    "explanation": "Es el versículo más corto de la Biblia en español: \"Jesús lloró\".",
+    "reference": "Juan 11:35"
+  },
+  {
+    "id": "vf09",
+    "statement": "El libro de Hechos fue escrito por el apóstol Pedro.",
+    "isTrue": false,
+    "explanation": "Lo escribió Lucas, dirigido a Teófilo, como continuación de su evangelio.",
+    "reference": "Hechos 1:1"
+  },
+  {
+    "id": "vf10",
+    "statement": "Adán y Eva tuvieron un hijo llamado Set.",
+    "isTrue": true,
+    "explanation": "Eva lo recibió en lugar de Abel, a quien mató Caín.",
+    "reference": "Génesis 4:25"
+  },
+  {
+    "id": "vf11",
+    "statement": "Elías fue llevado al cielo sin pasar por la muerte.",
+    "isTrue": true,
+    "explanation": "Un carro de fuego lo apartó y subió al cielo en un torbellino.",
+    "reference": "2 Reyes 2:11"
+  },
+  {
+    "id": "vf12",
+    "statement": "La primera plaga de Egipto fue la de las ranas.",
+    "isTrue": false,
+    "explanation": "La primera fue el agua del Nilo convertida en sangre.",
+    "reference": "Éxodo 7:20"
+  },
+  {
+    "id": "vf13",
+    "statement": "Goliat era un gigante filisteo de la ciudad de Gat.",
+    "isTrue": true,
+    "explanation": "Su estatura era de seis codos y un palmo.",
+    "reference": "1 Samuel 17:4"
+  },
+  {
+    "id": "vf14",
+    "statement": "El arca de Noé reposó sobre el monte Sinaí.",
+    "isTrue": false,
+    "explanation": "Reposó sobre los montes de Ararat.",
+    "reference": "Génesis 8:4"
+  },
+  {
+    "id": "vf15",
+    "statement": "Pedro caminó sobre el agua para ir hacia Jesús.",
+    "isTrue": true,
+    "explanation": "Descendió de la barca y anduvo sobre las aguas, hasta que dudó al ver el viento.",
+    "reference": "Mateo 14:29"
+  },
+  {
+    "id": "vf16",
+    "statement": "Ester fue esposa del rey Nabucodonosor.",
+    "isTrue": false,
+    "explanation": "Fue reina del rey Asuero, en Persia.",
+    "reference": "Ester 2:17"
+  },
+  {
+    "id": "vf17",
+    "statement": "Cuando Dios le ofreció lo que quisiera, Salomón pidió riquezas.",
+    "isTrue": false,
+    "explanation": "Pidió un corazón entendido para juzgar al pueblo, y Dios le añadió lo demás.",
+    "reference": "1 Reyes 3:9"
+  },
+  {
+    "id": "vf18",
+    "statement": "José interpretó los sueños de Faraón en Egipto.",
+    "isTrue": true,
+    "explanation": "Le declaró los siete años de abundancia y los siete de hambre.",
+    "reference": "Génesis 41:25"
+  },
+  {
+    "id": "vf19",
+    "statement": "Los Diez Mandamientos fueron escritos en rollos de papiro.",
+    "isTrue": false,
+    "explanation": "Fueron dos tablas de piedra escritas con el dedo de Dios.",
+    "reference": "Éxodo 31:18"
+  },
+  {
+    "id": "vf20",
+    "statement": "Abraham llegó a extender la mano para sacrificar a su hijo.",
+    "isTrue": true,
+    "explanation": "El ángel de Jehová lo detuvo y proveyó un carnero en lugar de Isaac.",
+    "reference": "Génesis 22:10"
+  },
+  {
+    "id": "vf21",
+    "statement": "Juan el Bautista se alimentaba de langostas y miel silvestre.",
+    "isTrue": true,
+    "explanation": "Vestía además de pelo de camello y un cinto de cuero.",
+    "reference": "Mateo 3:4"
+  },
+  {
+    "id": "vf22",
+    "statement": "Saulo quedó ciego camino a Damasco.",
+    "isTrue": true,
+    "explanation": "Se levantó del suelo y, abiertos los ojos, no veía a nadie; lo llevaron de la mano hasta Damasco.",
+    "reference": "Hechos 9:8"
+  },
+  {
+    "id": "vf23",
+    "statement": "Dios creó al hombre en el sexto día.",
+    "isTrue": true,
+    "explanation": "Tras crear al hombre y a la mujer, fue la tarde y la mañana el día sexto.",
+    "reference": "Génesis 1:31"
+  },
+  {
+    "id": "vf24",
+    "statement": "El maná sabía como hojuelas con miel.",
+    "isTrue": true,
+    "explanation": "Era blanco como semilla de culantro y su sabor como de hojuelas con miel.",
+    "reference": "Éxodo 16:31"
+  },
+  {
+    "id": "vf25",
+    "statement": "Jesús resucitó al tercer día conforme a las Escrituras.",
+    "isTrue": true,
+    "explanation": "Es parte del evangelio que Pablo declara como de primera importancia.",
+    "reference": "1 Corintios 15:4"
+  },
+  {
+    "id": "vf26",
+    "statement": "Zaqueo era pescador de Galilea.",
+    "isTrue": false,
+    "explanation": "Era jefe de los publicanos y rico, en Jericó.",
+    "reference": "Lucas 19:2"
+  },
+  {
+    "id": "vf27",
+    "statement": "Marta y María eran hermanas de Lázaro.",
+    "isTrue": true,
+    "explanation": "Vivían en Betania, la aldea de María y de Marta su hermana.",
+    "reference": "Juan 11:1"
+  },
+  {
+    "id": "vf28",
+    "statement": "En Pentecostés aparecieron lenguas repartidas como de fuego.",
+    "isTrue": true,
+    "explanation": "Se asentaron sobre cada uno de ellos y fueron llenos del Espíritu Santo.",
+    "reference": "Hechos 2:3"
+  },
+  {
+    "id": "vf29",
+    "statement": "La mujer de Abraham se llamaba Rebeca.",
+    "isTrue": false,
+    "explanation": "Se llamaba Sarai, y Dios cambió su nombre por Sara. Rebeca fue la mujer de Isaac.",
+    "reference": "Génesis 17:15"
+  },
+  {
+    "id": "vf30",
+    "statement": "Fue Herodes quien entregó a Jesús para ser crucificado.",
+    "isTrue": false,
+    "explanation": "Pilato lo entregó para ser crucificado después de azotarle.",
+    "reference": "Mateo 27:26"
+  },
+  {
+    "id": "vf31",
+    "statement": "En medio de todas sus pérdidas, Job no pecó ni culpó a Dios.",
+    "isTrue": true,
+    "explanation": "En todo esto no pecó Job, ni atribuyó a Dios despropósito alguno.",
+    "reference": "Job 1:22"
+  },
+  {
+    "id": "vf32",
+    "statement": "Dios envió codornices al campamento de Israel en el desierto.",
+    "isTrue": true,
+    "explanation": "A la tarde subieron codornices y cubrieron el campamento; por la mañana descendía el maná.",
+    "reference": "Éxodo 16:13"
+  },
+  {
+    "id": "vf33",
+    "statement": "Salomón tardó siete años en edificar el templo.",
+    "isTrue": true,
+    "explanation": "La casa fue acabada en el undécimo año; la edificó en siete años.",
+    "reference": "1 Reyes 6:38"
+  },
+  {
+    "id": "vf34",
+    "statement": "Pablo fue apedreado en la ciudad de Listra.",
+    "isTrue": true,
+    "explanation": "Lo arrastraron fuera de la ciudad pensando que estaba muerto.",
+    "reference": "Hechos 14:19"
+  },
+  {
+    "id": "vf35",
+    "statement": "Juan recibió el Apocalipsis estando en la isla de Patmos.",
+    "isTrue": true,
+    "explanation": "Estaba allí por causa de la palabra de Dios y el testimonio de Jesucristo.",
+    "reference": "Apocalipsis 1:9"
+  },
+  {
+    "id": "vf36",
+    "statement": "Jesús fue acostado en un pesebre al nacer.",
+    "isTrue": true,
+    "explanation": "María lo envolvió en pañales y lo acostó en un pesebre, porque no había lugar en el mesón.",
+    "reference": "Lucas 2:7"
+  },
+  {
+    "id": "vf37",
+    "statement": "Los reunidos en el aposento alto eran unos ciento veinte.",
+    "isTrue": true,
+    "explanation": "Pedro se puso en pie en medio de ellos antes de elegir al sucesor de Judas.",
+    "reference": "Hechos 1:15"
+  },
+  {
+    "id": "vf38",
+    "statement": "Timoteo fue discípulo del apóstol Pedro.",
+    "isTrue": false,
+    "explanation": "Pablo lo llama \"verdadero hijo en la fe\".",
+    "reference": "1 Timoteo 1:2"
+  },
+  {
+    "id": "vf39",
+    "statement": "Dios cambió el nombre de Jacob por el de Israel.",
+    "isTrue": true,
+    "explanation": "Sucedió tras luchar toda la noche: \"has luchado con Dios y con los hombres, y has vencido\".",
+    "reference": "Génesis 32:28"
+  },
+  {
+    "id": "vf40",
+    "statement": "Abraham fue enviado a sacrificar a Isaac en tierra de Moriah.",
+    "isTrue": true,
+    "explanation": "Dios le indicó uno de los montes que le señalaría.",
+    "reference": "Génesis 22:2"
+  },
+  {
+    "id": "vf41",
+    "statement": "Jesús dijo que hay que hacerse como niño para entrar en el reino.",
+    "isTrue": true,
+    "explanation": "Si no os volvéis y os hacéis como niños, no entraréis en el reino de los cielos.",
+    "reference": "Mateo 18:3"
+  },
+  {
+    "id": "vf42",
+    "statement": "David era el hijo mayor de Isaí.",
+    "isTrue": false,
+    "explanation": "Era el menor; apacentaba las ovejas cuando Samuel lo mandó llamar.",
+    "reference": "1 Samuel 16:11"
+  },
+  {
+    "id": "vf43",
+    "statement": "Los primeros discípulos que Jesús llamó eran pescadores.",
+    "isTrue": true,
+    "explanation": "Vio a Simón y a Andrés echando la red, y les dijo que los haría pescadores de hombres.",
+    "reference": "Mateo 4:18"
+  },
+  {
+    "id": "vf44",
+    "statement": "La reina de Sabá vino a probar a Salomón con preguntas difíciles.",
+    "isTrue": true,
+    "explanation": "Vino atraída por la fama que Salomón había alcanzado por el nombre de Jehová.",
+    "reference": "1 Reyes 10:1"
+  },
+  {
+    "id": "vf45",
+    "statement": "Pilato se lavó las manos delante del pueblo.",
+    "isTrue": true,
+    "explanation": "Dijo ser inocente de la sangre de aquel justo, y entregó a Jesús.",
+    "reference": "Mateo 27:24"
+  },
+  {
+    "id": "vf46",
+    "statement": "El velo del templo se rasgó de abajo hacia arriba.",
+    "isTrue": false,
+    "explanation": "Se rasgó en dos, de arriba abajo, en el momento en que Jesús murió.",
+    "reference": "Mateo 27:51"
+  },
+  {
+    "id": "vf47",
+    "statement": "Esteban vio los cielos abiertos antes de morir.",
+    "isTrue": true,
+    "explanation": "Vio la gloria de Dios y a Jesús que estaba a la diestra de Dios.",
+    "reference": "Hechos 7:55"
+  },
+  {
+    "id": "vf48",
+    "statement": "Dios prometió no volver a destruir la tierra con un diluvio.",
+    "isTrue": true,
+    "explanation": "El arco en las nubes es la señal de ese pacto perpetuo.",
+    "reference": "Génesis 9:11"
+  }
+]

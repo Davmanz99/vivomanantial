@@ -1,0 +1,218 @@
+[
+  {
+    "id": "gap01",
+    "reference": "Juan 3:16",
+    "blank": "unigénito",
+    "distractors": ["primogénito", "escogido", "amado"]
+  },
+  {
+    "id": "gap02",
+    "reference": "Salmos 23:1",
+    "blank": "pastor",
+    "distractors": ["escudo", "refugio", "guía"]
+  },
+  {
+    "id": "gap03",
+    "reference": "Filipenses 4:13",
+    "blank": "fortalece",
+    "distractors": ["sostiene", "acompaña", "consuela"]
+  },
+  {
+    "id": "gap04",
+    "reference": "Proverbios 3:5",
+    "blank": "prudencia",
+    "distractors": ["fuerza", "justicia", "riqueza"]
+  },
+  {
+    "id": "gap05",
+    "reference": "Josué 1:9",
+    "blank": "valiente",
+    "distractors": ["prudente", "humilde", "fiel"]
+  },
+  {
+    "id": "gap06",
+    "reference": "Mateo 6:33",
+    "blank": "justicia",
+    "distractors": ["misericordia", "gloria", "verdad"]
+  },
+  {
+    "id": "gap07",
+    "reference": "Salmos 119:105",
+    "blank": "lumbrera",
+    "distractors": ["antorcha", "estrella", "columna"]
+  },
+  {
+    "id": "gap08",
+    "reference": "Juan 14:6",
+    "blank": "verdad",
+    "distractors": ["luz", "puerta", "paz"]
+  },
+  {
+    "id": "gap09",
+    "reference": "Romanos 6:23",
+    "blank": "muerte",
+    "distractors": ["condenación", "vergüenza", "esclavitud"]
+  },
+  {
+    "id": "gap10",
+    "reference": "Efesios 2:8",
+    "blank": "gracia",
+    "distractors": ["obras", "justicia", "misericordia"]
+  },
+  {
+    "id": "gap11",
+    "reference": "Hebreos 11:1",
+    "blank": "convicción",
+    "distractors": ["esperanza", "confianza", "seguridad"]
+  },
+  {
+    "id": "gap12",
+    "reference": "Gálatas 5:22",
+    "blank": "paciencia",
+    "distractors": ["humildad", "obediencia", "sabiduría"]
+  },
+  {
+    "id": "gap13",
+    "reference": "Salmos 46:1",
+    "blank": "fortaleza",
+    "distractors": ["descanso", "consuelo", "esperanza"]
+  },
+  {
+    "id": "gap14",
+    "reference": "Isaías 53:5",
+    "blank": "llaga",
+    "distractors": ["cruz", "sangre", "muerte"]
+  },
+  {
+    "id": "gap15",
+    "reference": "Mateo 11:28",
+    "blank": "descansar",
+    "distractors": ["reposar", "vivir", "reinar"]
+  },
+  {
+    "id": "gap16",
+    "reference": "Juan 1:1",
+    "blank": "Verbo",
+    "distractors": ["Cordero", "Espíritu", "Consolador"]
+  },
+  {
+    "id": "gap17",
+    "reference": "Génesis 1:1",
+    "blank": "creó",
+    "distractors": ["formó", "hizo", "llamó"]
+  },
+  {
+    "id": "gap18",
+    "reference": "Salmos 91:1",
+    "blank": "sombra",
+    "distractors": ["mano", "gloria", "puerta"]
+  },
+  {
+    "id": "gap19",
+    "reference": "Proverbios 22:6",
+    "blank": "camino",
+    "distractors": ["tiempo", "hogar", "temor"]
+  },
+  {
+    "id": "gap20",
+    "reference": "1 Corintios 13:4",
+    "blank": "benigno",
+    "distractors": ["humilde", "prudente", "perfecto"]
+  },
+  {
+    "id": "gap21",
+    "reference": "Jeremías 29:11",
+    "blank": "pensamientos",
+    "distractors": ["caminos", "juicios", "consejos"]
+  },
+  {
+    "id": "gap22",
+    "reference": "Mateo 5:9",
+    "blank": "pacificadores",
+    "distractors": ["misericordiosos", "mansos", "humildes"]
+  },
+  {
+    "id": "gap23",
+    "reference": "Salmos 37:4",
+    "blank": "peticiones",
+    "distractors": ["promesas", "riquezas", "alegrías"]
+  },
+  {
+    "id": "gap24",
+    "reference": "Apocalipsis 3:20",
+    "blank": "puerta",
+    "distractors": ["ventana", "entrada", "casa"]
+  },
+  {
+    "id": "gap25",
+    "reference": "2 Timoteo 3:16",
+    "blank": "inspirada",
+    "distractors": ["escrita", "sellada", "revelada"]
+  },
+  {
+    "id": "gap26",
+    "reference": "Santiago 1:5",
+    "blank": "sabiduría",
+    "distractors": ["paciencia", "fortaleza", "prudencia"]
+  },
+  {
+    "id": "gap27",
+    "reference": "Salmos 51:10",
+    "blank": "limpio",
+    "distractors": ["nuevo", "humilde", "sincero"]
+  },
+  {
+    "id": "gap28",
+    "reference": "Isaías 40:31",
+    "blank": "águilas",
+    "distractors": ["palomas", "aves", "querubines"]
+  },
+  {
+    "id": "gap29",
+    "reference": "Miqueas 6:8",
+    "blank": "misericordia",
+    "distractors": ["verdad", "obediencia", "santidad"]
+  },
+  {
+    "id": "gap30",
+    "reference": "Colosenses 3:23",
+    "blank": "corazón",
+    "distractors": ["esfuerzo", "gozo", "temor"]
+  },
+  {
+    "id": "gap31",
+    "reference": "Mateo 28:19",
+    "blank": "discípulos",
+    "distractors": ["siervos", "creyentes", "testigos"]
+  },
+  {
+    "id": "gap32",
+    "reference": "Hechos 1:8",
+    "blank": "poder",
+    "distractors": ["gozo", "consuelo", "sabiduría"]
+  },
+  {
+    "id": "gap33",
+    "reference": "Salmos 1:1",
+    "blank": "consejo",
+    "distractors": ["camino", "engaño", "ejemplo"]
+  },
+  {
+    "id": "gap34",
+    "reference": "Isaías 9:6",
+    "blank": "Admirable",
+    "distractors": ["Emanuel", "Redentor", "Salvador"]
+  },
+  {
+    "id": "gap35",
+    "reference": "Juan 8:32",
+    "blank": "libres",
+    "distractors": ["salvos", "santos", "dichosos"]
+  },
+  {
+    "id": "gap36",
+    "reference": "Salmos 133:1",
+    "blank": "armonía",
+    "distractors": ["paz", "concordia", "unidad"]
+  }
+]

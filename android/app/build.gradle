@@ -24,22 +24,29 @@ if (flutterVersionName == null) {
 
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('key.properties')
-if (keystorePropertiesFile.exists()) {
+def hasKeystore = keystorePropertiesFile.exists()
+if (hasKeystore) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
 
 android {
     namespace "com.manantial.vivo_manantial"
-    compileSdkVersion 34 // Nivel de API actualizado
+    // Driven by the plugins, not by the app: flutter_tts, share_plus and
+    // shared_preferences_android all compile against 36, and the build fails
+    // unless the app matches the highest of them.
+    compileSdk 36
     ndkVersion flutter.ndkVersion
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        // Required by flutter_local_notifications: it relies on desugaring to
+        // use java.time APIs for scheduling on older Android versions.
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '17'
     }
 
     sourceSets {
@@ -48,24 +55,32 @@ android {
 
     defaultConfig {
         applicationId "com.manantial.vivo_manantial"
-        minSdkVersion 21
-        targetSdkVersion 34 // Nivel de API actualizado
+        // Held at 21 on purpose: raising it to 24 would drop Android 5
+        // devices, and nothing the app uses requires it.
+        minSdkVersion flutter.minSdkVersion
+        targetSdk 35
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
 
     signingConfigs {
-        release {
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
-            storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-            storePassword keystoreProperties['storePassword']
+        if (hasKeystore) {
+            release {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                storePassword keystoreProperties['storePassword']
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            // Without key.properties there is no release signing config to
+            // point at, so fall back to debug keys — that keeps
+            // `flutter build apk` working on a machine that doesn't hold the
+            // keystore, instead of failing on a null storeFile.
+            signingConfig hasKeystore ? signingConfigs.release : signingConfigs.debug
         }
     }
 }
@@ -75,5 +90,5 @@ flutter {
 }
 
 dependencies {
-    // Add your dependencies here
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
 }
