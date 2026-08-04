@@ -1,0 +1,1267 @@
+[
+  {
+    "id": "per01",
+    "category": "personajes",
+    "difficulty": "facil",
+    "question": "¿Quién construyó el arca por mandato de Dios?",
+    "options": ["Noé", "Moisés", "Abraham", "Josué"],
+    "answer": "Noé",
+    "explanation": "Dios mandó a Noé hacer un arca de madera de gofer para salvar a su familia y a los animales del diluvio.",
+    "reference": "Génesis 6:14"
+  },
+  {
+    "id": "per02",
+    "category": "personajes",
+    "difficulty": "facil",
+    "question": "¿Quién fue el primer hombre creado por Dios?",
+    "options": ["Adán", "Set", "Caín", "Enoc"],
+    "answer": "Adán",
+    "explanation": "Dios formó al hombre del polvo de la tierra y sopló en él aliento de vida.",
+    "reference": "Génesis 2:7"
+  },
+  {
+    "id": "per03",
+    "category": "personajes",
+    "difficulty": "facil",
+    "question": "¿Quién venció a Goliat con una honda y una piedra?",
+    "options": ["David", "Saúl", "Jonatán", "Samuel"],
+    "answer": "David",
+    "explanation": "David derribó al gigante filisteo sin espada en su mano, confiando en el nombre de Jehová.",
+    "reference": "1 Samuel 17:50"
+  },
+  {
+    "id": "per04",
+    "category": "personajes",
+    "difficulty": "facil",
+    "question": "¿Quién fue vendido por sus hermanos y llegó a gobernar en Egipto?",
+    "options": ["José", "Benjamín", "Rubén", "Judá"],
+    "answer": "José",
+    "explanation": "Sus hermanos lo vendieron a unos mercaderes madianitas por veinte piezas de plata.",
+    "reference": "Génesis 37:28"
+  },
+  {
+    "id": "per05",
+    "category": "personajes",
+    "difficulty": "facil",
+    "question": "¿Qué discípulo negó tres veces a Jesús?",
+    "options": ["Pedro", "Judas", "Tomás", "Felipe"],
+    "answer": "Pedro",
+    "explanation": "Al cantar el gallo, Pedro recordó las palabras de Jesús y lloró amargamente.",
+    "reference": "Mateo 26:75"
+  },
+  {
+    "id": "per06",
+    "category": "personajes",
+    "difficulty": "facil",
+    "question": "¿Quién bautizó a Jesús en el río Jordán?",
+    "options": ["Juan el Bautista", "Pedro", "Andrés", "Elías"],
+    "answer": "Juan el Bautista",
+    "explanation": "Jesús vino de Galilea al Jordán para ser bautizado por Juan.",
+    "reference": "Mateo 3:13"
+  },
+  {
+    "id": "per07",
+    "category": "personajes",
+    "difficulty": "facil",
+    "question": "¿Quién fue la madre de Jesús?",
+    "options": ["María", "Marta", "Isabel", "Ana"],
+    "answer": "María",
+    "explanation": "El ángel Gabriel anunció a María que concebiría y daría a luz un hijo, y le pondría por nombre Jesús.",
+    "reference": "Lucas 1:31"
+  },
+  {
+    "id": "per08",
+    "category": "personajes",
+    "difficulty": "medio",
+    "question": "¿Quién fue el hombre que vivió más años según la Biblia?",
+    "options": ["Matusalén", "Adán", "Noé", "Enoc"],
+    "answer": "Matusalén",
+    "explanation": "Matusalén vivió 969 años, la vida más larga registrada en las Escrituras.",
+    "reference": "Génesis 5:27"
+  },
+  {
+    "id": "per09",
+    "category": "personajes",
+    "difficulty": "medio",
+    "question": "¿Quién caminó con Dios y desapareció porque Dios lo llevó?",
+    "options": ["Enoc", "Matusalén", "Set", "Lamec"],
+    "answer": "Enoc",
+    "explanation": "Enoc caminó con Dios y no fue hallado más, porque le llevó Dios.",
+    "reference": "Génesis 5:24"
+  },
+  {
+    "id": "per10",
+    "category": "personajes",
+    "difficulty": "medio",
+    "question": "¿Quién se convirtió en estatua de sal al mirar atrás?",
+    "options": ["La mujer de Lot", "Sara", "Rebeca", "La mujer de Noé"],
+    "answer": "La mujer de Lot",
+    "explanation": "Al huir de Sodoma, la mujer de Lot miró atrás contra el mandato del ángel.",
+    "reference": "Génesis 19:26"
+  },
+  {
+    "id": "per11",
+    "category": "personajes",
+    "difficulty": "medio",
+    "question": "¿Quién fue el primer mártir de la iglesia?",
+    "options": ["Esteban", "Santiago", "Pablo", "Bernabé"],
+    "answer": "Esteban",
+    "explanation": "Mientras lo apedreaban, Esteban invocaba al Señor pidiendo que recibiera su espíritu.",
+    "reference": "Hechos 7:59"
+  },
+  {
+    "id": "per12",
+    "category": "personajes",
+    "difficulty": "medio",
+    "question": "¿Quién fue obligado a cargar la cruz de Jesús?",
+    "options": ["Simón de Cirene", "José de Arimatea", "Nicodemo", "Simón Pedro"],
+    "answer": "Simón de Cirene",
+    "explanation": "Simón de Cirene, padre de Alejandro y de Rufo, venía del campo y le obligaron a llevar la cruz.",
+    "reference": "Marcos 15:21"
+  },
+  {
+    "id": "per13",
+    "category": "personajes",
+    "difficulty": "medio",
+    "question": "¿Quién fue el suegro de Moisés?",
+    "options": ["Jetro", "Aarón", "Labán", "Nadab"],
+    "answer": "Jetro",
+    "explanation": "Moisés apacentaba las ovejas de Jetro, su suegro, sacerdote de Madián.",
+    "reference": "Éxodo 3:1"
+  },
+  {
+    "id": "per14",
+    "category": "personajes",
+    "difficulty": "medio",
+    "question": "¿Qué publicano subió a un árbol para ver a Jesús?",
+    "options": ["Zaqueo", "Mateo", "Bartimeo", "Simón"],
+    "answer": "Zaqueo",
+    "explanation": "Zaqueo era de baja estatura y subió a un sicómoro para ver pasar a Jesús.",
+    "reference": "Lucas 19:4"
+  },
+  {
+    "id": "per15",
+    "category": "personajes",
+    "difficulty": "dificil",
+    "question": "¿Quién fue elegido para ocupar el lugar de Judas entre los doce?",
+    "options": ["Matías", "Bernabé", "Silas", "Esteban"],
+    "answer": "Matías",
+    "explanation": "Echaron suertes entre José llamado Barsabás y Matías, y la suerte cayó sobre Matías.",
+    "reference": "Hechos 1:26"
+  },
+  {
+    "id": "per16",
+    "category": "personajes",
+    "difficulty": "dificil",
+    "question": "¿Quién fue el padre de Juan el Bautista?",
+    "options": ["Zacarías", "Elí", "Simeón", "Zebedeo"],
+    "answer": "Zacarías",
+    "explanation": "El ángel anunció al sacerdote Zacarías que su mujer Elisabet le daría un hijo llamado Juan.",
+    "reference": "Lucas 1:13"
+  },
+  {
+    "id": "per17",
+    "category": "personajes",
+    "difficulty": "dificil",
+    "question": "¿Quién fue el primer sumo sacerdote de Israel?",
+    "options": ["Aarón", "Eleazar", "Hur", "Caleb"],
+    "answer": "Aarón",
+    "explanation": "Dios apartó a Aarón y a sus hijos para que le sirvieran como sacerdotes.",
+    "reference": "Éxodo 28:1"
+  },
+  {
+    "id": "per18",
+    "category": "personajes",
+    "difficulty": "dificil",
+    "question": "¿Qué mujer moabita dijo \"tu pueblo será mi pueblo, y tu Dios mi Dios\"?",
+    "options": ["Rut", "Noemí", "Orfa", "Ester"],
+    "answer": "Rut",
+    "explanation": "Rut se negó a dejar a su suegra Noemí y adoptó su pueblo y su Dios.",
+    "reference": "Rut 1:16"
+  },
+  {
+    "id": "per19",
+    "category": "personajes",
+    "difficulty": "dificil",
+    "question": "¿Qué rey ordenó matar a los niños de Belén?",
+    "options": ["Herodes", "Pilato", "César Augusto", "Arquelao"],
+    "answer": "Herodes",
+    "explanation": "Herodes, burlado por los magos, mandó matar a los niños de dos años abajo en Belén.",
+    "reference": "Mateo 2:16"
+  },
+  {
+    "id": "per20",
+    "category": "personajes",
+    "difficulty": "dificil",
+    "question": "¿A quién llama Pablo \"el médico amado\"?",
+    "options": ["Lucas", "Timoteo", "Tito", "Silas"],
+    "answer": "Lucas",
+    "explanation": "Pablo saluda desde la prisión de parte de Lucas, el médico amado, y de Demas.",
+    "reference": "Colosenses 4:14"
+  },
+  {
+    "id": "per21",
+    "category": "personajes",
+    "difficulty": "dificil",
+    "question": "¿Qué mujer vendedora de púrpura creyó al oír a Pablo en Filipos?",
+    "options": ["Lidia", "Priscila", "Dorcas", "Febe"],
+    "answer": "Lidia",
+    "explanation": "El Señor abrió el corazón de Lidia, de la ciudad de Tiatira, para que estuviese atenta a lo que Pablo decía.",
+    "reference": "Hechos 16:14"
+  },
+
+  {
+    "id": "rel01",
+    "category": "relatos",
+    "difficulty": "facil",
+    "question": "¿Cuántos días y noches llovió durante el diluvio?",
+    "options": ["Cuarenta", "Siete", "Doce", "Cien"],
+    "answer": "Cuarenta",
+    "explanation": "La lluvia cayó sobre la tierra cuarenta días y cuarenta noches.",
+    "reference": "Génesis 7:12"
+  },
+  {
+    "id": "rel02",
+    "category": "relatos",
+    "difficulty": "facil",
+    "question": "¿Qué mar dividió Dios para que Israel pasara en seco?",
+    "options": ["El Mar Rojo", "El Mar Muerto", "El mar de Galilea", "El Mediterráneo"],
+    "answer": "El Mar Rojo",
+    "explanation": "Moisés extendió su mano y Jehová hizo retroceder el mar con un recio viento oriental.",
+    "reference": "Éxodo 14:21"
+  },
+  {
+    "id": "rel03",
+    "category": "relatos",
+    "difficulty": "facil",
+    "question": "¿En qué monte descendió Jehová para dar la ley a Moisés?",
+    "options": ["Sinaí", "Ararat", "Carmelo", "Olivos"],
+    "answer": "Sinaí",
+    "explanation": "Jehová descendió sobre el monte Sinaí y llamó a Moisés a la cumbre.",
+    "reference": "Éxodo 19:20"
+  },
+  {
+    "id": "rel04",
+    "category": "relatos",
+    "difficulty": "facil",
+    "question": "¿Qué alimento envió Dios del cielo a Israel en el desierto?",
+    "options": ["Maná", "Trigo", "Higos", "Cebada"],
+    "answer": "Maná",
+    "explanation": "Al verlo, los hijos de Israel se preguntaron qué era; Moisés les dijo que era el pan que Jehová les daba.",
+    "reference": "Éxodo 16:15"
+  },
+  {
+    "id": "rel05",
+    "category": "relatos",
+    "difficulty": "facil",
+    "question": "¿Cuántas plagas envió Dios sobre Egipto?",
+    "options": ["Diez", "Siete", "Doce", "Tres"],
+    "answer": "Diez",
+    "explanation": "La décima y última fue la muerte de todos los primogénitos de Egipto.",
+    "reference": "Éxodo 12:29"
+  },
+  {
+    "id": "rel06",
+    "category": "relatos",
+    "difficulty": "facil",
+    "question": "¿Qué ciudad cayó cuando Israel rodeó sus muros?",
+    "options": ["Jericó", "Hai", "Gabaón", "Silo"],
+    "answer": "Jericó",
+    "explanation": "El pueblo gritó cuando sonaron las bocinas y el muro se derrumbó.",
+    "reference": "Josué 6:20"
+  },
+  {
+    "id": "rel07",
+    "category": "relatos",
+    "difficulty": "facil",
+    "question": "¿Quién perdió su fuerza cuando le cortaron el cabello?",
+    "options": ["Sansón", "Saúl", "Absalón", "Goliat"],
+    "answer": "Sansón",
+    "explanation": "Dalila hizo rapar las siete guedejas de su cabeza y su fuerza se apartó de él.",
+    "reference": "Jueces 16:19"
+  },
+  {
+    "id": "rel08",
+    "category": "relatos",
+    "difficulty": "medio",
+    "question": "¿Cuántos años anduvo Israel por el desierto?",
+    "options": ["Cuarenta", "Setenta", "Cuatrocientos", "Doce"],
+    "answer": "Cuarenta",
+    "explanation": "Los hijos de Israel anduvieron pastoreando en el desierto cuarenta años por su incredulidad.",
+    "reference": "Números 14:33"
+  },
+  {
+    "id": "rel09",
+    "category": "relatos",
+    "difficulty": "medio",
+    "question": "¿Qué señal puso Dios como pacto después del diluvio?",
+    "options": ["El arco iris", "Una estrella", "El altar", "La paloma"],
+    "answer": "El arco iris",
+    "explanation": "Dios puso su arco en las nubes como señal del pacto entre él y la tierra.",
+    "reference": "Génesis 9:13"
+  },
+  {
+    "id": "rel10",
+    "category": "relatos",
+    "difficulty": "medio",
+    "question": "¿Qué torre quisieron edificar los hombres para llegar al cielo?",
+    "options": ["Babel", "Siloé", "Sion", "Peniel"],
+    "answer": "Babel",
+    "explanation": "Quisieron edificar una ciudad y una torre cuya cúspide llegase al cielo, para hacerse un nombre.",
+    "reference": "Génesis 11:4"
+  },
+  {
+    "id": "rel11",
+    "category": "relatos",
+    "difficulty": "medio",
+    "question": "¿Cuántos espías envió Moisés a reconocer la tierra de Canaán?",
+    "options": ["Doce", "Dos", "Siete", "Cuarenta"],
+    "answer": "Doce",
+    "explanation": "Uno por cada tribu; solo Josué y Caleb volvieron con un informe de fe.",
+    "reference": "Números 13:2"
+  },
+  {
+    "id": "rel12",
+    "category": "relatos",
+    "difficulty": "medio",
+    "question": "¿Qué rey soñó con una gran imagen de varios metales?",
+    "options": ["Nabucodonosor", "Belsasar", "Darío", "Ciro"],
+    "answer": "Nabucodonosor",
+    "explanation": "Daniel le reveló e interpretó el sueño de la estatua de oro, plata, bronce, hierro y barro.",
+    "reference": "Daniel 2:31"
+  },
+  {
+    "id": "rel13",
+    "category": "relatos",
+    "difficulty": "medio",
+    "question": "¿Cuántos jóvenes fueron echados al horno de fuego ardiendo?",
+    "options": ["Tres", "Dos", "Cuatro", "Siete"],
+    "answer": "Tres",
+    "explanation": "Sadrac, Mesac y Abed-nego cayeron atados dentro del horno, y el rey vio luego a un cuarto semejante a hijo de los dioses.",
+    "reference": "Daniel 3:23"
+  },
+  {
+    "id": "rel14",
+    "category": "relatos",
+    "difficulty": "medio",
+    "question": "¿Qué profeta fue tragado por un gran pez?",
+    "options": ["Jonás", "Amós", "Oseas", "Nahúm"],
+    "answer": "Jonás",
+    "explanation": "Jonás estuvo en el vientre del pez tres días y tres noches.",
+    "reference": "Jonás 1:17"
+  },
+  {
+    "id": "rel15",
+    "category": "relatos",
+    "difficulty": "dificil",
+    "question": "¿Cuántos años sirvió Jacob en total para casarse con Raquel?",
+    "options": ["Catorce", "Siete", "Doce", "Veinte"],
+    "answer": "Catorce",
+    "explanation": "Sirvió siete años por Lea y otros siete por Raquel, a quien amaba.",
+    "reference": "Génesis 29:30"
+  },
+  {
+    "id": "rel16",
+    "category": "relatos",
+    "difficulty": "dificil",
+    "question": "¿Qué juez venció a los madianitas con solo trescientos hombres?",
+    "options": ["Gedeón", "Sansón", "Jefté", "Otoniel"],
+    "answer": "Gedeón",
+    "explanation": "Jehová redujo el ejército a trescientos para que Israel no se gloriara en su propia fuerza.",
+    "reference": "Jueces 7:7"
+  },
+  {
+    "id": "rel17",
+    "category": "relatos",
+    "difficulty": "dificil",
+    "question": "¿Cuántos días llevaba Lázaro en el sepulcro cuando Jesús llegó?",
+    "options": ["Cuatro", "Dos", "Tres", "Siete"],
+    "answer": "Cuatro",
+    "explanation": "Marta advirtió que ya hedía, porque era de cuatro días.",
+    "reference": "Juan 11:39"
+  },
+  {
+    "id": "rel18",
+    "category": "relatos",
+    "difficulty": "dificil",
+    "question": "¿En qué ciudad se llamó por primera vez cristianos a los discípulos?",
+    "options": ["Antioquía", "Jerusalén", "Roma", "Éfeso"],
+    "answer": "Antioquía",
+    "explanation": "Bernabé y Saulo enseñaron allí a mucha gente durante un año entero.",
+    "reference": "Hechos 11:26"
+  },
+  {
+    "id": "rel19",
+    "category": "relatos",
+    "difficulty": "dificil",
+    "question": "¿Qué apóstol fue sacado de la cárcel por un ángel mientras dormía entre soldados?",
+    "options": ["Pedro", "Pablo", "Juan", "Santiago"],
+    "answer": "Pedro",
+    "explanation": "Un ángel del Señor golpeó su costado, las cadenas cayeron y lo sacó de la prisión.",
+    "reference": "Hechos 12:7"
+  },
+  {
+    "id": "rel20",
+    "category": "relatos",
+    "difficulty": "dificil",
+    "question": "¿Cuántos años añadió Dios a la vida del rey Ezequías?",
+    "options": ["Quince", "Diez", "Veinte", "Siete"],
+    "answer": "Quince",
+    "explanation": "Dios oyó su oración y vio sus lágrimas, y añadió quince años a sus días.",
+    "reference": "2 Reyes 20:6"
+  },
+  {
+    "id": "rel21",
+    "category": "relatos",
+    "difficulty": "dificil",
+    "question": "¿Qué hizo Dios caer sobre Sodoma y Gomorra?",
+    "options": ["Azufre y fuego", "Granizo", "Langostas", "Tinieblas"],
+    "answer": "Azufre y fuego",
+    "explanation": "Jehová hizo llover azufre y fuego desde los cielos sobre ambas ciudades.",
+    "reference": "Génesis 19:24"
+  },
+
+  {
+    "id": "jes01",
+    "category": "jesus",
+    "difficulty": "facil",
+    "question": "¿En qué ciudad nació Jesús?",
+    "options": ["Belén", "Nazaret", "Jerusalén", "Capernaum"],
+    "answer": "Belén",
+    "explanation": "Jesús nació en Belén de Judea en días del rey Herodes.",
+    "reference": "Mateo 2:1"
+  },
+  {
+    "id": "jes02",
+    "category": "jesus",
+    "difficulty": "facil",
+    "question": "¿Cuál fue la primera señal que hizo Jesús?",
+    "options": ["Convertir el agua en vino", "Sanar a un ciego", "Andar sobre el mar", "Multiplicar los panes"],
+    "answer": "Convertir el agua en vino",
+    "explanation": "Este principio de señales lo hizo Jesús en Caná de Galilea y manifestó su gloria.",
+    "reference": "Juan 2:11"
+  },
+  {
+    "id": "jes03",
+    "category": "jesus",
+    "difficulty": "facil",
+    "question": "¿Cuántos discípulos escogió Jesús para que estuviesen con él?",
+    "options": ["Doce", "Siete", "Diez", "Setenta"],
+    "answer": "Doce",
+    "explanation": "Estableció a doce para que estuviesen con él y para enviarlos a predicar.",
+    "reference": "Marcos 3:14"
+  },
+  {
+    "id": "jes04",
+    "category": "jesus",
+    "difficulty": "facil",
+    "question": "¿Por cuánto dinero entregó Judas a Jesús?",
+    "options": ["Treinta piezas de plata", "Cien denarios", "Tres talentos", "Diez monedas de oro"],
+    "answer": "Treinta piezas de plata",
+    "explanation": "Judas preguntó a los principales sacerdotes qué le darían, y le asignaron treinta piezas de plata.",
+    "reference": "Mateo 26:15"
+  },
+  {
+    "id": "jes05",
+    "category": "jesus",
+    "difficulty": "facil",
+    "question": "¿Con qué alimentó Jesús a cinco mil hombres?",
+    "options": ["Cinco panes y dos peces", "Dos panes y cinco peces", "Siete panes y tres peces", "Doce panes"],
+    "answer": "Cinco panes y dos peces",
+    "explanation": "Los discípulos solo tenían cinco panes y dos peces, y sobraron doce cestas llenas.",
+    "reference": "Mateo 14:17"
+  },
+  {
+    "id": "jes06",
+    "category": "jesus",
+    "difficulty": "facil",
+    "question": "¿En qué lugar fue crucificado Jesús?",
+    "options": ["El Gólgota", "Getsemaní", "Betania", "El monte de los Olivos"],
+    "answer": "El Gólgota",
+    "explanation": "Salió cargando su cruz al lugar llamado de la Calavera, que en hebreo se dice Gólgota.",
+    "reference": "Juan 19:17"
+  },
+  {
+    "id": "jes07",
+    "category": "jesus",
+    "difficulty": "facil",
+    "question": "¿Qué discípulo dijo que no creería hasta ver la señal de los clavos?",
+    "options": ["Tomás", "Felipe", "Andrés", "Natanael"],
+    "answer": "Tomás",
+    "explanation": "Tomás pidió meter su dedo en el lugar de los clavos antes de creer.",
+    "reference": "Juan 20:25"
+  },
+  {
+    "id": "jes08",
+    "category": "jesus",
+    "difficulty": "medio",
+    "question": "¿Qué parábola habla de un hijo que desperdició su herencia?",
+    "options": ["El hijo pródigo", "El sembrador", "Los talentos", "Las diez vírgenes"],
+    "answer": "El hijo pródigo",
+    "explanation": "El hijo menor malgastó sus bienes viviendo perdidamente en una provincia lejana.",
+    "reference": "Lucas 15:13"
+  },
+  {
+    "id": "jes09",
+    "category": "jesus",
+    "difficulty": "medio",
+    "question": "¿Qué principal de los judíos visitó a Jesús de noche?",
+    "options": ["Nicodemo", "Zaqueo", "José de Arimatea", "Jairo"],
+    "answer": "Nicodemo",
+    "explanation": "Nicodemo reconoció que nadie podía hacer aquellas señales si Dios no estuviera con él.",
+    "reference": "Juan 3:2"
+  },
+  {
+    "id": "jes10",
+    "category": "jesus",
+    "difficulty": "medio",
+    "question": "¿En qué huerto oró Jesús antes de ser entregado?",
+    "options": ["Getsemaní", "Edén", "Betania", "Siloé"],
+    "answer": "Getsemaní",
+    "explanation": "Jesús llegó con sus discípulos a Getsemaní y les pidió que se sentaran mientras oraba.",
+    "reference": "Mateo 26:36"
+  },
+  {
+    "id": "jes11",
+    "category": "jesus",
+    "difficulty": "medio",
+    "question": "¿A quién dijo Jesús en la cruz \"hoy estarás conmigo en el paraíso\"?",
+    "options": ["Al malhechor arrepentido", "A Pedro", "A Juan", "A su madre"],
+    "answer": "Al malhechor arrepentido",
+    "explanation": "Uno de los malhechores crucificados le pidió que se acordara de él en su reino.",
+    "reference": "Lucas 23:43"
+  },
+  {
+    "id": "jes12",
+    "category": "jesus",
+    "difficulty": "medio",
+    "question": "¿Cuántos días se apareció Jesús a los suyos antes de ascender?",
+    "options": ["Cuarenta", "Diez", "Siete", "Cincuenta"],
+    "answer": "Cuarenta",
+    "explanation": "Se presentó vivo con muchas pruebas indubitables, apareciéndoseles durante cuarenta días.",
+    "reference": "Hechos 1:3"
+  },
+  {
+    "id": "jes13",
+    "category": "jesus",
+    "difficulty": "medio",
+    "question": "¿Quiénes aparecieron hablando con Jesús en la transfiguración?",
+    "options": ["Moisés y Elías", "Abraham e Isaac", "David y Salomón", "Enoc y Noé"],
+    "answer": "Moisés y Elías",
+    "explanation": "Ante Pedro, Jacobo y Juan aparecieron Moisés y Elías hablando con él.",
+    "reference": "Mateo 17:3"
+  },
+  {
+    "id": "jes14",
+    "category": "jesus",
+    "difficulty": "medio",
+    "question": "¿Qué hizo María, hermana de Lázaro, con una libra de perfume de nardo?",
+    "options": ["Ungió los pies de Jesús", "Lo vendió para los pobres", "Lo guardó para la sepultura", "Lo derramó en el templo"],
+    "answer": "Ungió los pies de Jesús",
+    "explanation": "María ungió los pies de Jesús y los enjugó con sus cabellos; la casa se llenó del olor del perfume.",
+    "reference": "Juan 12:3"
+  },
+  {
+    "id": "jes15",
+    "category": "jesus",
+    "difficulty": "dificil",
+    "question": "¿A quién se apareció Jesús primero después de resucitar?",
+    "options": ["A María Magdalena", "A Pedro", "A Juan", "A los dos de Emaús"],
+    "answer": "A María Magdalena",
+    "explanation": "Habiendo resucitado el primer día de la semana, apareció primeramente a María Magdalena.",
+    "reference": "Marcos 16:9"
+  },
+  {
+    "id": "jes16",
+    "category": "jesus",
+    "difficulty": "dificil",
+    "question": "¿A casa de qué sumo sacerdote llevaron a Jesús tras prenderlo?",
+    "options": ["Caifás", "Gamaliel", "Sadoc", "Esdras"],
+    "answer": "Caifás",
+    "explanation": "Los que prendieron a Jesús le llevaron a Caifás, donde estaban reunidos los escribas y los ancianos.",
+    "reference": "Mateo 26:57"
+  },
+  {
+    "id": "jes17",
+    "category": "jesus",
+    "difficulty": "dificil",
+    "question": "¿A qué ciego dijo Jesús \"tu fe te ha salvado\" a la salida de Jericó?",
+    "options": ["Bartimeo", "Zaqueo", "Malco", "Lázaro"],
+    "answer": "Bartimeo",
+    "explanation": "Bartimeo recobró la vista al instante y siguió a Jesús en el camino.",
+    "reference": "Marcos 10:52"
+  },
+  {
+    "id": "jes18",
+    "category": "jesus",
+    "difficulty": "dificil",
+    "question": "Sin contar mujeres y niños, ¿cuántos comieron de los cinco panes?",
+    "options": ["Cinco mil", "Cuatro mil", "Tres mil", "Diez mil"],
+    "answer": "Cinco mil",
+    "explanation": "Los que comieron fueron como cinco mil hombres, sin contar las mujeres y los niños.",
+    "reference": "Mateo 14:21"
+  },
+  {
+    "id": "jes19",
+    "category": "jesus",
+    "difficulty": "dificil",
+    "question": "¿Qué discípulo cortó la oreja del siervo del sumo sacerdote?",
+    "options": ["Pedro", "Juan", "Jacobo", "Judas"],
+    "answer": "Pedro",
+    "explanation": "Simón Pedro sacó la espada e hirió a Malco, siervo del sumo sacerdote.",
+    "reference": "Juan 18:10"
+  },
+  {
+    "id": "jes20",
+    "category": "jesus",
+    "difficulty": "dificil",
+    "question": "¿Cuánto tiempo hubo tinieblas mientras Jesús estaba en la cruz?",
+    "options": ["Tres horas", "Una hora", "Seis horas", "Todo el día"],
+    "answer": "Tres horas",
+    "explanation": "Desde la hora sexta hubo tinieblas sobre toda la tierra hasta la hora novena.",
+    "reference": "Mateo 27:45"
+  },
+  {
+    "id": "jes21",
+    "category": "jesus",
+    "difficulty": "dificil",
+    "question": "¿Quién pidió a Pilato el cuerpo de Jesús para sepultarlo?",
+    "options": ["José de Arimatea", "Nicodemo", "Simón de Cirene", "Juan"],
+    "answer": "José de Arimatea",
+    "explanation": "José de Arimatea, discípulo de Jesús pero en secreto, pidió el cuerpo y lo puso en su sepulcro nuevo.",
+    "reference": "Mateo 27:58"
+  },
+
+  {
+    "id": "doc01",
+    "category": "doctrina",
+    "difficulty": "facil",
+    "question": "Según Juan 3:16, ¿qué tiene todo aquel que cree en el Hijo?",
+    "options": ["Vida eterna", "Riquezas", "Larga vida", "Sabiduría"],
+    "answer": "Vida eterna",
+    "explanation": "De tal manera amó Dios al mundo, que dio a su Hijo unigénito para que el que cree no se pierda.",
+    "reference": "Juan 3:16"
+  },
+  {
+    "id": "doc02",
+    "category": "doctrina",
+    "difficulty": "facil",
+    "question": "¿Cuál es la paga del pecado?",
+    "options": ["La muerte", "La enfermedad", "La pobreza", "El destierro"],
+    "answer": "La muerte",
+    "explanation": "La paga del pecado es muerte, mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro.",
+    "reference": "Romanos 6:23"
+  },
+  {
+    "id": "doc03",
+    "category": "doctrina",
+    "difficulty": "facil",
+    "question": "¿Cuál es el gran mandamiento según Jesús?",
+    "options": ["Amar a Dios con todo el corazón", "No matarás", "No robarás", "Honrar a los padres"],
+    "answer": "Amar a Dios con todo el corazón",
+    "explanation": "Amarás al Señor tu Dios con todo tu corazón, con toda tu alma y con toda tu mente.",
+    "reference": "Mateo 22:37"
+  },
+  {
+    "id": "doc04",
+    "category": "doctrina",
+    "difficulty": "facil",
+    "question": "Según Efesios, ¿por medio de qué somos salvos?",
+    "options": ["Por gracia, por medio de la fe", "Por las obras", "Por la ley", "Por los sacrificios"],
+    "answer": "Por gracia, por medio de la fe",
+    "explanation": "Es don de Dios, no por obras, para que nadie se gloríe.",
+    "reference": "Efesios 2:8"
+  },
+  {
+    "id": "doc05",
+    "category": "doctrina",
+    "difficulty": "facil",
+    "question": "¿Quién dijo \"Yo soy el camino, y la verdad, y la vida\"?",
+    "options": ["Jesús", "Pedro", "Pablo", "Juan"],
+    "answer": "Jesús",
+    "explanation": "Jesús añadió que nadie viene al Padre sino por él.",
+    "reference": "Juan 14:6"
+  },
+  {
+    "id": "doc06",
+    "category": "doctrina",
+    "difficulty": "facil",
+    "question": "¿Cuál es el primer fruto del Espíritu que menciona Pablo?",
+    "options": ["Amor", "Gozo", "Paz", "Fe"],
+    "answer": "Amor",
+    "explanation": "El fruto del Espíritu es amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre y templanza.",
+    "reference": "Gálatas 5:22"
+  },
+  {
+    "id": "doc07",
+    "category": "doctrina",
+    "difficulty": "facil",
+    "question": "Según 1 Corintios 13, ¿cuál es el mayor de estos tres?",
+    "options": ["El amor", "La fe", "La esperanza", "Los tres por igual"],
+    "answer": "El amor",
+    "explanation": "Ahora permanecen la fe, la esperanza y el amor; pero el mayor de ellos es el amor.",
+    "reference": "1 Corintios 13:13"
+  },
+  {
+    "id": "doc08",
+    "category": "doctrina",
+    "difficulty": "medio",
+    "question": "Según Hebreos, ¿qué es la fe?",
+    "options": ["La certeza de lo que se espera", "Un sentimiento pasajero", "El fruto de las obras", "Una promesa cumplida"],
+    "answer": "La certeza de lo que se espera",
+    "explanation": "Es la certeza de lo que se espera y la convicción de lo que no se ve.",
+    "reference": "Hebreos 11:1"
+  },
+  {
+    "id": "doc09",
+    "category": "doctrina",
+    "difficulty": "medio",
+    "question": "¿Cuántas veces dijo Jesús que debemos perdonar?",
+    "options": ["Setenta veces siete", "Siete veces", "Tres veces", "Una sola vez"],
+    "answer": "Setenta veces siete",
+    "explanation": "Pedro preguntó si bastaba con perdonar siete veces, y Jesús respondió que hasta setenta veces siete.",
+    "reference": "Mateo 18:22"
+  },
+  {
+    "id": "doc10",
+    "category": "doctrina",
+    "difficulty": "medio",
+    "question": "¿Qué dijo Jesús que hace falta para ver el reino de Dios?",
+    "options": ["Nacer de nuevo", "Ayunar", "Dar limosna", "Guardar la ley"],
+    "answer": "Nacer de nuevo",
+    "explanation": "El que no naciere de nuevo no puede ver el reino de Dios.",
+    "reference": "Juan 3:3"
+  },
+  {
+    "id": "doc11",
+    "category": "doctrina",
+    "difficulty": "medio",
+    "question": "¿Qué debemos vestir para estar firmes contra las asechanzas del diablo?",
+    "options": ["Toda la armadura de Dios", "El manto de justicia", "La coraza de oro", "El yugo del maestro"],
+    "answer": "Toda la armadura de Dios",
+    "explanation": "Pablo describe el cinto de la verdad, la coraza de justicia, el escudo de la fe, el yelmo de la salvación y la espada del Espíritu.",
+    "reference": "Efesios 6:11"
+  },
+  {
+    "id": "doc12",
+    "category": "doctrina",
+    "difficulty": "medio",
+    "question": "Según Santiago, ¿cómo es la fe sin obras?",
+    "options": ["Muerta", "Débil", "Suficiente", "Escondida"],
+    "answer": "Muerta",
+    "explanation": "Como el cuerpo sin espíritu está muerto, así también la fe sin obras está muerta.",
+    "reference": "Santiago 2:26"
+  },
+  {
+    "id": "doc13",
+    "category": "doctrina",
+    "difficulty": "medio",
+    "question": "¿Qué pidió Salomón a Dios cuando pudo pedir lo que quisiera?",
+    "options": ["Un corazón entendido", "Riquezas", "Larga vida", "Victoria sobre sus enemigos"],
+    "answer": "Un corazón entendido",
+    "explanation": "Pidió sabiduría para gobernar y discernir entre lo bueno y lo malo, y Dios le dio además lo que no pidió.",
+    "reference": "1 Reyes 3:9"
+  },
+  {
+    "id": "doc14",
+    "category": "doctrina",
+    "difficulty": "medio",
+    "question": "Según Pedro, ¿qué hacer con nuestra ansiedad?",
+    "options": ["Echarla sobre Dios", "Ocultarla", "Vencerla solos", "Olvidarla"],
+    "answer": "Echarla sobre Dios",
+    "explanation": "Echad toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.",
+    "reference": "1 Pedro 5:7"
+  },
+  {
+    "id": "doc15",
+    "category": "doctrina",
+    "difficulty": "dificil",
+    "question": "¿Cuántas virtudes enumera Pablo como fruto del Espíritu?",
+    "options": ["Nueve", "Siete", "Doce", "Tres"],
+    "answer": "Nueve",
+    "explanation": "Amor, gozo, paz, paciencia, benignidad, bondad, fe, mansedumbre y templanza.",
+    "reference": "Gálatas 5:22"
+  },
+  {
+    "id": "doc16",
+    "category": "doctrina",
+    "difficulty": "dificil",
+    "question": "Según Hebreos, ¿sin qué es imposible agradar a Dios?",
+    "options": ["Sin fe", "Sin obras", "Sin ofrendas", "Sin ayuno"],
+    "answer": "Sin fe",
+    "explanation": "El que se acerca a Dios debe creer que le hay y que es galardonador de los que le buscan.",
+    "reference": "Hebreos 11:6"
+  },
+  {
+    "id": "doc17",
+    "category": "doctrina",
+    "difficulty": "dificil",
+    "question": "¿Qué dijo Juan el Bautista al ver venir a Jesús?",
+    "options": ["He aquí el Cordero de Dios", "He aquí el Rey de Israel", "He aquí el profeta", "He aquí el Hijo del hombre"],
+    "answer": "He aquí el Cordero de Dios",
+    "explanation": "El Cordero de Dios que quita el pecado del mundo.",
+    "reference": "Juan 1:29"
+  },
+  {
+    "id": "doc18",
+    "category": "doctrina",
+    "difficulty": "dificil",
+    "question": "¿Qué prometió Jesús que el Padre enviaría en su nombre?",
+    "options": ["El Consolador, el Espíritu Santo", "Un ángel guardián", "Un nuevo profeta", "Doce legiones"],
+    "answer": "El Consolador, el Espíritu Santo",
+    "explanation": "Él os enseñará todas las cosas y os recordará todo lo que yo os he dicho.",
+    "reference": "Juan 14:26"
+  },
+  {
+    "id": "doc19",
+    "category": "doctrina",
+    "difficulty": "dificil",
+    "question": "Según Proverbios, ¿cuál es el principio de la sabiduría?",
+    "options": ["El temor de Jehová", "El estudio", "La experiencia", "El consejo de los ancianos"],
+    "answer": "El temor de Jehová",
+    "explanation": "El temor de Jehová es el principio de la sabiduría, y el conocimiento del Santísimo es la inteligencia.",
+    "reference": "Proverbios 9:10"
+  },
+  {
+    "id": "doc20",
+    "category": "doctrina",
+    "difficulty": "dificil",
+    "question": "Según Pablo, ¿cuál es el aguijón de la muerte?",
+    "options": ["El pecado", "El temor", "El dolor", "La ley"],
+    "answer": "El pecado",
+    "explanation": "El aguijón de la muerte es el pecado, y el poder del pecado, la ley.",
+    "reference": "1 Corintios 15:56"
+  },
+  {
+    "id": "doc21",
+    "category": "doctrina",
+    "difficulty": "dificil",
+    "question": "Según Juan 15, ¿qué sucede con el que permanece en Cristo?",
+    "options": ["Lleva mucho fruto", "Nunca sufre", "Se hace rico", "No necesita orar"],
+    "answer": "Lleva mucho fruto",
+    "explanation": "Yo soy la vid, vosotros los pámpanos; separados de mí nada podéis hacer.",
+    "reference": "Juan 15:5"
+  },
+
+  {
+    "id": "lib01",
+    "category": "libros",
+    "difficulty": "facil",
+    "question": "¿Cuál es el primer libro de la Biblia?",
+    "options": ["Génesis", "Éxodo", "Salmos", "Mateo"],
+    "answer": "Génesis",
+    "explanation": "Génesis abre las Escrituras con la creación del cielo y de la tierra.",
+    "reference": "Génesis 1:1"
+  },
+  {
+    "id": "lib02",
+    "category": "libros",
+    "difficulty": "facil",
+    "question": "¿Cuál es el último libro de la Biblia?",
+    "options": ["Apocalipsis", "Judas", "Hebreos", "Malaquías"],
+    "answer": "Apocalipsis",
+    "explanation": "El Apocalipsis es la revelación de Jesucristo que Dios le dio para manifestar a sus siervos.",
+    "reference": "Apocalipsis 1:1"
+  },
+  {
+    "id": "lib03",
+    "category": "libros",
+    "difficulty": "facil",
+    "question": "¿Cuántos libros tiene la Biblia?",
+    "options": ["66", "60", "72", "55"],
+    "answer": "66",
+    "explanation": "Treinta y nueve libros del Antiguo Testamento y veintisiete del Nuevo Testamento.",
+    "reference": null
+  },
+  {
+    "id": "lib04",
+    "category": "libros",
+    "difficulty": "facil",
+    "question": "¿Quién escribió la mayoría de los Salmos?",
+    "options": ["David", "Salomón", "Moisés", "Asaf"],
+    "answer": "David",
+    "explanation": "David, el pastor que llegó a rey, es el autor de cerca de la mitad de los ciento cincuenta salmos.",
+    "reference": "Salmos 23:1"
+  },
+  {
+    "id": "lib05",
+    "category": "libros",
+    "difficulty": "facil",
+    "question": "¿Cuántos evangelios hay en el Nuevo Testamento?",
+    "options": ["Cuatro", "Tres", "Cinco", "Siete"],
+    "answer": "Cuatro",
+    "explanation": "Mateo, Marcos, Lucas y Juan relatan la vida, muerte y resurrección de Jesús.",
+    "reference": null
+  },
+  {
+    "id": "lib06",
+    "category": "libros",
+    "difficulty": "facil",
+    "question": "¿Qué libro sigue a los cuatro evangelios?",
+    "options": ["Hechos", "Romanos", "Santiago", "Apocalipsis"],
+    "answer": "Hechos",
+    "explanation": "Hechos continúa el relato de Lucas y narra el nacimiento y la expansión de la iglesia.",
+    "reference": "Hechos 1:1"
+  },
+  {
+    "id": "lib07",
+    "category": "libros",
+    "difficulty": "facil",
+    "question": "¿Quién escribió el libro de Apocalipsis?",
+    "options": ["Juan", "Pedro", "Pablo", "Santiago"],
+    "answer": "Juan",
+    "explanation": "Juan recibió la revelación estando en la isla de Patmos.",
+    "reference": "Apocalipsis 1:1"
+  },
+  {
+    "id": "lib08",
+    "category": "libros",
+    "difficulty": "medio",
+    "question": "¿Cuál es el libro con más capítulos de la Biblia?",
+    "options": ["Salmos", "Isaías", "Génesis", "Jeremías"],
+    "answer": "Salmos",
+    "explanation": "Salmos tiene ciento cincuenta capítulos e incluye el más largo de toda la Biblia, el Salmo 119.",
+    "reference": "Salmos 119:105"
+  },
+  {
+    "id": "lib09",
+    "category": "libros",
+    "difficulty": "medio",
+    "question": "¿Quién escribió la carta a los Romanos?",
+    "options": ["Pablo", "Pedro", "Lucas", "Apolos"],
+    "answer": "Pablo",
+    "explanation": "Pablo se presenta como siervo de Jesucristo, llamado a ser apóstol y apartado para el evangelio de Dios.",
+    "reference": "Romanos 1:1"
+  },
+  {
+    "id": "lib10",
+    "category": "libros",
+    "difficulty": "medio",
+    "question": "¿Cuál es el primer libro del Nuevo Testamento?",
+    "options": ["Mateo", "Marcos", "Juan", "Hechos"],
+    "answer": "Mateo",
+    "explanation": "Mateo abre con la genealogía de Jesucristo, hijo de David, hijo de Abraham.",
+    "reference": "Mateo 1:1"
+  },
+  {
+    "id": "lib11",
+    "category": "libros",
+    "difficulty": "medio",
+    "question": "¿Cuántos libros tiene el Antiguo Testamento?",
+    "options": ["39", "27", "46", "24"],
+    "answer": "39",
+    "explanation": "Van desde Génesis hasta Malaquías; los veintisiete restantes forman el Nuevo Testamento.",
+    "reference": null
+  },
+  {
+    "id": "lib12",
+    "category": "libros",
+    "difficulty": "medio",
+    "question": "¿Qué libro cuenta la historia de una mujer moabita fiel a su suegra?",
+    "options": ["Rut", "Ester", "Cantares", "Jueces"],
+    "answer": "Rut",
+    "explanation": "Rut la moabita llegó a ser bisabuela del rey David.",
+    "reference": "Rut 1:4"
+  },
+  {
+    "id": "lib13",
+    "category": "libros",
+    "difficulty": "medio",
+    "question": "¿A quién se atribuyen los Proverbios en su mayor parte?",
+    "options": ["Salomón", "David", "Job", "Esdras"],
+    "answer": "Salomón",
+    "explanation": "El libro comienza declarando que son los proverbios de Salomón, hijo de David, rey de Israel.",
+    "reference": "Proverbios 1:1"
+  },
+  {
+    "id": "lib14",
+    "category": "libros",
+    "difficulty": "medio",
+    "question": "¿Qué libro narra cómo una reina judía salvó a su pueblo en Persia?",
+    "options": ["Ester", "Rut", "Nehemías", "Daniel"],
+    "answer": "Ester",
+    "explanation": "Ester intercedió ante el rey Asuero arriesgando su propia vida.",
+    "reference": "Ester 1:1"
+  },
+  {
+    "id": "lib15",
+    "category": "libros",
+    "difficulty": "dificil",
+    "question": "¿Cuál es el único libro del Antiguo Testamento con un solo capítulo?",
+    "options": ["Abdías", "Hageo", "Malaquías", "Joel"],
+    "answer": "Abdías",
+    "explanation": "Abdías es una breve profecía de veintiún versículos contra Edom.",
+    "reference": "Abdías 1:1"
+  },
+  {
+    "id": "lib16",
+    "category": "libros",
+    "difficulty": "dificil",
+    "question": "¿Cuál es el libro más corto del Nuevo Testamento?",
+    "options": ["3 Juan", "Judas", "Filemón", "2 Juan"],
+    "answer": "3 Juan",
+    "explanation": "La tercera carta de Juan tiene apenas catorce versículos, dirigida al amado Gayo.",
+    "reference": "3 Juan 1:1"
+  },
+  {
+    "id": "lib17",
+    "category": "libros",
+    "difficulty": "dificil",
+    "question": "¿A qué profeta se atribuye el libro de Lamentaciones?",
+    "options": ["Jeremías", "Ezequiel", "Daniel", "Isaías"],
+    "answer": "Jeremías",
+    "explanation": "Lamentaciones llora la destrucción de Jerusalén, que Jeremías vivió y anunció.",
+    "reference": "Lamentaciones 1:1"
+  },
+  {
+    "id": "lib18",
+    "category": "libros",
+    "difficulty": "dificil",
+    "question": "¿A qué iglesia escribió Pablo dos cartas sobre la venida del Señor?",
+    "options": ["Tesalónica", "Corinto", "Galacia", "Filipos"],
+    "answer": "Tesalónica",
+    "explanation": "En su primera carta Pablo describe el descenso del Señor con voz de arcángel y trompeta de Dios.",
+    "reference": "1 Tesalonicenses 4:16"
+  },
+  {
+    "id": "lib19",
+    "category": "libros",
+    "difficulty": "dificil",
+    "question": "¿Qué libro profético describe un valle lleno de huesos secos?",
+    "options": ["Ezequiel", "Daniel", "Isaías", "Zacarías"],
+    "answer": "Ezequiel",
+    "explanation": "El Espíritu llevó a Ezequiel a un valle lleno de huesos que volvieron a vivir.",
+    "reference": "Ezequiel 37:1"
+  },
+  {
+    "id": "lib20",
+    "category": "libros",
+    "difficulty": "dificil",
+    "question": "¿Cuál es el capítulo más corto de la Biblia?",
+    "options": ["Salmo 117", "Salmo 1", "Salmo 23", "Salmo 150"],
+    "answer": "Salmo 117",
+    "explanation": "El Salmo 117 tiene solo dos versículos e invita a todas las naciones a alabar a Jehová.",
+    "reference": "Salmos 117:1"
+  },
+  {
+    "id": "lib21",
+    "category": "libros",
+    "difficulty": "dificil",
+    "question": "¿Qué carta de Pablo intercede por el siervo Onésimo?",
+    "options": ["Filemón", "Tito", "Colosenses", "Efesios"],
+    "answer": "Filemón",
+    "explanation": "Pablo ruega por Onésimo, a quien engendró en sus prisiones, para que sea recibido como hermano amado.",
+    "reference": "Filemón 1:10"
+  },
+
+  {
+    "id": "rey01",
+    "category": "reyes",
+    "difficulty": "facil",
+    "question": "¿Quién fue el primer rey de Israel?",
+    "options": ["Saúl", "David", "Salomón", "Samuel"],
+    "answer": "Saúl",
+    "explanation": "Samuel derramó una redoma de aceite sobre la cabeza de Saúl y lo ungió por príncipe sobre Israel.",
+    "reference": "1 Samuel 10:1"
+  },
+  {
+    "id": "rey02",
+    "category": "reyes",
+    "difficulty": "facil",
+    "question": "¿Qué rey edificó el templo de Jerusalén?",
+    "options": ["Salomón", "David", "Ezequías", "Josías"],
+    "answer": "Salomón",
+    "explanation": "Comenzó a edificar la casa de Jehová en el cuarto año de su reinado.",
+    "reference": "1 Reyes 6:1"
+  },
+  {
+    "id": "rey03",
+    "category": "reyes",
+    "difficulty": "facil",
+    "question": "¿Qué profeta fue echado al foso de los leones?",
+    "options": ["Daniel", "Jeremías", "Elías", "Miqueas"],
+    "answer": "Daniel",
+    "explanation": "El rey Darío mandó echarlo al foso, y Dios cerró la boca de los leones.",
+    "reference": "Daniel 6:16"
+  },
+  {
+    "id": "rey04",
+    "category": "reyes",
+    "difficulty": "facil",
+    "question": "¿Qué profeta subió al cielo en un torbellino con carro de fuego?",
+    "options": ["Elías", "Eliseo", "Enoc", "Isaías"],
+    "answer": "Elías",
+    "explanation": "Un carro de fuego con caballos de fuego los apartó, y Elías subió al cielo en un torbellino.",
+    "reference": "2 Reyes 2:11"
+  },
+  {
+    "id": "rey05",
+    "category": "reyes",
+    "difficulty": "facil",
+    "question": "¿Quién ungió a David como rey?",
+    "options": ["Samuel", "Natán", "Elí", "Sadoc"],
+    "answer": "Samuel",
+    "explanation": "Samuel lo ungió en medio de sus hermanos, y desde aquel día vino sobre David el Espíritu de Jehová.",
+    "reference": "1 Samuel 16:13"
+  },
+  {
+    "id": "rey06",
+    "category": "reyes",
+    "difficulty": "facil",
+    "question": "¿Quién condujo a Israel después de la muerte de Moisés?",
+    "options": ["Josué", "Caleb", "Aarón", "Eleazar"],
+    "answer": "Josué",
+    "explanation": "Dios ordenó a Josué levantarse y pasar el Jordán con todo el pueblo.",
+    "reference": "Josué 1:2"
+  },
+  {
+    "id": "rey07",
+    "category": "reyes",
+    "difficulty": "facil",
+    "question": "¿Qué reina viajó para probar la sabiduría de Salomón?",
+    "options": ["La reina de Sabá", "Ester", "Jezabel", "Atalía"],
+    "answer": "La reina de Sabá",
+    "explanation": "Oyendo la fama de Salomón, vino a probarle con preguntas difíciles.",
+    "reference": "1 Reyes 10:1"
+  },
+  {
+    "id": "rey08",
+    "category": "reyes",
+    "difficulty": "medio",
+    "question": "¿Qué profeta desafió a los profetas de Baal en el monte Carmelo?",
+    "options": ["Elías", "Eliseo", "Amós", "Oseas"],
+    "answer": "Elías",
+    "explanation": "Preguntó al pueblo hasta cuándo claudicarían entre dos pensamientos, y el fuego de Jehová respondió.",
+    "reference": "1 Reyes 18:21"
+  },
+  {
+    "id": "rey09",
+    "category": "reyes",
+    "difficulty": "medio",
+    "question": "¿Qué rey vio una mano escribiendo en la pared durante un banquete?",
+    "options": ["Belsasar", "Nabucodonosor", "Darío", "Ciro"],
+    "answer": "Belsasar",
+    "explanation": "Aparecieron los dedos de una mano de hombre que escribía delante del candelero.",
+    "reference": "Daniel 5:5"
+  },
+  {
+    "id": "rey10",
+    "category": "reyes",
+    "difficulty": "medio",
+    "question": "¿Qué niño respondió \"Habla, porque tu siervo oye\"?",
+    "options": ["Samuel", "Jeremías", "Daniel", "David"],
+    "answer": "Samuel",
+    "explanation": "Jehová llamó a Samuel siendo niño mientras servía en el templo junto al sacerdote Elí.",
+    "reference": "1 Samuel 3:10"
+  },
+  {
+    "id": "rey11",
+    "category": "reyes",
+    "difficulty": "medio",
+    "question": "¿Qué reina juró matar al profeta Elías?",
+    "options": ["Jezabel", "Atalía", "Herodías", "Dalila"],
+    "answer": "Jezabel",
+    "explanation": "Tras la derrota de los profetas de Baal, Jezabel envió un mensajero jurando quitarle la vida.",
+    "reference": "1 Reyes 19:2"
+  },
+  {
+    "id": "rey12",
+    "category": "reyes",
+    "difficulty": "medio",
+    "question": "¿Qué profeta vio al Señor sentado sobre un trono alto y sublime?",
+    "options": ["Isaías", "Ezequiel", "Jeremías", "Daniel"],
+    "answer": "Isaías",
+    "explanation": "Fue en el año que murió el rey Uzías, y sus faldas llenaban el templo.",
+    "reference": "Isaías 6:1"
+  },
+  {
+    "id": "rey13",
+    "category": "reyes",
+    "difficulty": "medio",
+    "question": "¿En tiempos de qué rey se halló el libro de la ley en el templo?",
+    "options": ["Josías", "Ezequías", "Manasés", "Joás"],
+    "answer": "Josías",
+    "explanation": "El sumo sacerdote Hilcías halló el libro de la ley y el rey rasgó sus vestiduras al oírlo.",
+    "reference": "2 Reyes 22:8"
+  },
+  {
+    "id": "rey14",
+    "category": "reyes",
+    "difficulty": "medio",
+    "question": "¿A qué profeta mandó Dios casarse como señal de la infidelidad de Israel?",
+    "options": ["Oseas", "Amós", "Joel", "Miqueas"],
+    "answer": "Oseas",
+    "explanation": "Su matrimonio fue una parábola viva de un pueblo que se apartaba de su Dios.",
+    "reference": "Oseas 1:2"
+  },
+  {
+    "id": "rey15",
+    "category": "reyes",
+    "difficulty": "dificil",
+    "question": "¿Qué profeta pidió una doble porción del espíritu de Elías?",
+    "options": ["Eliseo", "Giezi", "Abdías", "Micaías"],
+    "answer": "Eliseo",
+    "explanation": "Elías le dijo que cosa difícil había pedido, pero que lo recibiría si le veía cuando fuera arrebatado.",
+    "reference": "2 Reyes 2:9"
+  },
+  {
+    "id": "rey16",
+    "category": "reyes",
+    "difficulty": "dificil",
+    "question": "¿Bajo qué rey se dividió el reino de Israel?",
+    "options": ["Roboam", "Jeroboam", "Abías", "Asa"],
+    "answer": "Roboam",
+    "explanation": "Roboam, hijo de Salomón, desechó el consejo de los ancianos e Israel se apartó de la casa de David.",
+    "reference": "1 Reyes 12:19"
+  },
+  {
+    "id": "rey17",
+    "category": "reyes",
+    "difficulty": "dificil",
+    "question": "¿Qué profeta fue echado en una cisterna llena de cieno?",
+    "options": ["Jeremías", "Ezequiel", "Daniel", "Habacuc"],
+    "answer": "Jeremías",
+    "explanation": "Lo bajaron con sogas a la cisterna de Malquías, donde no había agua sino lodo.",
+    "reference": "Jeremías 38:6"
+  },
+  {
+    "id": "rey18",
+    "category": "reyes",
+    "difficulty": "dificil",
+    "question": "¿Cuántos años reinó David?",
+    "options": ["Cuarenta", "Treinta", "Veinte", "Cincuenta"],
+    "answer": "Cuarenta",
+    "explanation": "Reinó siete años y seis meses en Hebrón y treinta y tres años en Jerusalén.",
+    "reference": "2 Samuel 5:4"
+  },
+  {
+    "id": "rey19",
+    "category": "reyes",
+    "difficulty": "dificil",
+    "question": "¿Qué rey asirio subió contra Judá en tiempos de Ezequías?",
+    "options": ["Senaquerib", "Salmanasar", "Tiglat-pileser", "Nabucodonosor"],
+    "answer": "Senaquerib",
+    "explanation": "Subió contra todas las ciudades fortificadas de Judá en el año catorce del rey Ezequías.",
+    "reference": "2 Reyes 18:13"
+  },
+  {
+    "id": "rey20",
+    "category": "reyes",
+    "difficulty": "dificil",
+    "question": "¿Qué profeta anunció que el Mesías nacería en Belén?",
+    "options": ["Miqueas", "Isaías", "Zacarías", "Malaquías"],
+    "answer": "Miqueas",
+    "explanation": "De Belén Efrata, pequeña entre las familias de Judá, saldría el que sería Señor en Israel.",
+    "reference": "Miqueas 5:2"
+  },
+  {
+    "id": "rey21",
+    "category": "reyes",
+    "difficulty": "dificil",
+    "question": "¿Quién dirigió la reconstrucción de los muros de Jerusalén?",
+    "options": ["Nehemías", "Esdras", "Zorobabel", "Hageo"],
+    "answer": "Nehemías",
+    "explanation": "Animó al pueblo diciendo: venid, edifiquemos el muro de Jerusalén y no estemos más en oprobio.",
+    "reference": "Nehemías 2:17"
+  }
+]
