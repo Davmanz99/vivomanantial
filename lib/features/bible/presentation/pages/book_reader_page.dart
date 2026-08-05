@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/async_value_view.dart';
+import '../../../../shared/widgets/reader_chrome.dart';
 import '../../domain/bible_books.dart';
 import '../../domain/entities/bible_verse.dart';
 import '../providers/bible_audio_controller.dart';
@@ -11,6 +13,7 @@ import '../providers/bible_providers.dart';
 import '../providers/reading_progress_providers.dart';
 import '../widgets/chapter_picker_sheet.dart';
 import '../widgets/verse_actions_sheet.dart';
+import 'bible_search_page.dart';
 
 /// One row of the reader. Lets it render as a lazy list instead of one giant
 /// `RichText`, which is what allows per-verse spacing and tap targets.
@@ -226,6 +229,15 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
       appBar: AppBar(
         leading: const AppBackButton(fallbackLocation: '/bible'),
         title: const Text('Vivo Manantial'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.manage_search),
+            tooltip: 'Buscar en el texto',
+            // Reachable from the page where a half-remembered verse usually
+            // comes to mind: the one being read.
+            onPressed: () => context.push(BibleSearchPage.route),
+          ),
+        ],
       ),
       body: AsyncValueView(
         value: book,
@@ -296,52 +308,60 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
     final colorScheme = Theme.of(context).colorScheme;
     final chapter = _chapter;
 
+    final isRead = ref.watch(readChaptersProvider).contains(
+          readChapterKey(widget.bookName, chapter),
+        );
+
     return Column(
       children: [
-        _ChapterNavigator(
+        ReaderNavigator(
           label: '${widget.bookName} $chapter',
+          icon: Icons.menu_book_outlined,
           onTapLabel: _pickChapter,
           onPrevious: chapter > 1 ? () => _goToChapter(chapter - 1) : null,
           onNext: chapter < chapterCount ? () => _goToChapter(chapter + 1) : null,
+          previousTooltip: 'Capítulo anterior',
+          nextTooltip: 'Capítulo siguiente',
         ),
         const SizedBox(height: 14),
-        _ReaderToolbar(
-          isNarrating: audio.isActive,
-          isRead: ref.watch(readChaptersProvider).contains(
-                readChapterKey(widget.bookName, chapter),
-              ),
-          onToggleRead: () => _toggleRead(chapter),
+        ReaderToolbar(
           onIncrease: ref.read(readerFontSizeProvider.notifier).increase,
           onDecrease: ref.read(readerFontSizeProvider.notifier).decrease,
-          onToggleNarration: () {
-            final controller = ref.read(bibleAudioControllerProvider.notifier);
-            if (audio.isActive) {
-              controller.stop();
-            } else {
-              controller.play(verses, fromIndex: 0);
-            }
-          },
+          actions: [
+            IconButton(
+              icon: Icon(
+                isRead ? Icons.check_circle : Icons.check_circle_outline,
+                size: 21,
+                color: isRead ? colorScheme.primary : null,
+              ),
+              tooltip: isRead ? 'Quitar marca de leído' : 'Marcar capítulo como leído',
+              onPressed: () => _toggleRead(chapter),
+            ),
+            TextButton.icon(
+              onPressed: () {
+                final controller = ref.read(bibleAudioControllerProvider.notifier);
+                if (audio.isActive) {
+                  controller.stop();
+                } else {
+                  controller.play(verses, fromIndex: 0);
+                }
+              },
+              icon: Icon(
+                audio.isActive ? Icons.stop_rounded : Icons.headphones_rounded,
+                size: 19,
+              ),
+              label: Text(audio.isActive ? 'Detener' : 'Escuchar'),
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 26),
-        Text(
-          '${widget.bookName} $chapter',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 27,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.5,
-            color: colorScheme.onSurface,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '${verses.length} versículos · $chapterCount capítulos en el libro',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 13,
-            fontStyle: FontStyle.italic,
-            color: colorScheme.onSurfaceVariant,
-          ),
+        ReaderTitle(
+          title: '${widget.bookName} $chapter',
+          subtitle: '${verses.length} versículos · $chapterCount capítulos en el libro',
         ),
         const SizedBox(height: 22),
       ],
@@ -517,175 +537,6 @@ class _ChapterEndCard extends ConsumerWidget {
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// The centred chapter selector: a tappable pill that opens the chapter
-/// search, flanked by the step-through arrows. Reading straight through a
-/// book used to mean typing the next number into a dialog every time.
-class _ChapterNavigator extends StatelessWidget {
-  const _ChapterNavigator({
-    required this.label,
-    required this.onTapLabel,
-    required this.onPrevious,
-    required this.onNext,
-  });
-
-  final String label;
-  final VoidCallback onTapLabel;
-  final VoidCallback? onPrevious;
-  final VoidCallback? onNext;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        IconButton(
-          icon: const Icon(Icons.chevron_left),
-          tooltip: 'Capítulo anterior',
-          onPressed: onPrevious,
-        ),
-        Flexible(child: _ChapterPill(label: label, onTap: onTapLabel)),
-        IconButton(
-          icon: const Icon(Icons.chevron_right),
-          tooltip: 'Capítulo siguiente',
-          onPressed: onNext,
-        ),
-      ],
-    );
-  }
-}
-
-/// The tappable chapter label at the top of the reader.
-class _ChapterPill extends StatelessWidget {
-  const _ChapterPill({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Material(
-      color: AppTheme.panelBackground(colorScheme),
-      borderRadius: BorderRadius.circular(24),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(Icons.menu_book_outlined, size: 17, color: colorScheme.primary),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The reading-comfort strip under the chapter pill: text smaller / larger,
-/// and the entry point to the narration.
-class _ReaderToolbar extends StatelessWidget {
-  const _ReaderToolbar({
-    required this.isNarrating,
-    required this.isRead,
-    required this.onToggleRead,
-    required this.onIncrease,
-    required this.onDecrease,
-    required this.onToggleNarration,
-  });
-
-  final bool isNarrating;
-  final bool isRead;
-
-  /// `null` in the whole-book view, where no single chapter is on screen.
-  final VoidCallback? onToggleRead;
-
-  final VoidCallback onIncrease;
-  final VoidCallback onDecrease;
-  final VoidCallback onToggleNarration;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    Widget divider() => SizedBox(
-          height: 22,
-          child: VerticalDivider(
-            width: 1,
-            color: colorScheme.outlineVariant.withValues(alpha: 0.5),
-          ),
-        );
-
-    return Center(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
-          color: AppTheme.panelBackground(colorScheme),
-          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-          border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              icon: const Icon(Icons.text_decrease, size: 20),
-              tooltip: 'Disminuir tamaño de texto',
-              onPressed: onDecrease,
-            ),
-            divider(),
-            IconButton(
-              icon: const Icon(Icons.text_increase, size: 22),
-              tooltip: 'Aumentar tamaño de texto',
-              onPressed: onIncrease,
-            ),
-            if (onToggleRead != null) ...[
-              divider(),
-              IconButton(
-                icon: Icon(
-                  isRead ? Icons.check_circle : Icons.check_circle_outline,
-                  size: 21,
-                  color: isRead ? colorScheme.primary : null,
-                ),
-                tooltip: isRead ? 'Quitar marca de leído' : 'Marcar capítulo como leído',
-                onPressed: onToggleRead,
-              ),
-            ],
-            divider(),
-            TextButton.icon(
-              onPressed: onToggleNarration,
-              icon: Icon(isNarrating ? Icons.stop_rounded : Icons.headphones_rounded, size: 19),
-              label: Text(isNarrating ? 'Detener' : 'Escuchar'),
-              style: TextButton.styleFrom(
-                visualDensity: VisualDensity.compact,
-                textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

@@ -21,6 +21,11 @@ dependencies:
   # would drop Android 5 devices. 19 keeps minSdk at 21.
   flutter_local_notifications: ^19.0.0
   timezone: ^0.10.0
+  # The order of service and the sermon sheet are printed on paper as often
+  # as they are read on screen — for anyone leading who would rather not
+  # stand up with a phone in their hand.
+  pdf: ^3.11.0
+  printing: ^5.13.0
 
 dev_dependencies:
   flutter_test:
@@ -38,6 +43,11 @@ flutter:
   assets:
     - assets/libros/
     - assets/data/
+    # Built from the two Strong's SQLite modules by
+    # `tool/build_strong_assets.py`; see that file for the sources.
+    - assets/strong/index.txt
+    - assets/strong/dict/
+    - assets/strong/libros/
     - assets/icon.png
 
 

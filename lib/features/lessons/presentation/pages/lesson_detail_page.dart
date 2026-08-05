@@ -2,12 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/services/share_service.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/missing_content.dart';
+import '../../../../shared/widgets/reader_chrome.dart';
+import '../../../../shared/widgets/section_heading.dart';
 import '../../../../shared/widgets/share_button.dart';
+import '../../../../shared/widgets/study_layout.dart';
+import '../../../bible/presentation/providers/bible_providers.dart';
 import '../../../bible/presentation/widgets/bible_reference_text.dart';
 import '../../../favorites/domain/entities/saved_item.dart';
 import '../../../favorites/presentation/widgets/save_button.dart';
+import '../../../notes/presentation/widgets/notes_section.dart';
 import '../../domain/entities/lesson.dart';
 import '../providers/lesson_providers.dart';
 
@@ -44,7 +50,10 @@ class LessonDetailPage extends ConsumerWidget {
   }
 }
 
-class _LessonView extends StatelessWidget {
+/// A lesson, read the way a chapter or a hymn is read: the app's name in the
+/// bar, the lesson's own title in the body under the same toolbar, and saving
+/// and sharing in that toolbar rather than as two icons in the app bar.
+class _LessonView extends ConsumerWidget {
   const _LessonView({required this.lesson});
 
   final Lesson lesson;
@@ -72,53 +81,80 @@ class _LessonView extends StatelessWidget {
       );
 
   @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final savedItem = _savedItem();
+
+    // The size the Bible, the hymnal and the apuntes are read at, so the
+    // toolbar's zoom means the same thing here as everywhere else.
+    final fontSize = ref.watch(readerFontSizeProvider);
+    final fontController = ref.read(readerFontSizeProvider.notifier);
+
+    final factStyle = TextStyle(
+      fontSize: fontSize * 0.85,
+      height: 1.45,
+      color: colorScheme.onSurface,
+    );
+    final pointStyle = TextStyle(
+      fontSize: fontSize,
+      height: 1.6,
+      fontFamilyFallback: AppTheme.scriptureFontFallback,
+      color: colorScheme.onSurface,
+    );
+
+    final centralTruth = lesson.centralTruth;
 
     return Scaffold(
       appBar: AppBar(
         leading: const AppBackButton(fallbackLocation: '/lessons'),
-        title: Text(
-          lesson.title,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          SaveButton(item: _savedItem()),
-          ShareButton(textBuilder: _shareText, subject: lesson.title),
-        ],
+        title: const Text('Vivo Manantial'),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Fecha: ${lesson.date}', style: textTheme.titleLarge),
-            const SizedBox(height: 8),
-            BibleReferenceText(
-              'Lección: ${lesson.reference}',
-              style: textTheme.titleLarge,
-            ),
-            if (lesson.centralTruth != null) ...[
-              const SizedBox(height: 8),
-              Text('Verdad Central: ${lesson.centralTruth}', style: textTheme.titleLarge),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+        children: [
+          ReaderToolbar(
+            onIncrease: fontController.increase,
+            onDecrease: fontController.decrease,
+            actions: [
+              SaveButton(item: savedItem, saveTooltip: 'Guardar lección'),
+              ShareButton(textBuilder: _shareText, subject: lesson.title),
             ],
-            const SizedBox(height: 16),
-            Text(
-              'Temas:',
-              style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            for (var index = 0; index < lesson.points.length; index++)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Text('${index + 1}.', style: textTheme.titleLarge),
-                title: BibleReferenceText(
-                  lesson.points[index],
-                  style: textTheme.titleLarge,
-                ),
+          ),
+          const SizedBox(height: 26),
+          ReaderTitle(
+            eyebrow: 'Temario',
+            title: lesson.title,
+            subtitle: lesson.date,
+          ),
+          const SizedBox(height: 22),
+          // The date is already under the title, so the panel carries only
+          // what the title cannot.
+          StudyFactsPanel(
+            facts: [
+              StudyFact(
+                icon: Icons.menu_book_outlined,
+                label: 'Lección',
+                value: BibleReferenceText(lesson.reference, style: factStyle),
               ),
-          ],
-        ),
+              if (centralTruth != null)
+                StudyFact(
+                  icon: Icons.lightbulb_outline,
+                  label: 'Verdad central',
+                  value: Text(centralTruth, style: factStyle),
+                ),
+            ],
+          ),
+          const SizedBox(height: 26),
+          const SectionHeading(title: 'Temas'),
+          const SizedBox(height: 6),
+          for (var index = 0; index < lesson.points.length; index++)
+            StudyPointRow(
+              number: index + 1,
+              child: BibleReferenceText(lesson.points[index], style: pointStyle),
+            ),
+          const SizedBox(height: 26),
+          NotesSection(contentKey: savedItem.key, title: lesson.title),
+        ],
       ),
     );
   }

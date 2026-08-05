@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/text_normalizer.dart';
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/content_row.dart';
@@ -9,10 +10,12 @@ import '../../../../shared/widgets/empty_search_results.dart';
 import '../../../../shared/widgets/icon_tile.dart';
 import '../../../../shared/widgets/page_header.dart';
 import '../../../../shared/widgets/search_field.dart';
+import '../../../strong/presentation/pages/strong_dictionary_page.dart';
 import '../../domain/bible_books.dart';
 import '../../domain/bible_reader_route.dart';
 import '../providers/reading_progress_providers.dart';
 import '../widgets/chapter_picker_sheet.dart';
+import 'bible_search_page.dart';
 
 /// The book picker, split by testament.
 ///
@@ -57,6 +60,18 @@ class _BookSelectorPageState extends State<BookSelectorPage> {
         appBar: AppBar(
           leading: const AppBackButton(fallbackLocation: '/'),
           title: const Text('Vivo Manantial'),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.manage_search),
+              tooltip: 'Buscar en el texto',
+              onPressed: () => context.push(BibleSearchPage.routeFor(_query)),
+            ),
+            IconButton(
+              icon: const Icon(Icons.translate),
+              tooltip: 'Diccionario Strong',
+              onPressed: () => context.push(StrongDictionaryPage.route),
+            ),
+          ],
         ),
         body: Column(
           children: [
@@ -184,13 +199,27 @@ class _SearchResults extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final matches = bibleBooks.where((book) => matchesQuery(book, query)).toList();
 
-    if (matches.isEmpty) return EmptySearchResults(query: query);
+    // Typing here is a guess at what the box does. Words that name no book
+    // are almost always words *from* a verse, so the way on is offered right
+    // where that guess lands rather than hidden behind the app bar's icon.
+    if (matches.isEmpty) {
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+        children: [
+          _FullTextSearchRow(query: query),
+          const SizedBox(height: 20),
+          EmptySearchResults(query: query),
+        ],
+      );
+    }
 
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-      itemCount: matches.length,
+      itemCount: matches.length + 1,
       separatorBuilder: (context, index) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
+        if (index == matches.length) return _FullTextSearchRow(query: query);
+
         final book = matches[index];
         final testament = testamentOf(book);
         return ContentRow(
@@ -200,6 +229,48 @@ class _SearchResults extends StatelessWidget {
           onTap: () => onOpen(book),
         );
       },
+    );
+  }
+}
+
+/// Carries the words typed into the book box over to the text search, which
+/// is where they belong when they are not the name of a book.
+class _FullTextSearchRow extends StatelessWidget {
+  const _FullTextSearchRow({required this.query});
+
+  final String query;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Material(
+      color: colorScheme.primary.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+        onTap: () => context.push(BibleSearchPage.routeFor(query)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          child: Row(
+            children: [
+              Icon(Icons.manage_search, size: 20, color: colorScheme.primary),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Buscar "$query" en el texto de la Biblia',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right, size: 18, color: colorScheme.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
