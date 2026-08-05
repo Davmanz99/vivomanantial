@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:vivo_manantial/features/bible/domain/entities/bible_verse.dart';
 import 'package:vivo_manantial/features/bible/domain/repositories/bible_repository.dart';
+import 'package:vivo_manantial/features/bible/domain/verse_search.dart';
 import 'package:vivo_manantial/features/bible/presentation/providers/bible_providers.dart';
 import 'package:vivo_manantial/features/games/domain/entities/answer_review.dart';
 import 'package:vivo_manantial/features/games/domain/entities/game_mode.dart';
@@ -51,6 +52,13 @@ class _FakeBibleRepository implements BibleRepository {
     return _verses
         .where((verse) => verse.book == book && (chapter == null || verse.chapter == chapter))
         .toList();
+  }
+
+  /// Nothing here goes near the word search; `bible_search_test.dart` covers
+  /// it against a real index.
+  @override
+  Future<VerseSearchIndex> buildSearchIndex() async {
+    return VerseSearchIndex(indexBookVerses(_verses, firstPosition: 0));
   }
 }
 
