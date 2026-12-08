@@ -9,9 +9,16 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- Android 11+ hides other packages unless declared here; without this
          the text-to-speech engine used by the Bible narrator is invisible. -->
+    <!-- Spoken requests in the Bible reader ("Salmos 3 del 1 al 8"). Asked
+         for the first time the microphone button is pressed, never before. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+        <!-- The speech recogniser, hidden from Android 11+ otherwise. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
     </queries>
     <application
@@ -39,6 +46,22 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Sign-in comes back here: after Google or the e-mailed magic
+                 link, the browser opens vivomanantial://login and supabase_flutter
+                 picks the session out of it. Must match
+                 SupabaseConfig.authRedirectUri and the redirect URLs allowed
+                 in the Supabase dashboard. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="vivomanantial" android:host="login"/>
+            </intent-filter>
+            <!-- Flutter would otherwise also hand that link to go_router as
+                 a route to open. It is only meant for supabase_flutter. -->
+            <meta-data
+                android:name="flutter_deeplinking_enabled"
+                android:value="false"/>
         </activity>
         <!-- flutter_local_notifications: delivers a scheduled reminder, and
              re-registers the pending ones after a reboot or an app update. -->

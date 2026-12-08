@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/presentation/pages/account_page.dart';
 import '../features/bible/presentation/pages/bible_search_page.dart';
 import '../features/bible/presentation/pages/book_reader_page.dart';
 import '../features/bible/presentation/pages/book_selector_page.dart';
@@ -33,6 +34,7 @@ final appRouter = GoRouter(
   routes: [
     GoRoute(path: '/', builder: (context, state) => const HomePage()),
     GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
+    GoRoute(path: AccountPage.route, builder: (context, state) => const AccountPage()),
     GoRoute(path: '/saved', builder: (context, state) => const SavedItemsPage()),
     GoRoute(path: '/games', builder: (context, state) => const GamesHubPage()),
     GoRoute(
@@ -133,6 +135,8 @@ final appRouter = GoRouter(
             // verse — a reference inside a lesson, a saved verse, a game's
             // verse panel.
             initialVerse: int.tryParse(state.uri.queryParameters['verse'] ?? ''),
+            initialToVerse: int.tryParse(state.uri.queryParameters['to'] ?? ''),
+            autoplay: state.uri.queryParameters['leer'] == '1',
           ),
           routes: [
             // Nested under the book so the word study keeps the reader

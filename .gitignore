@@ -50,3 +50,11 @@ app.*.map.json
 key/
 *.jks
 *.keystore
+
+# APKs built to hand out — 60 MB binaries that do not belong in the repo.
+/*.apk
+
+# Configuración de Supabase para compilar (`--dart-define-from-file`).
+# Se copia desde env/supabase.example.json y se completa en cada máquina.
+/env/*.json
+!/env/*.example.json
