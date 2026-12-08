@@ -159,6 +159,16 @@ void main() {
       expect(find.text('Continuar con Google'), findsOneWidget);
     });
 
+    testWidgets('con sesión, el inicio saluda por el primer nombre', (tester) async {
+      final auth = _FakeAuthRepository()
+        ..signInAs(const AppUser(id: 'u1', email: 'x@example.com', displayName: 'David Manzor'));
+      await openHome(tester, [authRepositoryProvider.overrideWithValue(auth)]);
+
+      expect(find.text('Bienvenido, David'), findsOneWidget);
+      // Already signed in, so nobody is asked to make an account.
+      expect(find.text('¿Quieres guardar tu progreso?'), findsNothing);
+    });
+
     testWidgets('sin backend no pregunta nada', (tester) async {
       await openHome(tester, const []);
 

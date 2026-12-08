@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/date_utils.dart';
 import '../../../../shared/widgets/page_header.dart';
+import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../games/presentation/providers/game_providers.dart';
 
 const _spanishWeekdays = [
@@ -30,6 +31,12 @@ String homeGreeting(DateTime date) {
   return 'Buenas noches';
 }
 
+/// "Bienvenido, David" for a signed-in reader whose first name is known;
+/// otherwise the greeting that follows the clock. The date above it keeps
+/// saying that the screen is about today either way.
+String homeTitle(DateTime date, {String? firstName}) =>
+    firstName == null ? homeGreeting(date) : 'Bienvenido, $firstName';
+
 /// The top of the home screen: today's date, a greeting that follows the
 /// clock, and the day streak.
 ///
@@ -44,6 +51,7 @@ class HomeGreeting extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final now = DateTime.now();
     final streak = ref.watch(gameProfileProvider).dayStreak;
+    final firstName = ref.watch(authUserProvider.select((user) => user?.firstName));
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,7 +59,7 @@ class HomeGreeting extends ConsumerWidget {
         Expanded(
           child: PageHeader(
             eyebrow: homeDateLabel(now),
-            title: homeGreeting(now),
+            title: homeTitle(now, firstName: firstName),
           ),
         ),
         if (streak > 0) ...[
