@@ -19,6 +19,7 @@ class _FakeAuthRepository implements AuthRepository {
   final _changes = StreamController<AppUser?>.broadcast();
   final sentLinks = <String>[];
   int googleRequests = 0;
+  int deletions = 0;
   AppUser? _user;
 
   void signInAs(AppUser user) {
@@ -45,6 +46,12 @@ class _FakeAuthRepository implements AuthRepository {
   Future<void> signOut() async {
     _user = null;
     _changes.add(null);
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    deletions++;
+    await signOut();
   }
 }
 
@@ -111,6 +118,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Continuar con Google'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('eliminar la cuenta pide confirmación', (tester) async {
+    final auth = _FakeAuthRepository()
+      ..signInAs(const AppUser(id: 'u1', email: 'lector@example.com', displayName: 'Ana'));
+    await _openSettings(tester, [authRepositoryProvider.overrideWithValue(auth)]);
+    await tester.tap(find.text('Cuenta'));
+    await tester.pumpAndSettle();
+    expect(find.text('Política de privacidad'), findsOneWidget);
+
+    // Backing out of the dialog deletes nothing.
+    await tester.tap(find.text('Eliminar cuenta'));
+    await tester.pumpAndSettle();
+    expect(find.text('¿Eliminar tu cuenta?'), findsOneWidget);
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect(auth.deletions, 0);
+    expect(find.text('Ana'), findsOneWidget);
+
+    await tester.tap(find.text('Eliminar cuenta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Eliminar cuenta'));
+    await tester.pumpAndSettle();
+    expect(auth.deletions, 1);
+    expect(find.text('Tu cuenta fue eliminada.'), findsOneWidget);
+    expect(find.text('Continuar con Google'), findsOneWidget);
   });
 
   group('primer inicio', () {

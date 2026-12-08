@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../../../core/config/legal_links.dart';
 
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../domain/entities/app_user.dart';
@@ -29,6 +32,17 @@ class AccountPage extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
           if (user == null) const _SignInOptions() else _SignedIn(user: user),
+          const SizedBox(height: 16),
+          Center(
+            child: TextButton.icon(
+              onPressed: () => launchUrl(
+                Uri.parse(privacyPolicyUrl),
+                mode: LaunchMode.externalApplication,
+              ),
+              icon: const Icon(Icons.privacy_tip_outlined),
+              label: const Text('Política de privacidad'),
+            ),
+          ),
         ],
       ),
     );
@@ -54,6 +68,49 @@ class _SignedInState extends ConsumerState<_SignedIn> {
     } on AuthFailure catch (failure) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(failure.message)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _deleteAccount() async {
+    final colorScheme = Theme.of(context).colorScheme;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('¿Eliminar tu cuenta?'),
+        content: const Text(
+          'Se borran para siempre tu progreso guardado en la nube, tu iglesia, '
+          'los quizzes que creaste y tus partidas. No se puede deshacer.\n\n'
+          'Lo que está guardado solo en este teléfono, como tus favoritos, se queda.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: colorScheme.error,
+              foregroundColor: colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Eliminar cuenta'),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+
+    // Kept before the await: once the account is gone this card leaves the
+    // screen, but the page and its messenger stay.
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await ref.read(authRepositoryProvider).deleteAccount();
+      messenger.showSnackBar(const SnackBar(content: Text('Tu cuenta fue eliminada.')));
+    } on AuthFailure catch (failure) {
+      messenger.showSnackBar(SnackBar(content: Text(failure.message)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -88,6 +145,12 @@ class _SignedInState extends ConsumerState<_SignedIn> {
               onPressed: _busy ? null : _signOut,
               icon: const Icon(Icons.logout),
               label: const Text('Cerrar sesión'),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: _busy ? null : _deleteAccount,
+              style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+              child: const Text('Eliminar cuenta'),
             ),
           ],
         ),

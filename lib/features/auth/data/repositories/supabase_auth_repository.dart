@@ -6,9 +6,11 @@ import '../../domain/entities/app_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 
 class SupabaseAuthRepository implements AuthRepository {
-  SupabaseAuthRepository(this._auth);
+  SupabaseAuthRepository(this._client);
 
-  final GoTrueClient _auth;
+  final SupabaseClient _client;
+
+  GoTrueClient get _auth => _client.auth;
 
   @override
   bool get isAvailable => true;
@@ -66,6 +68,25 @@ class SupabaseAuthRepository implements AuthRepository {
       await _auth.signOut();
     } on AuthException catch (error) {
       throw AuthFailure(_describe(error));
+    }
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    try {
+      await _client.rpc<void>('delete_my_account');
+    } on PostgrestException catch (error) {
+      debugPrint('Error al eliminar la cuenta: ${error.code} ${error.message}');
+      throw const AuthFailure(
+        'No se pudo eliminar la cuenta. Revisa tu conexión e inténtalo de nuevo.',
+      );
+    }
+    // The account is gone, so the server has nothing left to sign out of:
+    // only forget the session kept on this device.
+    try {
+      await _auth.signOut(scope: SignOutScope.local);
+    } on AuthException catch (error) {
+      debugPrint('Cuenta eliminada; cierre de sesión local: ${error.message}');
     }
   }
 
