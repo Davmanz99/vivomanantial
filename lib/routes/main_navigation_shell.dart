@@ -45,6 +45,18 @@ class MainNavigationShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final index = navigationShell.currentIndex;
     final wide = MediaQuery.sizeOf(context).width >= railBreakpoint;
+    // Spelled out with their colours: a style given here replaces Material's
+    // default instead of merging with it, and without a colour the labels
+    // came out white on the light theme.
+    final colors = Theme.of(context).colorScheme;
+    const labelSize = 13.5;
+    const iconSize = 28.0;
+    final selectedLabel =
+        TextStyle(fontSize: labelSize, fontWeight: FontWeight.w800, color: colors.onSurface);
+    final unselectedLabel =
+        TextStyle(fontSize: labelSize, fontWeight: FontWeight.w600, color: colors.onSurfaceVariant);
+    final selectedIcon = IconThemeData(size: iconSize, color: colors.onSecondaryContainer);
+    final unselectedIcon = IconThemeData(size: iconSize, color: colors.onSurfaceVariant);
 
     final body = wide
         ? Row(
@@ -56,12 +68,10 @@ class MainNavigationShell extends StatelessWidget {
                   onDestinationSelected: _select,
                   labelType: NavigationRailLabelType.all,
                   minWidth: 88,
-                  selectedIconTheme: const IconThemeData(size: 28),
-                  unselectedIconTheme: const IconThemeData(size: 28),
-                  selectedLabelTextStyle:
-                      const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
-                  unselectedLabelTextStyle:
-                      const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                  selectedIconTheme: selectedIcon,
+                  unselectedIconTheme: unselectedIcon,
+                  selectedLabelTextStyle: selectedLabel,
+                  unselectedLabelTextStyle: unselectedLabel,
                   groupAlignment: -0.85,
                   destinations: [
                     for (final section in _sections)
@@ -95,13 +105,13 @@ class MainNavigationShell extends StatelessWidget {
                 // Larger than Material's default: the bar is how most of the
                 // app is reached now, and many readers are older eyes.
                 data: NavigationBarThemeData(
-                  iconTheme: const WidgetStatePropertyAll(IconThemeData(size: 28)),
+                  iconTheme: WidgetStateProperty.resolveWith(
+                    (states) =>
+                        states.contains(WidgetState.selected) ? selectedIcon : unselectedIcon,
+                  ),
                   labelTextStyle: WidgetStateProperty.resolveWith(
-                    (states) => TextStyle(
-                      fontSize: 13.5,
-                      fontWeight:
-                          states.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
-                    ),
+                    (states) =>
+                        states.contains(WidgetState.selected) ? selectedLabel : unselectedLabel,
                   ),
                 ),
                 child: NavigationBar(

@@ -13,6 +13,7 @@ import '../../../favorites/presentation/providers/saved_items_providers.dart';
 import '../../../games/presentation/widgets/daily_challenge_card.dart';
 import '../../../service/presentation/pages/service_order_page.dart';
 import '../../../service/presentation/providers/service_order_providers.dart';
+import '../../../quizzes/presentation/widgets/pending_quiz_join.dart';
 import '../widgets/home_greeting.dart';
 import '../widgets/upcoming_classes.dart';
 
@@ -41,57 +42,59 @@ class HomePage extends ConsumerWidget {
     final savedCount = ref.watch(savedItemsProvider).length;
 
     return AccountInvite(
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Vivo Manantial'),
-          actions: [
-            IconButton(
-              icon: Badge(
-                isLabelVisible: serviceCount > 0,
-                label: Text('$serviceCount'),
-                child: const Icon(Icons.list_alt_rounded),
+      child: PendingQuizJoin(
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('Vivo Manantial'),
+            actions: [
+              IconButton(
+                icon: Badge(
+                  isLabelVisible: serviceCount > 0,
+                  label: Text('$serviceCount'),
+                  child: const Icon(Icons.list_alt_rounded),
+                ),
+                tooltip: 'Orden del culto',
+                onPressed: () => context.push(ServiceOrderPage.route),
               ),
-              tooltip: 'Orden del culto',
-              onPressed: () => context.push(ServiceOrderPage.route),
-            ),
-            IconButton(
-              icon: Badge(
-                isLabelVisible: savedCount > 0,
-                label: Text('$savedCount'),
-                child: const Icon(Icons.bookmark_border_rounded),
+              IconButton(
+                icon: Badge(
+                  isLabelVisible: savedCount > 0,
+                  label: Text('$savedCount'),
+                  child: const Icon(Icons.bookmark_border_rounded),
+                ),
+                tooltip: 'Guardados',
+                onPressed: () => context.push('/saved'),
               ),
-              tooltip: 'Guardados',
-              onPressed: () => context.push('/saved'),
-            ),
-            IconButton(
-              icon: const Icon(Icons.settings_outlined),
-              tooltip: 'Ajustes',
-              onPressed: () => context.push('/settings'),
-            ),
-          ],
-        ),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-          children: [
-            const HomeGreeting(),
-            const SizedBox(height: 22),
-            const DailyVerseCard(),
-            const SizedBox(height: 26),
-            const SectionHeading(title: 'Para hoy'),
-            const SizedBox(height: 10),
-            // Progress and "continue reading" in one card — they answer the
-            // same question ("where am I?"), and it hides itself until there is
-            // something to report.
-            const ReadingPlanCard(),
-            if (showsPlan) const SizedBox(height: 10),
-            // Lifted out of the games hub: it is the only thing in the app that
-            // expires at midnight, and it was two taps away from the screen the
-            // reader actually opens.
-            const DailyChallengeCard(),
-            const SizedBox(height: 10),
-            const _MoreGamesRow(),
-            const UpcomingClasses(),
-          ],
+              IconButton(
+                icon: const Icon(Icons.settings_outlined),
+                tooltip: 'Ajustes',
+                onPressed: () => context.push('/settings'),
+              ),
+            ],
+          ),
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+            children: [
+              const HomeGreeting(),
+              const SizedBox(height: 22),
+              const DailyVerseCard(),
+              const SizedBox(height: 26),
+              const SectionHeading(title: 'Para hoy'),
+              const SizedBox(height: 10),
+              // Progress and "continue reading" in one card — they answer the
+              // same question ("where am I?"), and it hides itself until there is
+              // something to report.
+              const ReadingPlanCard(),
+              if (showsPlan) const SizedBox(height: 10),
+              // Lifted out of the games hub: it is the only thing in the app that
+              // expires at midnight, and it was two taps away from the screen the
+              // reader actually opens.
+              const DailyChallengeCard(),
+              const SizedBox(height: 10),
+              const _MoreGamesRow(),
+              const UpcomingClasses(),
+            ],
+          ),
         ),
       ),
     );

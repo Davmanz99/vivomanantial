@@ -8,6 +8,7 @@ import '../../../../shared/widgets/content_row.dart';
 import '../../../../shared/widgets/icon_tile.dart';
 import '../../../../shared/widgets/page_header.dart';
 import '../../../../shared/widgets/section_heading.dart';
+import '../../../quizzes/presentation/pages/quizzes_page.dart';
 import '../../domain/entities/game_mode.dart';
 import '../providers/game_providers.dart';
 import '../widgets/daily_challenge_card.dart';
@@ -51,6 +52,15 @@ class GamesHubPage extends ConsumerWidget {
           const _ProfileCard(),
           const SizedBox(height: 16),
           const DailyChallengeCard(),
+          const SizedBox(height: 22),
+          const SectionHeading(title: 'En grupo'),
+          const SizedBox(height: 10),
+          ContentRow(
+            leading: IconTile(icon: Icons.qr_code_2, color: colorScheme.secondary),
+            title: 'Quiz en vivo',
+            subtitle: 'Crea tu quiz y juega con todos escaneando un QR.',
+            onTap: () => context.push(QuizzesPage.route),
+          ),
           const SizedBox(height: 22),
           const SectionHeading(title: 'Modos de juego'),
           const SizedBox(height: 10),
