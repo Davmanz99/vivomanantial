@@ -377,7 +377,8 @@ class _SheetPreview extends StatelessWidget {
               ),
             ),
             if (resolving)
-              const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+              const SizedBox(
+                  width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
           ],
         ),
         const SizedBox(height: 12),
@@ -533,9 +534,8 @@ class _OrderPill extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: borderRadius,
             border: Border.all(
-              color: current
-                  ? colorScheme.primary
-                  : colorScheme.outlineVariant.withValues(alpha: 0.6),
+              color:
+                  current ? colorScheme.primary : colorScheme.outlineVariant.withValues(alpha: 0.6),
             ),
           ),
           child: Text(

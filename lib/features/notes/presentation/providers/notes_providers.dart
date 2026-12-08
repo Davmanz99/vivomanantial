@@ -10,8 +10,7 @@ final notesRepositoryProvider = Provider<NotesRepository>((ref) {
   return NotesRepositoryImpl(NotesLocalDataSource(ref.watch(sharedPreferencesProvider)));
 });
 
-final notesProvider =
-    NotifierProvider<NotesController, Map<String, Note>>(NotesController.new);
+final notesProvider = NotifierProvider<NotesController, Map<String, Note>>(NotesController.new);
 
 /// Owns the apuntes, keyed by content so a lesson screen can look up its own
 /// note without scanning the list. Synchronous throughout, like the saved

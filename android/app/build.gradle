@@ -58,7 +58,10 @@ android {
         // Held at 21 on purpose: raising it to 24 would drop Android 5
         // devices, and nothing the app uses requires it.
         minSdkVersion flutter.minSdkVersion
-        targetSdk 35
+        // Play stops accepting updates below 36 on 2026-08-30. Android 16
+        // makes edge-to-edge non-optional and turns on predictive back, both
+        // of which the app already handles — see the `SafeArea` in main.dart.
+        targetSdk 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }

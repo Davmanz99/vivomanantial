@@ -14,6 +14,7 @@ import '../../../../shared/widgets/page_header.dart';
 import '../../../../shared/widgets/search_field.dart';
 import '../../domain/entities/expositor_class.dart';
 import '../providers/expositor_providers.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
 
 class ExpositorListPage extends ConsumerStatefulWidget {
   const ExpositorListPage({super.key});
@@ -77,90 +78,94 @@ class _ExpositorListPageState extends ConsumerState<ExpositorListPage> {
           data: (context, classes) {
             final split = splitPastMonths(classes, (c) => c.date);
             final visible = _showArchive ? split.archived : split.current;
-            final years = visible.map((c) => parseSpanishDate(c.date)?.year).whereType<int>().toSet().toList()
+            final years = visible
+                .map((c) => parseSpanishDate(c.date)?.year)
+                .whereType<int>()
+                .toSet()
+                .toList()
               ..sort();
             final filtered = visible.where(_matches).toList();
 
-            return Column(
-              children: [
-                PageHeader(
-                  title: 'Expositor',
-                  subtitle: _showArchive
-                      ? 'Busca entre ${visible.length} clases ya dictadas'
-                      : 'Busca entre ${visible.length} clases de escuela dominical',
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: SearchField(
-                        controller: _searchController,
-                        hintText: 'Buscar por título, cita o punto...',
-                        onChanged: (value) => setState(() => _query = value),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    MonthYearFilterButton(
-                      availableYears: years,
-                      selected: _monthYear,
-                      onChanged: (value) => setState(() => _monthYear = value),
-                    ),
-                    const SizedBox(width: 8),
-                    ArchiveToggleButton(
-                      showingArchive: _showArchive,
-                      archivedCount: split.archived.length,
-                      onChanged: _setArchive,
-                    ),
-                  ],
-                ),
-                if (_showArchive || _monthYear != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Wrap(
-                        spacing: 8,
-                        children: [
-                          if (_showArchive)
-                            InputChip(
-                              avatar: const Icon(Icons.history, size: 18),
-                              label: const Text('Clases pasadas'),
-                              onDeleted: () => _setArchive(false),
-                            ),
-                          if (_monthYear != null)
-                            InputChip(
-                              avatar: const Icon(Icons.calendar_month, size: 18),
-                              label: Text(_monthYear!.label),
-                              onDeleted: () => setState(() => _monthYear = null),
-                            ),
-                        ],
-                      ),
-                    ),
+            return ScrollAwayHeader(
+              header: Column(
+                children: [
+                  PageHeader(
+                    title: 'Expositor',
+                    subtitle: _showArchive
+                        ? 'Busca entre ${visible.length} clases ya dictadas'
+                        : 'Busca entre ${visible.length} clases de escuela dominical',
                   ),
-                Expanded(
-                  child: filtered.isEmpty
-                      ? EmptySearchResults(query: _emptyResultsDescription())
-                      : ListView.separated(
-                          padding: const EdgeInsets.fromLTRB(0, 16, 0, 28),
-                          itemCount: filtered.length,
-                          separatorBuilder: (context, index) => const SizedBox(height: 10),
-                          itemBuilder: (context, index) {
-                            final expositorClass = filtered[index];
-                            return ContentRow(
-                              tag: 'Expositor',
-                              tagColor: tint,
-                              title: expositorClass.title,
-                              subtitle: '${expositorClass.date} · ${expositorClass.classReading}',
-                              onTap: () => context.push(
-                                '/expositor/${Uri.encodeComponent(expositorClass.id)}',
-                                extra: expositorClass,
-                              ),
-                            );
-                          },
+                  const SizedBox(height: 20),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: SearchField(
+                          controller: _searchController,
+                          hintText: 'Buscar por título, cita o punto...',
+                          onChanged: (value) => setState(() => _query = value),
                         ),
-                ),
-              ],
+                      ),
+                      const SizedBox(width: 8),
+                      MonthYearFilterButton(
+                        availableYears: years,
+                        selected: _monthYear,
+                        onChanged: (value) => setState(() => _monthYear = value),
+                      ),
+                      const SizedBox(width: 8),
+                      ArchiveToggleButton(
+                        showingArchive: _showArchive,
+                        archivedCount: split.archived.length,
+                        onChanged: _setArchive,
+                      ),
+                    ],
+                  ),
+                  if (_showArchive || _monthYear != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Wrap(
+                          spacing: 8,
+                          children: [
+                            if (_showArchive)
+                              InputChip(
+                                avatar: const Icon(Icons.history, size: 18),
+                                label: const Text('Clases pasadas'),
+                                onDeleted: () => _setArchive(false),
+                              ),
+                            if (_monthYear != null)
+                              InputChip(
+                                avatar: const Icon(Icons.calendar_month, size: 18),
+                                label: Text(_monthYear!.label),
+                                onDeleted: () => setState(() => _monthYear = null),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              body: filtered.isEmpty
+                  ? EmptySearchResults(query: _emptyResultsDescription())
+                  : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(0, 16, 0, 28),
+                      itemCount: filtered.length,
+                      separatorBuilder: (context, index) => const SizedBox(height: 10),
+                      itemBuilder: (context, index) {
+                        final expositorClass = filtered[index];
+                        return ContentRow(
+                          tag: 'Expositor',
+                          tagColor: tint,
+                          title: expositorClass.title,
+                          subtitle: '${expositorClass.date} · ${expositorClass.classReading}',
+                          onTap: () => context.push(
+                            '/expositor/${Uri.encodeComponent(expositorClass.id)}',
+                            extra: expositorClass,
+                          ),
+                        );
+                      },
+                    ),
             );
           },
         ),

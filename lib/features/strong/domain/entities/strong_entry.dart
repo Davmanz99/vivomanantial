@@ -43,10 +43,6 @@ class StrongEntry {
   List<String> get renderingList {
     final value = renderings;
     if (value == null || value.isEmpty) return const [];
-    return value
-        .split(',')
-        .map((word) => word.trim())
-        .where((word) => word.isNotEmpty)
-        .toList();
+    return value.split(',').map((word) => word.trim()).where((word) => word.isNotEmpty).toList();
   }
 }

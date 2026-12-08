@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +17,11 @@ import '../../domain/bible_books.dart';
 import '../../domain/bible_reader_route.dart';
 import '../providers/reading_progress_providers.dart';
 import '../widgets/chapter_picker_sheet.dart';
+// Visión baja (desactivado): botón de voz flotante.
+// import '../widgets/voice_button.dart';
+import '../widgets/voice_command_sheet.dart';
 import 'bible_search_page.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
 
 /// The book picker, split by testament.
 ///
@@ -46,10 +52,42 @@ class _BookSelectorPageState extends State<BookSelectorPage> {
   /// how every Bible app works and what the reader itself expects — it shows
   /// exactly one chapter, never a whole book run together.
   Future<void> _open(String book) async {
-    final chapter = await ChapterPickerSheet.show(context, book: book);
-    if (chapter == null || !mounted) return;
+    final place = await ChapterPickerSheet.show(context, book: book);
+    if (place == null || !mounted) return;
 
-    context.push(bibleReaderRoute(book: book, chapter: chapter));
+    context.push(bibleReaderRoute(
+      book: book,
+      chapter: place.chapter,
+      verse: place.verse,
+      toVerse: place.toVerse,
+    ));
+  }
+
+  /// "Salmos 3 del 1 al 8" said from the book list opens the reader there,
+  /// already reading.
+  Future<void> _listenForRequest() async {
+    final command = await VoiceCommandSheet.show(context, needsBook: true);
+    final book = command?.book;
+    if (command == null || book == null || !mounted) return;
+
+    final chapters = chapterCountOf(book);
+    final chapter = command.chapter ?? 1;
+    if (chapters > 0 && chapter > chapters) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('$book tiene $chapters capítulos. No hay capítulo $chapter.')),
+        );
+      return;
+    }
+
+    context.push(bibleReaderRoute(
+      book: book,
+      chapter: chapter,
+      verse: command.fromVerse,
+      toVerse: command.toVerse,
+      play: true,
+    ));
   }
 
   @override
@@ -57,6 +95,9 @@ class _BookSelectorPageState extends State<BookSelectorPage> {
     return DefaultTabController(
       length: Testament.values.length,
       child: Scaffold(
+        // Visión baja (desactivado): botón de voz amarillo gigante flotante.
+        // Ahora el micrófono está en la barra superior, a la derecha.
+        // floatingActionButton: VoiceButton(onPressed: _listenForRequest),
         appBar: AppBar(
           leading: const AppBackButton(fallbackLocation: '/'),
           title: const Text('Vivo Manantial'),
@@ -71,50 +112,61 @@ class _BookSelectorPageState extends State<BookSelectorPage> {
               tooltip: 'Diccionario Strong',
               onPressed: () => context.push(StrongDictionaryPage.route),
             ),
+            IconButton(
+              icon: const Icon(Icons.mic_rounded),
+              tooltip: 'Pedir por voz',
+              onPressed: _listenForRequest,
+            ),
           ],
         ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: Column(
-                children: [
-                  const PageHeader(title: 'Biblia', subtitle: '66 libros'),
-                  const SizedBox(height: 20),
-                  SearchField(
-                    controller: _searchController,
-                    hintText: 'Buscar libro...',
-                    onChanged: (value) => setState(() => _query = value),
-                  ),
-                ],
+        body: ScrollAwayHeader(
+          // The tabs belong to the header, so that at the enlarged sizes they
+          // scroll away with it and the body is nothing but the list.
+          header: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: Column(
+                  children: [
+                    const PageHeader(title: 'Biblia', subtitle: '66 libros'),
+                    const SizedBox(height: 20),
+                    SearchField(
+                      controller: _searchController,
+                      hintText: 'Buscar libro...',
+                      onChanged: (value) => setState(() => _query = value),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            // While searching, both testaments are shown together — hunting
-            // for "Juan" shouldn't depend on guessing the right tab first.
-            if (_isSearching)
-              Expanded(child: _SearchResults(query: _query, onOpen: _open))
-            else ...[
-              const TabBar(
-                tabs: [
-                  Tab(text: 'Antiguo'),
-                  Tab(text: 'Nuevo'),
-                ],
-              ),
-              Expanded(
-                child: TabBarView(
+              if (!_isSearching)
+                TabBar(
+                  tabs: [
+                    Tab(text: 'Antiguo', height: _tabHeight(context)),
+                    Tab(text: 'Nuevo', height: _tabHeight(context)),
+                  ],
+                ),
+            ],
+          ),
+          // While searching, both testaments are shown together — hunting
+          // for "Juan" shouldn't depend on guessing the right tab first.
+          body: _isSearching
+              ? _SearchResults(query: _query, onOpen: _open)
+              : TabBarView(
                   children: [
                     _BookList(books: oldTestamentBooks, onOpen: _open),
                     _BookList(books: newTestamentBooks, onOpen: _open),
                   ],
                 ),
-              ),
-            ],
-          ],
         ),
       ),
     );
   }
 }
+
+/// A tab's height grown with the text. Flutter fixes tabs at 46 dp, which
+/// the label outgrows at the enlarged app sizes.
+double _tabHeight(BuildContext context) =>
+    max(46, MediaQuery.textScalerOf(context).scale(14) * 1.4 + 20);
 
 /// One testament's books, numbered within that testament — "Mateo 01" reads
 /// as the first Gospel, whereas its canonical position (40) means nothing to

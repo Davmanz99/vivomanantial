@@ -40,4 +40,9 @@ class ThemeSettingsController extends Notifier<ThemePreference> {
     state = state.copyWith(fontScale: scale);
     ref.read(settingsRepositoryProvider).save(state);
   }
+
+  void setZoom(double zoom) {
+    state = state.copyWith(zoom: zoom);
+    ref.read(settingsRepositoryProvider).save(state);
+  }
 }

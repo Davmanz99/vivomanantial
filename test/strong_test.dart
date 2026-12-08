@@ -69,8 +69,7 @@ void main() {
     expect(verse!.reference, 'Génesis 1:1');
 
     final tagged = verse.taggedWords;
-    expect(tagged.map((word) => word.code).toList(),
-        ['H7225', 'H1254', 'H430', 'H8064', 'H776']);
+    expect(tagged.map((word) => word.code).toList(), ['H7225', 'H1254', 'H430', 'H8064', 'H776']);
     expect(tagged.first.text, 'En el principio');
   });
 

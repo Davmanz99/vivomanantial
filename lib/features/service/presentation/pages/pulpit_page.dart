@@ -137,7 +137,8 @@ class _PulpitPageState extends ConsumerState<PulpitPage> {
           // no attention, they never need explaining twice, and they leave
           // with the rest of the chrome when the screen is meant to be clean.
           if (_chromeVisible) ...[
-            _EdgeHint(alignment: Alignment.centerLeft, icon: Icons.chevron_left, visible: index > 0),
+            _EdgeHint(
+                alignment: Alignment.centerLeft, icon: Icons.chevron_left, visible: index > 0),
             _EdgeHint(
               alignment: Alignment.centerRight,
               icon: Icons.chevron_right,

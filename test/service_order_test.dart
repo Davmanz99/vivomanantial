@@ -4,8 +4,7 @@ import 'package:vivo_manantial/features/service/domain/passage_reference.dart';
 import 'package:vivo_manantial/features/service/domain/service_sheet.dart';
 
 void main() {
-  ServiceItem hymn({int number = 23, List<String> stanzas = const ['a', 'b']}) =>
-      ServiceItem(
+  ServiceItem hymn({int number = 23, List<String> stanzas = const ['a', 'b']}) => ServiceItem(
         kind: ServiceItemKind.hymn,
         id: '$number',
         title: 'Himno $number',
@@ -46,7 +45,9 @@ void main() {
 
   group('serviceSlides', () {
     test('gives every stanza its own screen', () {
-      final slides = serviceSlides([hymn(stanzas: ['a', 'b', 'c'])]);
+      final slides = serviceSlides([
+        hymn(stanzas: ['a', 'b', 'c'])
+      ]);
 
       expect(slides.length, 3);
       expect(slides[1].block?.text, 'b');

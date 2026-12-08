@@ -37,8 +37,7 @@ Future<Uint8List> buildServiceSheetPdf({
       build: (context) => [
         _header(heading ?? 'Orden del culto', date),
         pw.SizedBox(height: 18),
-        for (var index = 0; index < items.length; index++)
-          _point(items[index], index + 1),
+        for (var index = 0; index < items.length; index++) _point(items[index], index + 1),
       ],
     ),
   );
@@ -49,8 +48,18 @@ Future<Uint8List> buildServiceSheetPdf({
 // Written out rather than formatted with `intl`: the app never initialises
 // its locale data, and `DateFormat(..., 'es')` throws without it.
 const _months = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
 ];
 
 pw.Widget _header(String heading, DateTime date) {

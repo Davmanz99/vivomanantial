@@ -29,7 +29,10 @@ Future<void> _pumpPage(WidgetTester tester, Widget page) async {
       child: MaterialApp.router(
         routerConfig: GoRouter(
           initialLocation: '/',
-          routes: [GoRoute(path: '/', builder: (context, state) => page), ...appRouter.configuration.routes.whereType<GoRoute>()],
+          routes: [
+            GoRoute(path: '/', builder: (context, state) => page),
+            ...appRouter.configuration.routes.whereType<GoRoute>()
+          ],
         ),
       ),
     ),

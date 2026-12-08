@@ -70,6 +70,12 @@ class TtsService {
     await _tts.setSpeechRate(rate);
   }
 
+  /// 1 is the voice's natural pitch; higher sounds brighter.
+  Future<void> setPitch(double pitch) async {
+    await _ensureConfigured();
+    await _tts.setPitch(pitch);
+  }
+
   /// Speaks [text] and completes once the engine finishes it — or as soon as
   /// [stop] cuts it short.
   Future<void> speak(String text) async {
