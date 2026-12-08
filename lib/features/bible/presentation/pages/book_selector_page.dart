@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/text_normalizer.dart';
-import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/content_row.dart';
 import '../../../../shared/widgets/empty_search_results.dart';
 import '../../../../shared/widgets/icon_tile.dart';
@@ -99,7 +98,6 @@ class _BookSelectorPageState extends State<BookSelectorPage> {
         // Ahora el micrófono está en la barra superior, a la derecha.
         // floatingActionButton: VoiceButton(onPressed: _listenForRequest),
         appBar: AppBar(
-          leading: const AppBackButton(fallbackLocation: '/'),
           title: const Text('Vivo Manantial'),
           actions: [
             IconButton(

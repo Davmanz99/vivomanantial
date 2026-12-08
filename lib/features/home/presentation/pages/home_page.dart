@@ -2,26 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../shared/widgets/content_row.dart';
+import '../../../../shared/widgets/icon_tile.dart';
 import '../../../../shared/widgets/section_heading.dart';
 import '../../../auth/presentation/widgets/account_invite.dart';
 import '../../../bible/presentation/providers/bible_providers.dart';
 import '../../../bible/presentation/widgets/reading_plan_card.dart';
 import '../../../daily_verse/presentation/widgets/daily_verse_card.dart';
+import '../../../favorites/presentation/providers/saved_items_providers.dart';
 import '../../../games/presentation/widgets/daily_challenge_card.dart';
 import '../../../service/presentation/pages/service_order_page.dart';
 import '../../../service/presentation/providers/service_order_providers.dart';
 import '../widgets/home_greeting.dart';
-import '../widgets/quick_access_grid.dart';
 import '../widgets/upcoming_classes.dart';
 
 /// The home screen, organised by *when* something matters rather than by what
 /// section it belongs to.
 ///
 /// Today's material comes first (the verse, the chapter you were on, the
-/// challenge that expires tonight), then what is coming up this week, and only
-/// then the map of the app. The sections that browse content are a compact
-/// grid at the bottom instead of a stack of full-width rows: they don't change
-/// between visits, so they don't need to compete with the parts that do.
+/// challenge that expires tonight), then what is coming up this week. Moving
+/// between sections is the bottom bar's job (see `MainNavigationShell`), so
+/// the home no longer ends in a map of the app that the reader had to scroll
+/// past everything to reach. Games stay here, next to the daily challenge they
+/// grow out of, and what the reader saved sits in the top bar.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -35,6 +38,7 @@ class HomePage extends ConsumerWidget {
     // service, so the entry point has to be visible on the trip where there
     // is nothing in it yet.
     final serviceCount = ref.watch(serviceItemsProvider).length;
+    final savedCount = ref.watch(savedItemsProvider).length;
 
     return AccountInvite(
       child: Scaffold(
@@ -49,6 +53,15 @@ class HomePage extends ConsumerWidget {
               ),
               tooltip: 'Orden del culto',
               onPressed: () => context.push(ServiceOrderPage.route),
+            ),
+            IconButton(
+              icon: Badge(
+                isLabelVisible: savedCount > 0,
+                label: Text('$savedCount'),
+                child: const Icon(Icons.bookmark_border_rounded),
+              ),
+              tooltip: 'Guardados',
+              onPressed: () => context.push('/saved'),
             ),
             IconButton(
               icon: const Icon(Icons.settings_outlined),
@@ -75,14 +88,29 @@ class HomePage extends ConsumerWidget {
             // expires at midnight, and it was two taps away from the screen the
             // reader actually opens.
             const DailyChallengeCard(),
-            const UpcomingClasses(),
-            const SizedBox(height: 26),
-            const SectionHeading(title: 'Explorar'),
             const SizedBox(height: 10),
-            const QuickAccessGrid(),
+            const _MoreGamesRow(),
+            const UpcomingClasses(),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The way into the rest of the games, right under the daily challenge.
+class _MoreGamesRow extends StatelessWidget {
+  const _MoreGamesRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return ContentRow(
+      leading: IconTile(icon: Icons.videogame_asset, color: colorScheme.secondary, size: 40),
+      title: 'Más juegos',
+      subtitle: 'Duelo, rosco, versículo perdido y más.',
+      onTap: () => context.push('/games'),
     );
   }
 }

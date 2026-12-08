@@ -46,7 +46,8 @@ Future<void> pumpHome(
     ProviderScope(
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
       child: MediaQuery(
-        data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+        data: MediaQueryData.fromView(tester.view)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
         child: const VivoManantialApp(),
       ),
     ),
@@ -58,36 +59,65 @@ Future<void> pumpHome(
 }
 
 void main() {
-  testWidgets('the home leads with today and ends with the section grid', (tester) async {
+  testWidgets('the five sections are a tap away in the bottom bar', (tester) async {
     await pumpHome(tester);
 
-    // Today's block comes before the map of the app, so the order of these
-    // headings is the layout's contract, not decoration.
+    // The home is about today now; the map of the app moved to the bar.
     expect(find.text('PARA HOY'), findsOneWidget);
-    expect(find.text('EXPLORAR'), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('PARA HOY')).dy,
-      lessThan(tester.getTopLeft(find.text('EXPLORAR')).dy),
-    );
-
-    // Every destination the app has is still reachable from the home.
-    for (final label in ['Biblia', 'Himnos', 'Temario', 'Expositor', 'Juegos', 'Guardados']) {
-      expect(find.text(label), findsOneWidget, reason: '$label debe estar en la cuadrícula');
+    expect(find.text('EXPLORAR'), findsNothing);
+    expect(find.byType(NavigationBar), findsOneWidget);
+    for (final label in ['Inicio', 'Biblia', 'Himnos', 'Temario', 'Expositor']) {
+      expect(
+        find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+        findsOneWidget,
+        reason: '$label debe estar en la barra',
+      );
     }
 
-    // The daily challenge now lives here rather than two taps inside Juegos.
+    // Games stay on the home, next to the challenge they grow out of, and
+    // what the reader saved sits in the top bar.
     expect(find.text('Reto del día'), findsOneWidget);
+    expect(find.text('Más juegos'), findsOneWidget);
+    expect(find.byTooltip('Guardados'), findsOneWidget);
   });
 
-  testWidgets('the section grid survives the largest text size on a narrow phone', (tester) async {
-    // 320 is the narrowest screen the app still has to work on, and 1.5 is the
-    // top of the font-size setting. A grid laid out at a fixed aspect ratio
-    // overflows under exactly this combination; sizing the tiles to their own
-    // content is what the Wrap buys.
+  testWidgets('a tab opens its section and the home stays where it was', (tester) async {
+    await pumpHome(tester);
+    // Past the splash, which covers the home for its first seconds.
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.text('Reto del día').hitTestable(), findsOneWidget);
+
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Himnos'),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Reto del día').hitTestable(), findsNothing);
+
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Inicio'),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Reto del día').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('the bar survives the largest text size on a narrow phone', (tester) async {
+    // 320 is the narrowest screen the app still has to work on, and 1.5 is
+    // the top of the font-size setting.
     await pumpHome(tester, textScale: 1.5, width: 320);
 
     expect(tester.takeException(), isNull);
-    expect(find.text('Guardados'), findsOneWidget);
+    expect(find.text('Expositor'), findsWidgets);
+  });
+
+  testWidgets('a wide screen gets a side rail instead of the bottom bar', (tester) async {
+    await pumpHome(tester, width: 1280);
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 
   group('the greeting follows the clock', () {

@@ -220,7 +220,7 @@ void main() {
 
       // `:book` sits next to it under `/bible` and would happily match the
       // word; the only thing keeping it out is being declared second.
-      expect((match.routes.last as GoRoute).path, 'buscar');
+      expect((match.routes.last as GoRoute).path, '/bible/buscar');
     });
 
     test('lleva la consulta escrita, sin romperse con espacios ni acentos', () {

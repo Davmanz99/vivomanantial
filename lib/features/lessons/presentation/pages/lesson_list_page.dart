@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/utils/date_utils.dart';
 import '../../../../core/utils/text_normalizer.dart';
-import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/archive_toggle_button.dart';
 import '../../../../shared/widgets/async_value_view.dart';
 import '../../../../shared/widgets/content_row.dart';
@@ -66,7 +65,6 @@ class _LessonListPageState extends ConsumerState<LessonListPage> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: const AppBackButton(fallbackLocation: '/'),
         title: const Text('Vivo Manantial'),
       ),
       body: Padding(
