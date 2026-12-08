@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/auth/presentation/pages/account_page.dart';
@@ -28,11 +29,32 @@ import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/strong/presentation/pages/strong_dictionary_page.dart';
 import '../features/strong/presentation/pages/strong_entry_page.dart';
 import '../features/strong/presentation/pages/strong_verse_page.dart';
+import 'main_navigation_shell.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const HomePage()),
+    // The five places the reader moves between all day, each on its own tab
+    // with its own back stack. Only the section *roots* live in the shell:
+    // what opens from them (a chapter, a hymn, a class) is a top-level route
+    // below, so it covers the whole screen, bar included, and comes back to
+    // whichever tab it was opened from.
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          MainNavigationShell(navigationShell: navigationShell),
+      branches: [
+        for (final (path, page) in const [
+          ('/', HomePage()),
+          ('/bible', BookSelectorPage()),
+          ('/hymnal', HymnListPage()),
+          ('/lessons', LessonListPage()),
+          ('/expositor', ExpositorListPage()),
+        ])
+          StatefulShellBranch(
+            routes: [GoRoute(path: path, builder: (context, state) => page)],
+          ),
+      ],
+    ),
     GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
     GoRoute(path: AccountPage.route, builder: (context, state) => const AccountPage()),
     GoRoute(path: '/saved', builder: (context, state) => const SavedItemsPage()),
@@ -83,74 +105,60 @@ final appRouter = GoRouter(
       path: GameMode.bookOrder.route,
       builder: (context, state) => const BookOrderGamePage(),
     ),
+    // Addressed by the lesson's stable id, so the route survives being
+    // reached without `extra` — from a saved item, a link, or a restored
+    // navigation stack.
     GoRoute(
-      path: '/lessons',
-      builder: (context, state) => const LessonListPage(),
-      routes: [
-        // Addressed by the lesson's stable id, so the route survives being
-        // reached without `extra` — from a saved item, a link, or a restored
-        // navigation stack.
-        GoRoute(
-          path: ':id',
-          builder: (context, state) => LessonDetailPage(
-            lessonId: state.pathParameters['id']!,
-            initialLesson: state.extra as Lesson?,
-          ),
-        ),
-      ],
+      path: '/lessons/:id',
+      builder: (context, state) => LessonDetailPage(
+        lessonId: state.pathParameters['id']!,
+        initialLesson: state.extra as Lesson?,
+      ),
     ),
     GoRoute(
-      path: '/expositor',
-      builder: (context, state) => const ExpositorListPage(),
-      routes: [
-        GoRoute(
-          path: ':id',
-          builder: (context, state) => ExpositorDetailPage(
-            classId: state.pathParameters['id']!,
-            initialClass: state.extra as ExpositorClass?,
-          ),
-        ),
-      ],
+      path: '/expositor/:id',
+      builder: (context, state) => ExpositorDetailPage(
+        classId: state.pathParameters['id']!,
+        initialClass: state.extra as ExpositorClass?,
+      ),
+    ),
+    // Declared before `:book`, which would otherwise swallow it and open
+    // a reader for a book named "buscar".
+    GoRoute(
+      path: '/bible/buscar',
+      builder: (context, state) => BibleSearchPage(
+        // Carried in the URL so the book picker can hand over what was
+        // already typed there instead of asking for it twice.
+        initialQuery: state.uri.queryParameters['q'] ?? '',
+      ),
     ),
     GoRoute(
-      path: '/bible',
-      builder: (context, state) => const BookSelectorPage(),
+      path: '/bible/:book',
+      builder: (context, state) => BookReaderPage(
+        // A voice request for another book replaces the reader in place. With
+        // nothing under it, go_router reuses the page, so without a key per
+        // book the old reader's state would carry on showing the old book.
+        key: ValueKey('reader-${state.pathParameters['book']}'),
+        bookName: state.pathParameters['book']!,
+        initialChapter: int.tryParse(state.uri.queryParameters['chapter'] ?? ''),
+        // Present whenever the link came from a citation that named a
+        // verse — a reference inside a lesson, a saved verse, a game's
+        // verse panel.
+        initialVerse: int.tryParse(state.uri.queryParameters['verse'] ?? ''),
+        initialToVerse: int.tryParse(state.uri.queryParameters['to'] ?? ''),
+        autoplay: state.uri.queryParameters['leer'] == '1',
+      ),
       routes: [
-        // Declared before `:book`, which would otherwise swallow it and open
-        // a reader for a book named "buscar".
+        // Nested under the book so the word study keeps the reader
+        // behind it: closing it lands back in the passage it came from,
+        // even when it was opened from a cold link.
         GoRoute(
-          path: 'buscar',
-          builder: (context, state) => BibleSearchPage(
-            // Carried in the URL so the book picker can hand over what was
-            // already typed there instead of asking for it twice.
-            initialQuery: state.uri.queryParameters['q'] ?? '',
+          path: 'strong',
+          builder: (context, state) => StrongVersePage(
+            book: state.pathParameters['book']!,
+            chapter: int.tryParse(state.uri.queryParameters['chapter'] ?? '') ?? 1,
+            verse: int.tryParse(state.uri.queryParameters['verse'] ?? '') ?? 1,
           ),
-        ),
-        GoRoute(
-          path: ':book',
-          builder: (context, state) => BookReaderPage(
-            bookName: state.pathParameters['book']!,
-            initialChapter: int.tryParse(state.uri.queryParameters['chapter'] ?? ''),
-            // Present whenever the link came from a citation that named a
-            // verse — a reference inside a lesson, a saved verse, a game's
-            // verse panel.
-            initialVerse: int.tryParse(state.uri.queryParameters['verse'] ?? ''),
-            initialToVerse: int.tryParse(state.uri.queryParameters['to'] ?? ''),
-            autoplay: state.uri.queryParameters['leer'] == '1',
-          ),
-          routes: [
-            // Nested under the book so the word study keeps the reader
-            // behind it: closing it lands back in the passage it came from,
-            // even when it was opened from a cold link.
-            GoRoute(
-              path: 'strong',
-              builder: (context, state) => StrongVersePage(
-                book: state.pathParameters['book']!,
-                chapter: int.tryParse(state.uri.queryParameters['chapter'] ?? '') ?? 1,
-                verse: int.tryParse(state.uri.queryParameters['verse'] ?? '') ?? 1,
-              ),
-            ),
-          ],
         ),
       ],
     ),
@@ -165,15 +173,9 @@ final appRouter = GoRouter(
       ],
     ),
     GoRoute(
-      path: '/hymnal',
-      builder: (context, state) => const HymnListPage(),
-      routes: [
-        GoRoute(
-          path: ':number',
-          builder: (context, state) =>
-              HymnDetailPage(number: int.parse(state.pathParameters['number']!)),
-        ),
-      ],
+      path: '/hymnal/:number',
+      builder: (context, state) =>
+          HymnDetailPage(number: int.parse(state.pathParameters['number']!)),
     ),
   ],
 );

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/async_value_view.dart';
 import '../../../../shared/widgets/content_row.dart';
 import '../../../../shared/widgets/icon_tile.dart';
@@ -57,7 +56,6 @@ class HymnListPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: const AppBackButton(fallbackLocation: '/'),
         title: const Text('Vivo Manantial'),
       ),
       body: AsyncValueView(
