@@ -23,9 +23,11 @@ class SupabaseAuthRepository implements AuthRepository {
   /// Where the browser sends the reader back once they are signed in.
   ///
   /// On the web that is the page they are already on — the app *is* the
-  /// page. Everywhere else it is the app's own link, which Android and
-  /// Windows hand back to the running app.
-  String get _redirectTo => kIsWeb ? Uri.base.origin : SupabaseConfig.authRedirectUri;
+  /// page, including its folder (GitHub Pages serves it under
+  /// /vivomanantial/), minus the route after the #. Everywhere else it is the
+  /// app's own link, which Android and Windows hand back to the running app.
+  String get _redirectTo =>
+      kIsWeb ? '${Uri.base.origin}${Uri.base.path}' : SupabaseConfig.authRedirectUri;
 
   @override
   Future<void> signInWithGoogle() async {
