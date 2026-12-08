@@ -1,0 +1,2037 @@
+{
+  "android/app/build.gradle": {
+    "mtime": 1786228222.0128481,
+    "ast_hash": "b58dd2c5fe3c8a38c4a249dc7c7cace6",
+    "semantic_hash": "b58dd2c5fe3c8a38c4a249dc7c7cace6"
+  },
+  "android/app/google-services.json": {
+    "mtime": 1783973834.7906034,
+    "ast_hash": "ce35df63ea9901ec5c3b4bbbcea4bf57",
+    "semantic_hash": "ce35df63ea9901ec5c3b4bbbcea4bf57"
+  },
+  "android/app/src/main/kotlin/com/example/vivo_manantial/MainActivity.kt": {
+    "mtime": 1783973834.7941227,
+    "ast_hash": "d7801382bfaa48f7e1c4ffb422522734",
+    "semantic_hash": "d7801382bfaa48f7e1c4ffb422522734"
+  },
+  "android/build.gradle": {
+    "mtime": 1785791716.605056,
+    "ast_hash": "8fea88f0221dc81c23b0e4c55c169ccc",
+    "semantic_hash": "8fea88f0221dc81c23b0e4c55c169ccc"
+  },
+  "android/settings.gradle": {
+    "mtime": 1785791715.391049,
+    "ast_hash": "5f533346d9ddb765631e8a26294235d7",
+    "semantic_hash": "5f533346d9ddb765631e8a26294235d7"
+  },
+  "assets/data/daily_verses.json": {
+    "mtime": 1785698916.480292,
+    "ast_hash": "5df5b39547f2f02ab86423feadacf27e",
+    "semantic_hash": "5df5b39547f2f02ab86423feadacf27e"
+  },
+  "assets/data/expositor_classes.json": {
+    "mtime": 1785846137.2308366,
+    "ast_hash": "4f43952c5f170a9add7c87d8558ed655",
+    "semantic_hash": "4f43952c5f170a9add7c87d8558ed655"
+  },
+  "assets/data/game_questions.json": {
+    "mtime": 1785796642.329597,
+    "ast_hash": "6cb7d986d480e97d33e24ec3c7e38351",
+    "semantic_hash": "6cb7d986d480e97d33e24ec3c7e38351"
+  },
+  "assets/data/game_rosco.json": {
+    "mtime": 1785811893.0160956,
+    "ast_hash": "0400af940da168be9f1984bb9c3e8e12",
+    "semantic_hash": "0400af940da168be9f1984bb9c3e8e12"
+  },
+  "assets/data/game_true_false.json": {
+    "mtime": 1785796850.7114818,
+    "ast_hash": "df2d3b527bee050658ae38bdf89be874",
+    "semantic_hash": "df2d3b527bee050658ae38bdf89be874"
+  },
+  "assets/data/game_verse_gaps.json": {
+    "mtime": 1785796874.4379692,
+    "ast_hash": "b77c135804584fcf8d3916760afda91e",
+    "semantic_hash": "b77c135804584fcf8d3916760afda91e"
+  },
+  "assets/data/hymns.json": {
+    "mtime": 1785890648.992554,
+    "ast_hash": "6f873ccb81981976b0995a44656b1864",
+    "semantic_hash": "6f873ccb81981976b0995a44656b1864"
+  },
+  "assets/data/lessons.json": {
+    "mtime": 1785849824.7212331,
+    "ast_hash": "63e0c7dd0943b78426606860b438b0f1",
+    "semantic_hash": "63e0c7dd0943b78426606860b438b0f1"
+  },
+  "assets/strong/dict/G0.json": {
+    "mtime": 1785960370.9970205,
+    "ast_hash": "bffbd3fa8c63c91d166286bec42419ae",
+    "semantic_hash": "bffbd3fa8c63c91d166286bec42419ae"
+  },
+  "assets/strong/dict/G1.json": {
+    "mtime": 1785960371.0240633,
+    "ast_hash": "f738369e9797d59548c98327c4c4df0c",
+    "semantic_hash": "f738369e9797d59548c98327c4c4df0c"
+  },
+  "assets/strong/dict/G10.json": {
+    "mtime": 1785960371.027733,
+    "ast_hash": "0defe31e71a0aed40107c160f306c77e",
+    "semantic_hash": "0defe31e71a0aed40107c160f306c77e"
+  },
+  "assets/strong/dict/G11.json": {
+    "mtime": 1785960371.0292442,
+    "ast_hash": "2489dbd52dc03bc18c703d19f37b9216",
+    "semantic_hash": "2489dbd52dc03bc18c703d19f37b9216"
+  },
+  "assets/strong/dict/G2.json": {
+    "mtime": 1785960371.0011475,
+    "ast_hash": "6371bd27967157c40c1f4b8901d9bebe",
+    "semantic_hash": "6371bd27967157c40c1f4b8901d9bebe"
+  },
+  "assets/strong/dict/G3.json": {
+    "mtime": 1785960371.0046153,
+    "ast_hash": "2a1bcaf2bb646e4a4c0f494553bd31fd",
+    "semantic_hash": "2a1bcaf2bb646e4a4c0f494553bd31fd"
+  },
+  "assets/strong/dict/G4.json": {
+    "mtime": 1785960371.0066853,
+    "ast_hash": "3e8fc3a9d37e9aeecf744c1cfbf23cbe",
+    "semantic_hash": "3e8fc3a9d37e9aeecf744c1cfbf23cbe"
+  },
+  "assets/strong/dict/G5.json": {
+    "mtime": 1785960371.009685,
+    "ast_hash": "997b4efa92ae443b66cc9f186bc6cb3e",
+    "semantic_hash": "997b4efa92ae443b66cc9f186bc6cb3e"
+  },
+  "assets/strong/dict/G6.json": {
+    "mtime": 1785960371.0120943,
+    "ast_hash": "68948ea85a479532321f8bc93e600274",
+    "semantic_hash": "68948ea85a479532321f8bc93e600274"
+  },
+  "assets/strong/dict/G7.json": {
+    "mtime": 1785960371.0149736,
+    "ast_hash": "2744f72a649ea1fd60b6944c7cbb2232",
+    "semantic_hash": "2744f72a649ea1fd60b6944c7cbb2232"
+  },
+  "assets/strong/dict/G8.json": {
+    "mtime": 1785960371.0192926,
+    "ast_hash": "eb0fc699f32a680dddead8ce5cbb7a7d",
+    "semantic_hash": "eb0fc699f32a680dddead8ce5cbb7a7d"
+  },
+  "assets/strong/dict/G9.json": {
+    "mtime": 1785960371.0220659,
+    "ast_hash": "b1f4cfa7134335f6b63c9ba0bc66d028",
+    "semantic_hash": "b1f4cfa7134335f6b63c9ba0bc66d028"
+  },
+  "assets/strong/dict/H0.json": {
+    "mtime": 1785960371.03204,
+    "ast_hash": "95a4b3ca0c418753b8e5f1f7d6bb88ec",
+    "semantic_hash": "95a4b3ca0c418753b8e5f1f7d6bb88ec"
+  },
+  "assets/strong/dict/H1.json": {
+    "mtime": 1785960371.059179,
+    "ast_hash": "f60afe81b28c9ea33269612cae985465",
+    "semantic_hash": "f60afe81b28c9ea33269612cae985465"
+  },
+  "assets/strong/dict/H10.json": {
+    "mtime": 1785960371.062609,
+    "ast_hash": "57244dcf400a8c8deb3ca68bc1b3c637",
+    "semantic_hash": "57244dcf400a8c8deb3ca68bc1b3c637"
+  },
+  "assets/strong/dict/H11.json": {
+    "mtime": 1785960371.0646365,
+    "ast_hash": "0d058f67a826b9ef24371fc7f4bd9b28",
+    "semantic_hash": "0d058f67a826b9ef24371fc7f4bd9b28"
+  },
+  "assets/strong/dict/H12.json": {
+    "mtime": 1785960371.0692255,
+    "ast_hash": "0fc3efaeaa10a0fccbe69f4a05959c09",
+    "semantic_hash": "0fc3efaeaa10a0fccbe69f4a05959c09"
+  },
+  "assets/strong/dict/H13.json": {
+    "mtime": 1785960371.0719025,
+    "ast_hash": "225ff57d568a39b3f23f01a4a410d26b",
+    "semantic_hash": "225ff57d568a39b3f23f01a4a410d26b"
+  },
+  "assets/strong/dict/H14.json": {
+    "mtime": 1785960371.0749984,
+    "ast_hash": "fc4153c1147449d175b4aa87f5e64068",
+    "semantic_hash": "fc4153c1147449d175b4aa87f5e64068"
+  },
+  "assets/strong/dict/H15.json": {
+    "mtime": 1785960371.0776978,
+    "ast_hash": "6f4c7a2a59409cb5e0d52b7d3197f706",
+    "semantic_hash": "6f4c7a2a59409cb5e0d52b7d3197f706"
+  },
+  "assets/strong/dict/H16.json": {
+    "mtime": 1785960371.080412,
+    "ast_hash": "546ad442f4c1eb02247e3f149bcf644a",
+    "semantic_hash": "546ad442f4c1eb02247e3f149bcf644a"
+  },
+  "assets/strong/dict/H17.json": {
+    "mtime": 1785960371.0813174,
+    "ast_hash": "4d2f79363485826aea52465f305b4009",
+    "semantic_hash": "4d2f79363485826aea52465f305b4009"
+  },
+  "assets/strong/dict/H2.json": {
+    "mtime": 1785960371.0358293,
+    "ast_hash": "a81d2939113b621454218112770fcb37",
+    "semantic_hash": "a81d2939113b621454218112770fcb37"
+  },
+  "assets/strong/dict/H3.json": {
+    "mtime": 1785960371.0386133,
+    "ast_hash": "cb43c3cb36d34b1e53938cc6022b7375",
+    "semantic_hash": "cb43c3cb36d34b1e53938cc6022b7375"
+  },
+  "assets/strong/dict/H4.json": {
+    "mtime": 1785960371.041235,
+    "ast_hash": "bcbd84f5827a1fab3b2c09aaaada49de",
+    "semantic_hash": "bcbd84f5827a1fab3b2c09aaaada49de"
+  },
+  "assets/strong/dict/H5.json": {
+    "mtime": 1785960371.0439942,
+    "ast_hash": "282e5baf8a8d1fb9e71041ee6fa1d9e2",
+    "semantic_hash": "282e5baf8a8d1fb9e71041ee6fa1d9e2"
+  },
+  "assets/strong/dict/H6.json": {
+    "mtime": 1785960371.0470974,
+    "ast_hash": "c6689748efa00744ae25940c3bcd2621",
+    "semantic_hash": "c6689748efa00744ae25940c3bcd2621"
+  },
+  "assets/strong/dict/H7.json": {
+    "mtime": 1785960371.0506086,
+    "ast_hash": "4cc809faf5da9bc89faa6f9eae02122b",
+    "semantic_hash": "4cc809faf5da9bc89faa6f9eae02122b"
+  },
+  "assets/strong/dict/H8.json": {
+    "mtime": 1785960371.0537891,
+    "ast_hash": "19fed1dc185bd8bcfddb80d40e7f019d",
+    "semantic_hash": "19fed1dc185bd8bcfddb80d40e7f019d"
+  },
+  "assets/strong/dict/H9.json": {
+    "mtime": 1785960371.0560849,
+    "ast_hash": "9be1364230805689bcec6dd3d2930c0a",
+    "semantic_hash": "9be1364230805689bcec6dd3d2930c0a"
+  },
+  "ios/RunnerTests/RunnerTests.swift": {
+    "mtime": 1783973834.873203,
+    "ast_hash": "24e5d095048eb86c30423f4e04b6e57b",
+    "semantic_hash": "24e5d095048eb86c30423f4e04b6e57b"
+  },
+  "ios/Runner/AppDelegate.swift": {
+    "mtime": 1783973834.8620057,
+    "ast_hash": "b431e1eaead2cfc3718b75ba2c5f45aa",
+    "semantic_hash": "b431e1eaead2cfc3718b75ba2c5f45aa"
+  },
+  "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1783973834.8620057,
+    "ast_hash": "31a08e429403e265cabfb31b3d65f049",
+    "semantic_hash": "31a08e429403e265cabfb31b3d65f049"
+  },
+  "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json": {
+    "mtime": 1783973834.870858,
+    "ast_hash": "b9e927ac17345f2d5f052fe68a3487f9",
+    "semantic_hash": "b9e927ac17345f2d5f052fe68a3487f9"
+  },
+  "ios/Runner/Runner-Bridging-Header.h": {
+    "mtime": 1783973834.873203,
+    "ast_hash": "7ad7b5cea096132de13ba526b2b9efbe",
+    "semantic_hash": "7ad7b5cea096132de13ba526b2b9efbe"
+  },
+  "lib/core/errors/app_exceptions.dart": {
+    "mtime": 1785698805.84279,
+    "ast_hash": "6a8064e1d64a11c25e6512014c2eaa4e",
+    "semantic_hash": "6a8064e1d64a11c25e6512014c2eaa4e"
+  },
+  "lib/core/services/notification_service.dart": {
+    "mtime": 1785855614.129744,
+    "ast_hash": "2d0f2b301a557801b3e134d1eaac9173",
+    "semantic_hash": "2d0f2b301a557801b3e134d1eaac9173"
+  },
+  "lib/core/services/share_service.dart": {
+    "mtime": 1785790552.3681774,
+    "ast_hash": "1b73bf3b45e92fb8e90acc3a000bb719",
+    "semantic_hash": "1b73bf3b45e92fb8e90acc3a000bb719"
+  },
+  "lib/core/services/tts_service.dart": {
+    "mtime": 1785765332.8346596,
+    "ast_hash": "282c6211f715d538b99eb3fe65a4526c",
+    "semantic_hash": "282c6211f715d538b99eb3fe65a4526c"
+  },
+  "lib/core/theme/app_palette.dart": {
+    "mtime": 1785763287.3475988,
+    "ast_hash": "9c37e895cb40d31eddd1fa9ca0bc03f7",
+    "semantic_hash": "9c37e895cb40d31eddd1fa9ca0bc03f7"
+  },
+  "lib/core/theme/app_theme.dart": {
+    "mtime": 1785763279.4625714,
+    "ast_hash": "11961688f2792babc503c1d2ac7420da",
+    "semantic_hash": "11961688f2792babc503c1d2ac7420da"
+  },
+  "lib/core/utils/bible_verse_parser.dart": {
+    "mtime": 1785724758.1359997,
+    "ast_hash": "a2d9fbc264253e49d256779a781920c7",
+    "semantic_hash": "a2d9fbc264253e49d256779a781920c7"
+  },
+  "lib/core/utils/content_id.dart": {
+    "mtime": 1785790407.5649836,
+    "ast_hash": "e6d2c74aeff43290c01ccf437e890e61",
+    "semantic_hash": "e6d2c74aeff43290c01ccf437e890e61"
+  },
+  "lib/core/utils/date_utils.dart": {
+    "mtime": 1785853331.355017,
+    "ast_hash": "aeac3e468dee19d364d186437704c09e",
+    "semantic_hash": "aeac3e468dee19d364d186437704c09e"
+  },
+  "lib/core/utils/text_normalizer.dart": {
+    "mtime": 1785963243.4166102,
+    "ast_hash": "f3b0a8c707843171d5bf1cc621a6987f",
+    "semantic_hash": "f3b0a8c707843171d5bf1cc621a6987f"
+  },
+  "lib/features/bible/data/datasources/bible_local_data_source.dart": {
+    "mtime": 1785963295.0025005,
+    "ast_hash": "c6e8f7277fc795b45727fd88403b1942",
+    "semantic_hash": "c6e8f7277fc795b45727fd88403b1942"
+  },
+  "lib/features/bible/data/datasources/read_chapters_local_data_source.dart": {
+    "mtime": 1785793138.8259017,
+    "ast_hash": "d308da5fa0d99cb1cc6d576f88e91380",
+    "semantic_hash": "d308da5fa0d99cb1cc6d576f88e91380"
+  },
+  "lib/features/bible/data/datasources/reader_prefs_local_data_source.dart": {
+    "mtime": 1785790949.6780305,
+    "ast_hash": "2b0179eafbe40afb3708ce0c01606add",
+    "semantic_hash": "2b0179eafbe40afb3708ce0c01606add"
+  },
+  "lib/features/bible/data/repositories/bible_repository_impl.dart": {
+    "mtime": 1785963318.2243426,
+    "ast_hash": "ecde9576b97b3e23ba085d78ed82c936",
+    "semantic_hash": "ecde9576b97b3e23ba085d78ed82c936"
+  },
+  "lib/features/bible/domain/bible_books.dart": {
+    "mtime": 1785793131.355948,
+    "ast_hash": "9839831fce576c98312ca13c7d369b7e",
+    "semantic_hash": "9839831fce576c98312ca13c7d369b7e"
+  },
+  "lib/features/bible/domain/bible_reader_route.dart": {
+    "mtime": 1785858378.3368742,
+    "ast_hash": "9e8538172613701b8dcc4fa07421981b",
+    "semantic_hash": "9e8538172613701b8dcc4fa07421981b"
+  },
+  "lib/features/bible/domain/bible_reference_parser.dart": {
+    "mtime": 1785858366.2090812,
+    "ast_hash": "b71ec2aea1a3ce7c6964507241a4f6dc",
+    "semantic_hash": "b71ec2aea1a3ce7c6964507241a4f6dc"
+  },
+  "lib/features/bible/domain/entities/bible_verse.dart": {
+    "mtime": 1785790425.5313113,
+    "ast_hash": "a352805f6854d403b9f3b9656628fb30",
+    "semantic_hash": "a352805f6854d403b9f3b9656628fb30"
+  },
+  "lib/features/bible/domain/repositories/bible_repository.dart": {
+    "mtime": 1785963301.7220345,
+    "ast_hash": "ef1dcc951846c458dc066f27abe3d5fe",
+    "semantic_hash": "ef1dcc951846c458dc066f27abe3d5fe"
+  },
+  "lib/features/bible/domain/verse_search.dart": {
+    "mtime": 1785963282.5159483,
+    "ast_hash": "295a38f45da397582476103973743791",
+    "semantic_hash": "295a38f45da397582476103973743791"
+  },
+  "lib/features/bible/presentation/pages/bible_search_page.dart": {
+    "mtime": 1785963687.002584,
+    "ast_hash": "92713b27cbf6cc43f696fb3822797a30",
+    "semantic_hash": "92713b27cbf6cc43f696fb3822797a30"
+  },
+  "lib/features/bible/presentation/pages/book_reader_page.dart": {
+    "mtime": 1785963480.5539763,
+    "ast_hash": "5d4a8ea10742fa64d9d24d754c7a0f42",
+    "semantic_hash": "5d4a8ea10742fa64d9d24d754c7a0f42"
+  },
+  "lib/features/bible/presentation/pages/book_selector_page.dart": {
+    "mtime": 1785963464.766212,
+    "ast_hash": "c8bb40d1fd9a5455a64b57a4a6294cbe",
+    "semantic_hash": "c8bb40d1fd9a5455a64b57a4a6294cbe"
+  },
+  "lib/features/bible/presentation/providers/bible_audio_controller.dart": {
+    "mtime": 1785765378.6181545,
+    "ast_hash": "9cb909828fec3fa5f360dcfade6050cc",
+    "semantic_hash": "9cb909828fec3fa5f360dcfade6050cc"
+  },
+  "lib/features/bible/presentation/providers/bible_providers.dart": {
+    "mtime": 1785790982.215039,
+    "ast_hash": "e079159e15f7a30e7d520b0fd96b2fbc",
+    "semantic_hash": "e079159e15f7a30e7d520b0fd96b2fbc"
+  },
+  "lib/features/bible/presentation/providers/bible_search_providers.dart": {
+    "mtime": 1785963325.4240763,
+    "ast_hash": "47138c3f7314d22adcdd2210aa3e9bf6",
+    "semantic_hash": "47138c3f7314d22adcdd2210aa3e9bf6"
+  },
+  "lib/features/bible/presentation/providers/reading_progress_providers.dart": {
+    "mtime": 1785795793.132449,
+    "ast_hash": "80be17675f5c256ea995b109ecd6f2c4",
+    "semantic_hash": "80be17675f5c256ea995b109ecd6f2c4"
+  },
+  "lib/features/bible/presentation/widgets/bible_reference_text.dart": {
+    "mtime": 1785858382.0769637,
+    "ast_hash": "aa2c913eb0dcc22e71ab9bccd1c67dcf",
+    "semantic_hash": "aa2c913eb0dcc22e71ab9bccd1c67dcf"
+  },
+  "lib/features/bible/presentation/widgets/chapter_picker_sheet.dart": {
+    "mtime": 1785795272.6117985,
+    "ast_hash": "d727740b03fea9f0a76afe77a8e644d5",
+    "semantic_hash": "d727740b03fea9f0a76afe77a8e644d5"
+  },
+  "lib/features/bible/presentation/widgets/reading_plan_card.dart": {
+    "mtime": 1785858415.383177,
+    "ast_hash": "20dab7f041a16f1d04912906b9ff92cb",
+    "semantic_hash": "20dab7f041a16f1d04912906b9ff92cb"
+  },
+  "lib/features/bible/presentation/widgets/verse_actions_sheet.dart": {
+    "mtime": 1785952494.9133115,
+    "ast_hash": "686873cc53e3f8ffd68e792c7a10bf10",
+    "semantic_hash": "686873cc53e3f8ffd68e792c7a10bf10"
+  },
+  "lib/features/daily_verse/data/datasources/daily_verse_local_data_source.dart": {
+    "mtime": 1785698972.8646922,
+    "ast_hash": "5f8a2cad9b018eb95aa4959eba55bac3",
+    "semantic_hash": "5f8a2cad9b018eb95aa4959eba55bac3"
+  },
+  "lib/features/daily_verse/data/repositories/daily_verse_repository_impl.dart": {
+    "mtime": 1785698974.5317254,
+    "ast_hash": "4820cd5f337f3b0ce54239e10937d8bc",
+    "semantic_hash": "4820cd5f337f3b0ce54239e10937d8bc"
+  },
+  "lib/features/daily_verse/domain/entities/daily_verse.dart": {
+    "mtime": 1785698968.5098023,
+    "ast_hash": "9dcb2cb2a71f01b9011f60634beb8a43",
+    "semantic_hash": "9dcb2cb2a71f01b9011f60634beb8a43"
+  },
+  "lib/features/daily_verse/domain/repositories/daily_verse_repository.dart": {
+    "mtime": 1785698969.959028,
+    "ast_hash": "d0bea1614075f2ffd0dd2e78258c505f",
+    "semantic_hash": "d0bea1614075f2ffd0dd2e78258c505f"
+  },
+  "lib/features/daily_verse/presentation/providers/daily_verse_providers.dart": {
+    "mtime": 1785791415.524269,
+    "ast_hash": "f66a1a87cc4fb6fddde6cc553210f6ae",
+    "semantic_hash": "f66a1a87cc4fb6fddde6cc553210f6ae"
+  },
+  "lib/features/daily_verse/presentation/widgets/daily_verse_card.dart": {
+    "mtime": 1785790837.443516,
+    "ast_hash": "c38e4dc0ddf290084e5d9fe8e99db98f",
+    "semantic_hash": "c38e4dc0ddf290084e5d9fe8e99db98f"
+  },
+  "lib/features/expositor/data/datasources/expositor_local_data_source.dart": {
+    "mtime": 1785790450.7565162,
+    "ast_hash": "741dee7b849fd43f0cbcfb16ad4b16f6",
+    "semantic_hash": "741dee7b849fd43f0cbcfb16ad4b16f6"
+  },
+  "lib/features/expositor/data/repositories/expositor_repository_impl.dart": {
+    "mtime": 1785699108.2252367,
+    "ast_hash": "90ed56f68d4e2edb1f1122f1536d0e69",
+    "semantic_hash": "90ed56f68d4e2edb1f1122f1536d0e69"
+  },
+  "lib/features/expositor/domain/entities/expositor_class.dart": {
+    "mtime": 1785792371.886403,
+    "ast_hash": "f22a6246283ab5753a7fd40411956783",
+    "semantic_hash": "f22a6246283ab5753a7fd40411956783"
+  },
+  "lib/features/expositor/domain/repositories/expositor_repository.dart": {
+    "mtime": 1785699103.1731086,
+    "ast_hash": "98bb1351d49a8e6f77115ca1a4b3d6bb",
+    "semantic_hash": "98bb1351d49a8e6f77115ca1a4b3d6bb"
+  },
+  "lib/features/expositor/presentation/pages/expositor_detail_page.dart": {
+    "mtime": 1785934029.7754495,
+    "ast_hash": "544304fbd3dcae116e8fd24d4720c667",
+    "semantic_hash": "544304fbd3dcae116e8fd24d4720c667"
+  },
+  "lib/features/expositor/presentation/pages/expositor_list_page.dart": {
+    "mtime": 1785853337.0615022,
+    "ast_hash": "18930055ba8c97027e305b15568341c8",
+    "semantic_hash": "18930055ba8c97027e305b15568341c8"
+  },
+  "lib/features/expositor/presentation/providers/expositor_providers.dart": {
+    "mtime": 1785790468.283766,
+    "ast_hash": "d0b4194a7e9e6b9c2263e4887f691f2c",
+    "semantic_hash": "d0b4194a7e9e6b9c2263e4887f691f2c"
+  },
+  "lib/features/favorites/data/datasources/saved_items_local_data_source.dart": {
+    "mtime": 1785859007.9196336,
+    "ast_hash": "7859ac302dde1a6aeb5150b7a73c004e",
+    "semantic_hash": "7859ac302dde1a6aeb5150b7a73c004e"
+  },
+  "lib/features/favorites/data/repositories/saved_items_repository_impl.dart": {
+    "mtime": 1785790507.324943,
+    "ast_hash": "2f94c82f407a87823604f5552da85536",
+    "semantic_hash": "2f94c82f407a87823604f5552da85536"
+  },
+  "lib/features/favorites/domain/entities/saved_item.dart": {
+    "mtime": 1785790496.4903002,
+    "ast_hash": "6c6b675a3533acdf85bc22b0c26f8b9e",
+    "semantic_hash": "6c6b675a3533acdf85bc22b0c26f8b9e"
+  },
+  "lib/features/favorites/domain/repositories/saved_items_repository.dart": {
+    "mtime": 1785790515.883042,
+    "ast_hash": "cc3b3e60a5ca44a6e76cacdb3a3b088f",
+    "semantic_hash": "cc3b3e60a5ca44a6e76cacdb3a3b088f"
+  },
+  "lib/features/favorites/domain/saved_verse.dart": {
+    "mtime": 1785859002.1811707,
+    "ast_hash": "83622ba16f047b711d0abd8611b7ec63",
+    "semantic_hash": "83622ba16f047b711d0abd8611b7ec63"
+  },
+  "lib/features/favorites/presentation/pages/saved_items_page.dart": {
+    "mtime": 1785790596.1013012,
+    "ast_hash": "31c3c30eefab79cc8ae2ed7424723b3b",
+    "semantic_hash": "31c3c30eefab79cc8ae2ed7424723b3b"
+  },
+  "lib/features/favorites/presentation/providers/saved_items_providers.dart": {
+    "mtime": 1785790526.1299717,
+    "ast_hash": "f5041098f531049c8ddebddfa165cc39",
+    "semantic_hash": "f5041098f531049c8ddebddfa165cc39"
+  },
+  "lib/features/favorites/presentation/widgets/save_button.dart": {
+    "mtime": 1785933936.154153,
+    "ast_hash": "94c120a1a65b06b6082bac0feb70abf9",
+    "semantic_hash": "94c120a1a65b06b6082bac0feb70abf9"
+  },
+  "lib/features/games/data/datasources/game_content_local_data_source.dart": {
+    "mtime": 1785812454.2234328,
+    "ast_hash": "36d8b4b69ed9e979543826d5b3f66dc6",
+    "semantic_hash": "36d8b4b69ed9e979543826d5b3f66dc6"
+  },
+  "lib/features/games/data/datasources/game_profile_local_data_source.dart": {
+    "mtime": 1785812458.7898178,
+    "ast_hash": "de064da44b0c672f7d446a93f119f9e1",
+    "semantic_hash": "de064da44b0c672f7d446a93f119f9e1"
+  },
+  "lib/features/games/data/repositories/game_content_repository_impl.dart": {
+    "mtime": 1785812462.0864813,
+    "ast_hash": "fb2a6ff09e9426f4505ec33ffa874c36",
+    "semantic_hash": "fb2a6ff09e9426f4505ec33ffa874c36"
+  },
+  "lib/features/games/data/repositories/game_profile_repository_impl.dart": {
+    "mtime": 1785812464.2953784,
+    "ast_hash": "a31bbab58faa254f6b7088d59bc6727d",
+    "semantic_hash": "a31bbab58faa254f6b7088d59bc6727d"
+  },
+  "lib/features/games/domain/entities/answer_review.dart": {
+    "mtime": 1785812413.7735786,
+    "ast_hash": "1b1ae096d519de1b079c73e087e1f411",
+    "semantic_hash": "1b1ae096d519de1b079c73e087e1f411"
+  },
+  "lib/features/games/domain/entities/game_mode.dart": {
+    "mtime": 1785812046.4285202,
+    "ast_hash": "416c52a9e33acfd66c82ba1b076e902e",
+    "semantic_hash": "416c52a9e33acfd66c82ba1b076e902e"
+  },
+  "lib/features/games/domain/entities/game_profile.dart": {
+    "mtime": 1785812436.4771867,
+    "ast_hash": "4806f37ca4c6492eaaf6877ce7a20c94",
+    "semantic_hash": "4806f37ca4c6492eaaf6877ce7a20c94"
+  },
+  "lib/features/games/domain/entities/quiz_question.dart": {
+    "mtime": 1785812058.1918125,
+    "ast_hash": "5b0a023608461ffea963c8493eb546d4",
+    "semantic_hash": "5b0a023608461ffea963c8493eb546d4"
+  },
+  "lib/features/games/domain/entities/rosco_round.dart": {
+    "mtime": 1785812405.7942362,
+    "ast_hash": "99b400cbc09dd9c69f6bd699c6d9747b",
+    "semantic_hash": "99b400cbc09dd9c69f6bd699c6d9747b"
+  },
+  "lib/features/games/domain/entities/true_false_statement.dart": {
+    "mtime": 1785812061.498252,
+    "ast_hash": "3d399d3a752a597ad980bff9a0edb538",
+    "semantic_hash": "3d399d3a752a597ad980bff9a0edb538"
+  },
+  "lib/features/games/domain/entities/verse_gap.dart": {
+    "mtime": 1785812079.681739,
+    "ast_hash": "2f19abbf8b53f4e31a9c2fcf48bcf21a",
+    "semantic_hash": "2f19abbf8b53f4e31a9c2fcf48bcf21a"
+  },
+  "lib/features/games/domain/repositories/game_content_repository.dart": {
+    "mtime": 1785812444.72464,
+    "ast_hash": "710b871eba1c51c71d56e1341de8fd83",
+    "semantic_hash": "710b871eba1c51c71d56e1341de8fd83"
+  },
+  "lib/features/games/domain/repositories/game_profile_repository.dart": {
+    "mtime": 1785812444.8770108,
+    "ast_hash": "519c9f44fcc8ea0d4c8707db80b47cc1",
+    "semantic_hash": "519c9f44fcc8ea0d4c8707db80b47cc1"
+  },
+  "lib/features/games/presentation/pages/book_order_game_page.dart": {
+    "mtime": 1785813599.4397619,
+    "ast_hash": "20dd0f30e6a67ce5b069aa5bc6075332",
+    "semantic_hash": "20dd0f30e6a67ce5b069aa5bc6075332"
+  },
+  "lib/features/games/presentation/pages/games_hub_page.dart": {
+    "mtime": 1785853827.2169902,
+    "ast_hash": "b732727d0b40a421d6c7553d3253b12c",
+    "semantic_hash": "b732727d0b40a421d6c7553d3253b12c"
+  },
+  "lib/features/games/presentation/pages/rosco_game_page.dart": {
+    "mtime": 1785813197.974393,
+    "ast_hash": "c863c767f5312d928691a96159f61f93",
+    "semantic_hash": "c863c767f5312d928691a96159f61f93"
+  },
+  "lib/features/games/presentation/pages/trivia_game_page.dart": {
+    "mtime": 1785813083.6264617,
+    "ast_hash": "29e0fa7d560bcc94db3c07d0660256d6",
+    "semantic_hash": "29e0fa7d560bcc94db3c07d0660256d6"
+  },
+  "lib/features/games/presentation/pages/true_false_game_page.dart": {
+    "mtime": 1785813156.6983716,
+    "ast_hash": "863f3ea49fa533d9bec05326ca8420d0",
+    "semantic_hash": "863f3ea49fa533d9bec05326ca8420d0"
+  },
+  "lib/features/games/presentation/pages/verse_gap_game_page.dart": {
+    "mtime": 1785813132.7311728,
+    "ast_hash": "635e89c80040fd7cbc23497ec04f34c4",
+    "semantic_hash": "635e89c80040fd7cbc23497ec04f34c4"
+  },
+  "lib/features/games/presentation/providers/book_order_controller.dart": {
+    "mtime": 1785813695.0232034,
+    "ast_hash": "79aaaef806be761cbff61b49ced36ad9",
+    "semantic_hash": "79aaaef806be761cbff61b49ced36ad9"
+  },
+  "lib/features/games/presentation/providers/game_providers.dart": {
+    "mtime": 1785812534.1822555,
+    "ast_hash": "83f4bafadfe6edfef9490837543a8392",
+    "semantic_hash": "83f4bafadfe6edfef9490837543a8392"
+  },
+  "lib/features/games/presentation/providers/rosco_controller.dart": {
+    "mtime": 1785855186.7042558,
+    "ast_hash": "23812bfddb0353bc03cd763943ea7bff",
+    "semantic_hash": "23812bfddb0353bc03cd763943ea7bff"
+  },
+  "lib/features/games/presentation/providers/trivia_controller.dart": {
+    "mtime": 1785855180.712319,
+    "ast_hash": "5840061790212e1c85475e6532ec497d",
+    "semantic_hash": "5840061790212e1c85475e6532ec497d"
+  },
+  "lib/features/games/presentation/providers/true_false_controller.dart": {
+    "mtime": 1785855182.8322124,
+    "ast_hash": "a348a3faf6ec482e8a34841207be3722",
+    "semantic_hash": "a348a3faf6ec482e8a34841207be3722"
+  },
+  "lib/features/games/presentation/providers/verse_gap_controller.dart": {
+    "mtime": 1785855184.7136028,
+    "ast_hash": "f14284c49ce4314e652feb0a72c0d710",
+    "semantic_hash": "f14284c49ce4314e652feb0a72c0d710"
+  },
+  "lib/features/games/presentation/widgets/answer_option_tile.dart": {
+    "mtime": 1785812845.0155275,
+    "ast_hash": "0841af3678ee87bb2517db55a7f7c174",
+    "semantic_hash": "0841af3678ee87bb2517db55a7f7c174"
+  },
+  "lib/features/games/presentation/widgets/daily_challenge_card.dart": {
+    "mtime": 1785853803.3865507,
+    "ast_hash": "52149185f1686eb023431e788dbdbdd7",
+    "semantic_hash": "52149185f1686eb023431e788dbdbdd7"
+  },
+  "lib/features/games/presentation/widgets/game_hud.dart": {
+    "mtime": 1785812823.0234287,
+    "ast_hash": "800675793f7b77f8d55abed2b8b256ca",
+    "semantic_hash": "800675793f7b77f8d55abed2b8b256ca"
+  },
+  "lib/features/games/presentation/widgets/game_summary_view.dart": {
+    "mtime": 1785812878.0650787,
+    "ast_hash": "a000752cf20cfa6b49b6ffeff71c5326",
+    "semantic_hash": "a000752cf20cfa6b49b6ffeff71c5326"
+  },
+  "lib/features/games/presentation/widgets/leave_game_guard.dart": {
+    "mtime": 1785813042.6128087,
+    "ast_hash": "68d8bd9be7a901fee9c758d61c3f3004",
+    "semantic_hash": "68d8bd9be7a901fee9c758d61c3f3004"
+  },
+  "lib/features/games/presentation/widgets/reveal_bar.dart": {
+    "mtime": 1785813053.1732528,
+    "ast_hash": "3df53e700411f15ca494b5f2a8351e60",
+    "semantic_hash": "3df53e700411f15ca494b5f2a8351e60"
+  },
+  "lib/features/games/presentation/widgets/verse_learning_panel.dart": {
+    "mtime": 1785858400.148182,
+    "ast_hash": "1eedad81142e2e51e8026155c2ab3a99",
+    "semantic_hash": "1eedad81142e2e51e8026155c2ab3a99"
+  },
+  "lib/features/home/presentation/pages/home_page.dart": {
+    "mtime": 1785961761.3044505,
+    "ast_hash": "efb0dbba21bff251cbc2d03bfeea789d",
+    "semantic_hash": "efb0dbba21bff251cbc2d03bfeea789d"
+  },
+  "lib/features/home/presentation/providers/home_providers.dart": {
+    "mtime": 1785854217.9653783,
+    "ast_hash": "3eb6b09db97098d38cb4344b5dba2e0c",
+    "semantic_hash": "3eb6b09db97098d38cb4344b5dba2e0c"
+  },
+  "lib/features/home/presentation/widgets/home_greeting.dart": {
+    "mtime": 1785853859.2632222,
+    "ast_hash": "17022fce435fb4d0246816eb4966e063",
+    "semantic_hash": "17022fce435fb4d0246816eb4966e063"
+  },
+  "lib/features/home/presentation/widgets/quick_access_grid.dart": {
+    "mtime": 1785853885.0536718,
+    "ast_hash": "eeda5c8f1dbf62e5d6ba70aed81204df",
+    "semantic_hash": "eeda5c8f1dbf62e5d6ba70aed81204df"
+  },
+  "lib/features/home/presentation/widgets/upcoming_classes.dart": {
+    "mtime": 1785853904.408156,
+    "ast_hash": "0d919483e7306cda1e6229af3588ecd4",
+    "semantic_hash": "0d919483e7306cda1e6229af3588ecd4"
+  },
+  "lib/features/hymnal/data/datasources/hymn_local_data_source.dart": {
+    "mtime": 1785699036.5299146,
+    "ast_hash": "7c2a1a4dc968d462b6e8286c69759816",
+    "semantic_hash": "7c2a1a4dc968d462b6e8286c69759816"
+  },
+  "lib/features/hymnal/data/repositories/hymn_repository_impl.dart": {
+    "mtime": 1785699038.044453,
+    "ast_hash": "4827bacfbe7785acc2b15e9a645c1600",
+    "semantic_hash": "4827bacfbe7785acc2b15e9a645c1600"
+  },
+  "lib/features/hymnal/domain/entities/hymn.dart": {
+    "mtime": 1785699032.8197248,
+    "ast_hash": "b1b1304633d9ab0896693034ff49eef5",
+    "semantic_hash": "b1b1304633d9ab0896693034ff49eef5"
+  },
+  "lib/features/hymnal/domain/repositories/hymn_repository.dart": {
+    "mtime": 1785699033.786226,
+    "ast_hash": "beed49e3f42ffb0bc83393ed7edc7bd8",
+    "semantic_hash": "beed49e3f42ffb0bc83393ed7edc7bd8"
+  },
+  "lib/features/hymnal/presentation/pages/hymn_detail_page.dart": {
+    "mtime": 1785952494.9123037,
+    "ast_hash": "b413e2959e324f0903e88ba770f9bd22",
+    "semantic_hash": "b413e2959e324f0903e88ba770f9bd22"
+  },
+  "lib/features/hymnal/presentation/pages/hymn_list_page.dart": {
+    "mtime": 1785763436.9037256,
+    "ast_hash": "8a2974393ffa0779fd8607955285bf7d",
+    "semantic_hash": "8a2974393ffa0779fd8607955285bf7d"
+  },
+  "lib/features/hymnal/presentation/providers/hymn_providers.dart": {
+    "mtime": 1785699043.0759344,
+    "ast_hash": "cba267f4264f563162680178372168f6",
+    "semantic_hash": "cba267f4264f563162680178372168f6"
+  },
+  "lib/features/hymnal/presentation/widgets/hymn_actions_sheet.dart": {
+    "mtime": 1785883403.9559271,
+    "ast_hash": "02636ff62d6726b5b6e25e01062d312f",
+    "semantic_hash": "02636ff62d6726b5b6e25e01062d312f"
+  },
+  "lib/features/hymnal/presentation/widgets/hymn_picker_sheet.dart": {
+    "mtime": 1785883033.3021336,
+    "ast_hash": "0fc92976f7e115e49f8a4376e0e390fc",
+    "semantic_hash": "0fc92976f7e115e49f8a4376e0e390fc"
+  },
+  "lib/features/lessons/data/datasources/lesson_local_data_source.dart": {
+    "mtime": 1785846193.8816876,
+    "ast_hash": "4b1e4eb9911e673e4a47948c515cb4ac",
+    "semantic_hash": "4b1e4eb9911e673e4a47948c515cb4ac"
+  },
+  "lib/features/lessons/data/repositories/lesson_repository_impl.dart": {
+    "mtime": 1785699077.1448703,
+    "ast_hash": "ed03c5f8afb8bb1235da8c246b60ed28",
+    "semantic_hash": "ed03c5f8afb8bb1235da8c246b60ed28"
+  },
+  "lib/features/lessons/domain/entities/lesson.dart": {
+    "mtime": 1785846189.9307811,
+    "ast_hash": "d3efcbef24d88730278a0c30ebb985c9",
+    "semantic_hash": "d3efcbef24d88730278a0c30ebb985c9"
+  },
+  "lib/features/lessons/domain/repositories/lesson_repository.dart": {
+    "mtime": 1785699072.717708,
+    "ast_hash": "4194dd303f2aa35e7c92a48a672c462c",
+    "semantic_hash": "4194dd303f2aa35e7c92a48a672c462c"
+  },
+  "lib/features/lessons/presentation/pages/lesson_detail_page.dart": {
+    "mtime": 1785933997.333079,
+    "ast_hash": "6801d991ac06c53ff9233c4797ba2678",
+    "semantic_hash": "6801d991ac06c53ff9233c4797ba2678"
+  },
+  "lib/features/lessons/presentation/pages/lesson_list_page.dart": {
+    "mtime": 1785853335.1959946,
+    "ast_hash": "85b87f61b7b837da7163bb4065944a68",
+    "semantic_hash": "85b87f61b7b837da7163bb4065944a68"
+  },
+  "lib/features/lessons/presentation/providers/lesson_providers.dart": {
+    "mtime": 1785790465.0466182,
+    "ast_hash": "84c70a31cad89c4235d77f9480988975",
+    "semantic_hash": "84c70a31cad89c4235d77f9480988975"
+  },
+  "lib/features/notes/data/datasources/notes_local_data_source.dart": {
+    "mtime": 1785901823.9639928,
+    "ast_hash": "eeb8fef6fd7fd0992c69804555b312cc",
+    "semantic_hash": "eeb8fef6fd7fd0992c69804555b312cc"
+  },
+  "lib/features/notes/data/repositories/notes_repository_impl.dart": {
+    "mtime": 1785901825.8431804,
+    "ast_hash": "646b63cb01b058454878cbbbd729c0cd",
+    "semantic_hash": "646b63cb01b058454878cbbbd729c0cd"
+  },
+  "lib/features/notes/domain/entities/note.dart": {
+    "mtime": 1785901815.477158,
+    "ast_hash": "7b25dcc3dedcbe63bf3ed41f619a7c7c",
+    "semantic_hash": "7b25dcc3dedcbe63bf3ed41f619a7c7c"
+  },
+  "lib/features/notes/domain/repositories/notes_repository.dart": {
+    "mtime": 1785901818.5940404,
+    "ast_hash": "10e858409ebde85b7b7ca96fd8d8a920",
+    "semantic_hash": "10e858409ebde85b7b7ca96fd8d8a920"
+  },
+  "lib/features/notes/presentation/providers/notes_providers.dart": {
+    "mtime": 1785901839.7795012,
+    "ast_hash": "0fe7e4052c7e59c3949875a980ea8f36",
+    "semantic_hash": "0fe7e4052c7e59c3949875a980ea8f36"
+  },
+  "lib/features/notes/presentation/widgets/notes_section.dart": {
+    "mtime": 1785934129.0122778,
+    "ast_hash": "ff4f4beb0e36f6198bbd272f8812aadb",
+    "semantic_hash": "ff4f4beb0e36f6198bbd272f8812aadb"
+  },
+  "lib/features/service/data/datasources/service_order_local_data_source.dart": {
+    "mtime": 1785961673.9824128,
+    "ast_hash": "3982726b682b7163546f4c8bd34a4008",
+    "semantic_hash": "3982726b682b7163546f4c8bd34a4008"
+  },
+  "lib/features/service/data/repositories/service_order_repository_impl.dart": {
+    "mtime": 1785961669.9985363,
+    "ast_hash": "921feac2366004824cac48fece758225",
+    "semantic_hash": "921feac2366004824cac48fece758225"
+  },
+  "lib/features/service/domain/entities/service_item.dart": {
+    "mtime": 1785955464.2912638,
+    "ast_hash": "17746bff25c9fdbaf7cc7919afb67ca2",
+    "semantic_hash": "17746bff25c9fdbaf7cc7919afb67ca2"
+  },
+  "lib/features/service/domain/entities/service_order.dart": {
+    "mtime": 1785962517.129575,
+    "ast_hash": "93577d69c22dfcea9a54af92cefb5234",
+    "semantic_hash": "93577d69c22dfcea9a54af92cefb5234"
+  },
+  "lib/features/service/domain/passage_reference.dart": {
+    "mtime": 1785956505.421738,
+    "ast_hash": "45d063c331aa5221e7c96dffc866407b",
+    "semantic_hash": "45d063c331aa5221e7c96dffc866407b"
+  },
+  "lib/features/service/domain/repositories/service_order_repository.dart": {
+    "mtime": 1785961669.9985363,
+    "ast_hash": "91e7c1784e00c06255ead9c12b327f4f",
+    "semantic_hash": "91e7c1784e00c06255ead9c12b327f4f"
+  },
+  "lib/features/service/domain/service_sheet.dart": {
+    "mtime": 1785953740.306026,
+    "ast_hash": "ac9d99f555b9c4d9e55feacf204f692c",
+    "semantic_hash": "ac9d99f555b9c4d9e55feacf204f692c"
+  },
+  "lib/features/service/presentation/pages/pulpit_page.dart": {
+    "mtime": 1785961770.1955018,
+    "ast_hash": "388cdc888a6cea7a583732acb6e94db0",
+    "semantic_hash": "388cdc888a6cea7a583732acb6e94db0"
+  },
+  "lib/features/service/presentation/pages/service_order_page.dart": {
+    "mtime": 1785962517.1315975,
+    "ast_hash": "e6f1e0dc25d3eb829a7eed0b7a9f83df",
+    "semantic_hash": "e6f1e0dc25d3eb829a7eed0b7a9f83df"
+  },
+  "lib/features/service/presentation/pages/service_point_editor_page.dart": {
+    "mtime": 1785961957.5390148,
+    "ast_hash": "bdcfcaf1cb4e8911edf71b82989c3b97",
+    "semantic_hash": "bdcfcaf1cb4e8911edf71b82989c3b97"
+  },
+  "lib/features/service/presentation/print/print_service_sheet.dart": {
+    "mtime": 1785961770.1965053,
+    "ast_hash": "e645e55e439df9c177f562ef4850c061",
+    "semantic_hash": "e645e55e439df9c177f562ef4850c061"
+  },
+  "lib/features/service/presentation/print/service_sheet_pdf.dart": {
+    "mtime": 1785956541.7587183,
+    "ast_hash": "ba99e88a011597aac2ecae62b02937d4",
+    "semantic_hash": "ba99e88a011597aac2ecae62b02937d4"
+  },
+  "lib/features/service/presentation/providers/passage_lookup.dart": {
+    "mtime": 1785955539.1527784,
+    "ast_hash": "53e151eb98cf9e8bafcd3e90dffeda2d",
+    "semantic_hash": "53e151eb98cf9e8bafcd3e90dffeda2d"
+  },
+  "lib/features/service/presentation/providers/service_order_providers.dart": {
+    "mtime": 1785962517.1300807,
+    "ast_hash": "3a15fd00d44edd95443a532d2f6a4ab0",
+    "semantic_hash": "3a15fd00d44edd95443a532d2f6a4ab0"
+  },
+  "lib/features/service/presentation/widgets/add_to_service_button.dart": {
+    "mtime": 1785942860.3647418,
+    "ast_hash": "59703c853d8a913c8b5d7f9467204555",
+    "semantic_hash": "59703c853d8a913c8b5d7f9467204555"
+  },
+  "lib/features/service/presentation/widgets/outline_editing_controller.dart": {
+    "mtime": 1785955479.131835,
+    "ast_hash": "bcb97cdf6a24cd10a930c91cec1934a7",
+    "semantic_hash": "bcb97cdf6a24cd10a930c91cec1934a7"
+  },
+  "lib/features/settings/data/datasources/settings_local_data_source.dart": {
+    "mtime": 1785791370.52834,
+    "ast_hash": "7822f3a76d935b7c592ec09b597765ad",
+    "semantic_hash": "7822f3a76d935b7c592ec09b597765ad"
+  },
+  "lib/features/settings/data/repositories/settings_repository_impl.dart": {
+    "mtime": 1785791382.1914763,
+    "ast_hash": "fef03c6837deff71c8700aed012cc35b",
+    "semantic_hash": "fef03c6837deff71c8700aed012cc35b"
+  },
+  "lib/features/settings/domain/entities/notification_preference.dart": {
+    "mtime": 1785791364.196205,
+    "ast_hash": "2d7327d8439777f8c45f96e54790ffc7",
+    "semantic_hash": "2d7327d8439777f8c45f96e54790ffc7"
+  },
+  "lib/features/settings/domain/entities/theme_preference.dart": {
+    "mtime": 1785702865.8946128,
+    "ast_hash": "d99bf064ef72fb151960a2fa12f0b18d",
+    "semantic_hash": "d99bf064ef72fb151960a2fa12f0b18d"
+  },
+  "lib/features/settings/domain/repositories/settings_repository.dart": {
+    "mtime": 1785791377.1438737,
+    "ast_hash": "58941866b6ae62afca93cbb3f26e9718",
+    "semantic_hash": "58941866b6ae62afca93cbb3f26e9718"
+  },
+  "lib/features/settings/presentation/pages/settings_page.dart": {
+    "mtime": 1785791936.53598,
+    "ast_hash": "d83939c9949d9db862e9b1bbf87c2d3a",
+    "semantic_hash": "d83939c9949d9db862e9b1bbf87c2d3a"
+  },
+  "lib/features/settings/presentation/providers/notification_providers.dart": {
+    "mtime": 1785791429.0453157,
+    "ast_hash": "d3acb260b4966d02d5b9f6eeb8407d42",
+    "semantic_hash": "d3acb260b4966d02d5b9f6eeb8407d42"
+  },
+  "lib/features/settings/presentation/providers/settings_providers.dart": {
+    "mtime": 1785702902.556179,
+    "ast_hash": "0e813042e611b76b03e1a5f1c9e7cdf4",
+    "semantic_hash": "0e813042e611b76b03e1a5f1c9e7cdf4"
+  },
+  "lib/features/splash/presentation/widgets/painted_wordmark.dart": {
+    "mtime": 1786050265.2315118,
+    "ast_hash": "047e0fbe457a96708a0ef99f0823ffbb",
+    "semantic_hash": "047e0fbe457a96708a0ef99f0823ffbb"
+  },
+  "lib/features/splash/presentation/widgets/splash_gate.dart": {
+    "mtime": 1786049597.9557025,
+    "ast_hash": "342e7df13a25474d535c6c42926d7505",
+    "semantic_hash": "342e7df13a25474d535c6c42926d7505"
+  },
+  "lib/features/strong/data/datasources/strong_local_data_source.dart": {
+    "mtime": 1785900491.2828667,
+    "ast_hash": "81d35f74db32f2c5d54bd2e71c392744",
+    "semantic_hash": "81d35f74db32f2c5d54bd2e71c392744"
+  },
+  "lib/features/strong/data/repositories/strong_repository_impl.dart": {
+    "mtime": 1785960562.6380599,
+    "ast_hash": "965617dadceeba4c3740244711e7f4a2",
+    "semantic_hash": "965617dadceeba4c3740244711e7f4a2"
+  },
+  "lib/features/strong/domain/entities/strong_entry.dart": {
+    "mtime": 1785900458.4987142,
+    "ast_hash": "7e3d51d591ba956334c916a55e4755d1",
+    "semantic_hash": "7e3d51d591ba956334c916a55e4755d1"
+  },
+  "lib/features/strong/domain/entities/strong_index_entry.dart": {
+    "mtime": 1785900467.7857113,
+    "ast_hash": "08b43f89b6186a301b35988c6d42ad73",
+    "semantic_hash": "08b43f89b6186a301b35988c6d42ad73"
+  },
+  "lib/features/strong/domain/entities/tagged_verse.dart": {
+    "mtime": 1785900464.6282213,
+    "ast_hash": "58297bbccf0a792dd5e93a4979b0049e",
+    "semantic_hash": "58297bbccf0a792dd5e93a4979b0049e"
+  },
+  "lib/features/strong/domain/repositories/strong_repository.dart": {
+    "mtime": 1785900481.485864,
+    "ast_hash": "850c28f770e1a4c0fb2f242ad6225b47",
+    "semantic_hash": "850c28f770e1a4c0fb2f242ad6225b47"
+  },
+  "lib/features/strong/domain/strong_code.dart": {
+    "mtime": 1785900478.2084095,
+    "ast_hash": "1b21288748ab314d023e35fc499829fc",
+    "semantic_hash": "1b21288748ab314d023e35fc499829fc"
+  },
+  "lib/features/strong/presentation/pages/strong_dictionary_page.dart": {
+    "mtime": 1785900766.0110664,
+    "ast_hash": "273340e9d50607361faa7ad6f445acf1",
+    "semantic_hash": "273340e9d50607361faa7ad6f445acf1"
+  },
+  "lib/features/strong/presentation/pages/strong_entry_page.dart": {
+    "mtime": 1785900725.2431097,
+    "ast_hash": "257bd3c94de7edaef2fc07a2f6aead11",
+    "semantic_hash": "257bd3c94de7edaef2fc07a2f6aead11"
+  },
+  "lib/features/strong/presentation/pages/strong_verse_page.dart": {
+    "mtime": 1785960446.0872135,
+    "ast_hash": "89871003349cbfdb90e8bbe35804913c",
+    "semantic_hash": "89871003349cbfdb90e8bbe35804913c"
+  },
+  "lib/features/strong/presentation/providers/strong_providers.dart": {
+    "mtime": 1785900533.6212747,
+    "ast_hash": "535f90f301451b59d9f82fca1ac847b7",
+    "semantic_hash": "535f90f301451b59d9f82fca1ac847b7"
+  },
+  "lib/features/strong/presentation/widgets/strong_definition_text.dart": {
+    "mtime": 1785900576.4276175,
+    "ast_hash": "4464debc07286cd09fc5846c5600c9ce",
+    "semantic_hash": "4464debc07286cd09fc5846c5600c9ce"
+  },
+  "lib/features/strong/presentation/widgets/strong_rows.dart": {
+    "mtime": 1785900631.8036382,
+    "ast_hash": "ad699311108bf15b65cb297bfa0b4c73",
+    "semantic_hash": "ad699311108bf15b65cb297bfa0b4c73"
+  },
+  "lib/features/strong/presentation/widgets/strong_source_note.dart": {
+    "mtime": 1785960452.6599064,
+    "ast_hash": "2dc6713328163781213d302c01115f15",
+    "semantic_hash": "2dc6713328163781213d302c01115f15"
+  },
+  "lib/features/strong/presentation/widgets/tagged_verse_text.dart": {
+    "mtime": 1785900596.0431893,
+    "ast_hash": "15b841c0f4d1dbe37b2bb19caee7d466",
+    "semantic_hash": "15b841c0f4d1dbe37b2bb19caee7d466"
+  },
+  "lib/main.dart": {
+    "mtime": 1786049988.447767,
+    "ast_hash": "515ca150ed0d2be9194de5c4ba6d6318",
+    "semantic_hash": "515ca150ed0d2be9194de5c4ba6d6318"
+  },
+  "lib/routes/app_router.dart": {
+    "mtime": 1785963434.4884446,
+    "ast_hash": "39718690a1cc9e2f80bd708334bc725f",
+    "semantic_hash": "39718690a1cc9e2f80bd708334bc725f"
+  },
+  "lib/shared/widgets/app_back_button.dart": {
+    "mtime": 1785724502.9221344,
+    "ast_hash": "c3892e7848328b4d778a484d46b0c16c",
+    "semantic_hash": "c3892e7848328b4d778a484d46b0c16c"
+  },
+  "lib/shared/widgets/archive_toggle_button.dart": {
+    "mtime": 1785850927.0104113,
+    "ast_hash": "ab225b92437cd46e7dbeafd5b53a25a9",
+    "semantic_hash": "ab225b92437cd46e7dbeafd5b53a25a9"
+  },
+  "lib/shared/widgets/async_value_view.dart": {
+    "mtime": 1785698801.288013,
+    "ast_hash": "5caa235b9842d045d62fb7dea29564d1",
+    "semantic_hash": "5caa235b9842d045d62fb7dea29564d1"
+  },
+  "lib/shared/widgets/content_row.dart": {
+    "mtime": 1785795817.4358876,
+    "ast_hash": "445f7ea0ee53fa85fb72caa8dab0a691",
+    "semantic_hash": "445f7ea0ee53fa85fb72caa8dab0a691"
+  },
+  "lib/shared/widgets/empty_search_results.dart": {
+    "mtime": 1785725361.7273636,
+    "ast_hash": "94fee8cd65ed657ecf784ccc9a2139d8",
+    "semantic_hash": "94fee8cd65ed657ecf784ccc9a2139d8"
+  },
+  "lib/shared/widgets/icon_tile.dart": {
+    "mtime": 1785763317.8096092,
+    "ast_hash": "7622d589482ddeaf94b988e4194e06b6",
+    "semantic_hash": "7622d589482ddeaf94b988e4194e06b6"
+  },
+  "lib/shared/widgets/missing_content.dart": {
+    "mtime": 1785790646.4267228,
+    "ast_hash": "63dae633c238b6cad30151b29a0350c7",
+    "semantic_hash": "63dae633c238b6cad30151b29a0350c7"
+  },
+  "lib/shared/widgets/month_year_filter_button.dart": {
+    "mtime": 1785725996.3510437,
+    "ast_hash": "b22870884bc572ba8df55b527db2073f",
+    "semantic_hash": "b22870884bc572ba8df55b527db2073f"
+  },
+  "lib/shared/widgets/page_header.dart": {
+    "mtime": 1785763311.9291117,
+    "ast_hash": "9a2cce25205ec3c8e2486219ed7564fc",
+    "semantic_hash": "9a2cce25205ec3c8e2486219ed7564fc"
+  },
+  "lib/shared/widgets/reader_chrome.dart": {
+    "mtime": 1785933920.3270645,
+    "ast_hash": "8f5d5b7badd3d700045515c31dad9de3",
+    "semantic_hash": "8f5d5b7badd3d700045515c31dad9de3"
+  },
+  "lib/shared/widgets/search_field.dart": {
+    "mtime": 1785763347.5146842,
+    "ast_hash": "8f5f47a53282050c6e2709aa7bce67be",
+    "semantic_hash": "8f5f47a53282050c6e2709aa7bce67be"
+  },
+  "lib/shared/widgets/searchable_number_dialog.dart": {
+    "mtime": 1785698797.6526124,
+    "ast_hash": "331788f5a6ba102f2da5284a3703ddb4",
+    "semantic_hash": "331788f5a6ba102f2da5284a3703ddb4"
+  },
+  "lib/shared/widgets/section_heading.dart": {
+    "mtime": 1785853789.4227688,
+    "ast_hash": "17e5064b9e802e8ed25f4cb0de8cde62",
+    "semantic_hash": "17e5064b9e802e8ed25f4cb0de8cde62"
+  },
+  "lib/shared/widgets/share_button.dart": {
+    "mtime": 1785933942.67178,
+    "ast_hash": "95fe922ef8343799aa33506e77ab4822",
+    "semantic_hash": "95fe922ef8343799aa33506e77ab4822"
+  },
+  "lib/shared/widgets/study_layout.dart": {
+    "mtime": 1785933961.782907,
+    "ast_hash": "39ed1385763dbb31722ca90d2a3e4df0",
+    "semantic_hash": "39ed1385763dbb31722ca90d2a3e4df0"
+  },
+  "linux/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1785953687.6129284,
+    "ast_hash": "06816069ffa0baffbe44dba3a54b7da1",
+    "semantic_hash": "06816069ffa0baffbe44dba3a54b7da1"
+  },
+  "linux/flutter/generated_plugin_registrant.h": {
+    "mtime": 1783973889.8620546,
+    "ast_hash": "d295462c9da9f7fef22dc86c34492318",
+    "semantic_hash": "d295462c9da9f7fef22dc86c34492318"
+  },
+  "linux/main.cc": {
+    "mtime": 1783973834.8856041,
+    "ast_hash": "539395bcd63dba20afed0838d136189f",
+    "semantic_hash": "539395bcd63dba20afed0838d136189f"
+  },
+  "linux/my_application.cc": {
+    "mtime": 1783973834.8868282,
+    "ast_hash": "f37a7fe714c1aeb55e4361d4a403dcbe",
+    "semantic_hash": "f37a7fe714c1aeb55e4361d4a403dcbe"
+  },
+  "linux/my_application.h": {
+    "mtime": 1783973834.8868282,
+    "ast_hash": "f6b37d58752c8671078b6f660e33e8c1",
+    "semantic_hash": "f6b37d58752c8671078b6f660e33e8c1"
+  },
+  "macos/Flutter/GeneratedPluginRegistrant.swift": {
+    "mtime": 1785953687.6295903,
+    "ast_hash": "17368832b15a1351889fd50620899ceb",
+    "semantic_hash": "17368832b15a1351889fd50620899ceb"
+  },
+  "macos/RunnerTests/RunnerTests.swift": {
+    "mtime": 1783973834.897902,
+    "ast_hash": "491b4028786d09d80b109a6d3d775ef6",
+    "semantic_hash": "491b4028786d09d80b109a6d3d775ef6"
+  },
+  "macos/Runner/AppDelegate.swift": {
+    "mtime": 1783973834.891012,
+    "ast_hash": "1813bdfcac0cbedd79c180525df0e4e4",
+    "semantic_hash": "1813bdfcac0cbedd79c180525df0e4e4"
+  },
+  "macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1783973834.89249,
+    "ast_hash": "1d48e925145d4b573a3b5d7960a1c585",
+    "semantic_hash": "1d48e925145d4b573a3b5d7960a1c585"
+  },
+  "macos/Runner/MainFlutterWindow.swift": {
+    "mtime": 1783973834.897902,
+    "ast_hash": "93c22dae2d93f3dc1402e121901f582b",
+    "semantic_hash": "93c22dae2d93f3dc1402e121901f582b"
+  },
+  "test/archive_split_test.dart": {
+    "mtime": 1785853352.0256221,
+    "ast_hash": "45d9aa6d6cfa2fa2cb6f71d3de3b52be",
+    "semantic_hash": "45d9aa6d6cfa2fa2cb6f71d3de3b52be"
+  },
+  "test/archive_toggle_test.dart": {
+    "mtime": 1785853377.702122,
+    "ast_hash": "3a0efdf9c9e731feba92b43bb463415d",
+    "semantic_hash": "3a0efdf9c9e731feba92b43bb463415d"
+  },
+  "test/bible_search_test.dart": {
+    "mtime": 1785963722.949069,
+    "ast_hash": "939a2c1dddd8fcba891ec393f56db6b1",
+    "semantic_hash": "939a2c1dddd8fcba891ec393f56db6b1"
+  },
+  "test/book_selector_test.dart": {
+    "mtime": 1785794124.6850524,
+    "ast_hash": "a00b62eb34bbcbddf356d69cd96cc40a",
+    "semantic_hash": "a00b62eb34bbcbddf356d69cd96cc40a"
+  },
+  "test/chapter_counts_test.dart": {
+    "mtime": 1785793330.903718,
+    "ast_hash": "7cb7c4c6993ce74c8f0a9812d367d325",
+    "semantic_hash": "7cb7c4c6993ce74c8f0a9812d367d325"
+  },
+  "test/chapter_end_prompt_test.dart": {
+    "mtime": 1785794993.9765368,
+    "ast_hash": "777e6d1844db089927b1854a9d5b3889",
+    "semantic_hash": "777e6d1844db089927b1854a9d5b3889"
+  },
+  "test/content_id_test.dart": {
+    "mtime": 1785791528.319782,
+    "ast_hash": "d1a2e867a6dfcfc89baa84c92be7aa49",
+    "semantic_hash": "d1a2e867a6dfcfc89baa84c92be7aa49"
+  },
+  "test/detail_routing_test.dart": {
+    "mtime": 1785934175.3699715,
+    "ast_hash": "2a4afe0ea325813abc21f0bf53ae3a2e",
+    "semantic_hash": "2a4afe0ea325813abc21f0bf53ae3a2e"
+  },
+  "test/games_content_test.dart": {
+    "mtime": 1785813751.042006,
+    "ast_hash": "8a733c3ac3226bc1a1ca7bacd0b0c8d8",
+    "semantic_hash": "8a733c3ac3226bc1a1ca7bacd0b0c8d8"
+  },
+  "test/games_restart_test.dart": {
+    "mtime": 1785855223.860016,
+    "ast_hash": "92ef959074cc77d2a4d86d681dff39c5",
+    "semantic_hash": "92ef959074cc77d2a4d86d681dff39c5"
+  },
+  "test/games_verse_link_test.dart": {
+    "mtime": 1785963530.193446,
+    "ast_hash": "c36ba4a155b6a9f5553d6777ae9cc66e",
+    "semantic_hash": "c36ba4a155b6a9f5553d6777ae9cc66e"
+  },
+  "test/home_layout_test.dart": {
+    "mtime": 1785854278.8270988,
+    "ast_hash": "7b9ca75fd765a3eaa417eb8895878a71",
+    "semantic_hash": "7b9ca75fd765a3eaa417eb8895878a71"
+  },
+  "test/hymn_reader_test.dart": {
+    "mtime": 1785883357.2074642,
+    "ast_hash": "a54b1108615bea281bb18ee06c863395",
+    "semantic_hash": "a54b1108615bea281bb18ee06c863395"
+  },
+  "test/notes_section_test.dart": {
+    "mtime": 1785934262.319301,
+    "ast_hash": "d35a4d10803fe6c32842db4483168786",
+    "semantic_hash": "d35a4d10803fe6c32842db4483168786"
+  },
+  "test/reading_progress_test.dart": {
+    "mtime": 1785795938.2028253,
+    "ast_hash": "66e4644b337a76fb32393ad132a02fa8",
+    "semantic_hash": "66e4644b337a76fb32393ad132a02fa8"
+  },
+  "test/saved_item_test.dart": {
+    "mtime": 1785859016.9017892,
+    "ast_hash": "00e81b10123a7162a0141e33d556c326",
+    "semantic_hash": "00e81b10123a7162a0141e33d556c326"
+  },
+  "test/service_book_test.dart": {
+    "mtime": 1785961820.360172,
+    "ast_hash": "6c1b6c1e8bdbb76c6ceec50ae55917f7",
+    "semantic_hash": "6c1b6c1e8bdbb76c6ceec50ae55917f7"
+  },
+  "test/service_editor_test.dart": {
+    "mtime": 1785961800.7127712,
+    "ast_hash": "a166811714e3e74f44c5980ffb034361",
+    "semantic_hash": "a166811714e3e74f44c5980ffb034361"
+  },
+  "test/service_order_test.dart": {
+    "mtime": 1785956558.67214,
+    "ast_hash": "7aeb52b3b80beb6743107b55bf38307c",
+    "semantic_hash": "7aeb52b3b80beb6743107b55bf38307c"
+  },
+  "test/strong_reader_test.dart": {
+    "mtime": 1785960517.965998,
+    "ast_hash": "b3850a4e8758c2d0be8881f2474a6368",
+    "semantic_hash": "b3850a4e8758c2d0be8881f2474a6368"
+  },
+  "test/strong_test.dart": {
+    "mtime": 1785960510.1636012,
+    "ast_hash": "2f3fba3225af0b1d4bb4db5074dc1ad7",
+    "semantic_hash": "2f3fba3225af0b1d4bb4db5074dc1ad7"
+  },
+  "test/system_bars_test.dart": {
+    "mtime": 1785858903.0317895,
+    "ast_hash": "a0291aa642a8dc07777bd7e2b77196b1",
+    "semantic_hash": "a0291aa642a8dc07777bd7e2b77196b1"
+  },
+  "test/verse_anchor_test.dart": {
+    "mtime": 1785858765.8091028,
+    "ast_hash": "377ac6053f3fcb294aee29dff5d46c48",
+    "semantic_hash": "377ac6053f3fcb294aee29dff5d46c48"
+  },
+  "test/widget_test.dart": {
+    "mtime": 1785700662.1363194,
+    "ast_hash": "4e4e3305b643d45840200a05aee72b56",
+    "semantic_hash": "4e4e3305b643d45840200a05aee72b56"
+  },
+  "tool/build_strong_assets.py": {
+    "mtime": 1785960359.936916,
+    "ast_hash": "67254f515c70828a5d442f90be630fbd",
+    "semantic_hash": "67254f515c70828a5d442f90be630fbd"
+  },
+  "web/manifest.json": {
+    "mtime": 1783973834.901404,
+    "ast_hash": "a0e861c2695a35b7a6f6ded79ecfcdde",
+    "semantic_hash": "a0e861c2695a35b7a6f6ded79ecfcdde"
+  },
+  "windows/flutter/generated_plugin_registrant.cc": {
+    "mtime": 1785953687.6209295,
+    "ast_hash": "013e20475617e7e9b13a89f936136309",
+    "semantic_hash": "013e20475617e7e9b13a89f936136309"
+  },
+  "windows/flutter/generated_plugin_registrant.h": {
+    "mtime": 1783973889.8671489,
+    "ast_hash": "0ea33875f9f8e118f9c2ded03e2e2835",
+    "semantic_hash": "0ea33875f9f8e118f9c2ded03e2e2835"
+  },
+  "windows/runner/flutter_window.cpp": {
+    "mtime": 1783973834.9049056,
+    "ast_hash": "2f463f9b7da67a2d692a012f9ea85e0c",
+    "semantic_hash": "2f463f9b7da67a2d692a012f9ea85e0c"
+  },
+  "windows/runner/flutter_window.h": {
+    "mtime": 1783973834.9049056,
+    "ast_hash": "7defcc89d4a26d56e801241d624d48fb",
+    "semantic_hash": "7defcc89d4a26d56e801241d624d48fb"
+  },
+  "windows/runner/main.cpp": {
+    "mtime": 1783973834.9049056,
+    "ast_hash": "c183509ab3931dd0a72d20529cb16718",
+    "semantic_hash": "c183509ab3931dd0a72d20529cb16718"
+  },
+  "windows/runner/resource.h": {
+    "mtime": 1783973834.9059067,
+    "ast_hash": "1ade5dd15e613479a15e8832ed276f2b",
+    "semantic_hash": "1ade5dd15e613479a15e8832ed276f2b"
+  },
+  "windows/runner/utils.cpp": {
+    "mtime": 1783973834.9069066,
+    "ast_hash": "3d7ba99ef466af433ffd4ef72b7c5c35",
+    "semantic_hash": "3d7ba99ef466af433ffd4ef72b7c5c35"
+  },
+  "windows/runner/utils.h": {
+    "mtime": 1783973834.9069066,
+    "ast_hash": "fd81e143f5614eb6fd75efe539002853",
+    "semantic_hash": "fd81e143f5614eb6fd75efe539002853"
+  },
+  "windows/runner/win32_window.cpp": {
+    "mtime": 1783973834.9069066,
+    "ast_hash": "571eb8234dbc2661be03aa5f2a4d2fca",
+    "semantic_hash": "571eb8234dbc2661be03aa5f2a4d2fca"
+  },
+  "windows/runner/win32_window.h": {
+    "mtime": 1783973834.9079065,
+    "ast_hash": "7569387d58711ab975940f4df3b4bcda",
+    "semantic_hash": "7569387d58711ab975940f4df3b4bcda"
+  },
+  "README.md": {
+    "mtime": 1783973834.7869134,
+    "ast_hash": "4a1b619cbf15aa0644292aa41d9f6d8a",
+    "semantic_hash": "4a1b619cbf15aa0644292aa41d9f6d8a"
+  },
+  "analysis_options.yaml": {
+    "mtime": 1783973834.7879133,
+    "ast_hash": "9e65f4b9beebb674c0dc252f70a5c177",
+    "semantic_hash": "9e65f4b9beebb674c0dc252f70a5c177"
+  },
+  "assets/libros/1_corintios.txt": {
+    "mtime": 1783973834.8065302,
+    "ast_hash": "42711f634c56a593779592e2d4e3b664",
+    "semantic_hash": "42711f634c56a593779592e2d4e3b664"
+  },
+  "assets/libros/1_cronicas.txt": {
+    "mtime": 1783973834.8075304,
+    "ast_hash": "0471759eb7a7cfba6713c6f5dd574430",
+    "semantic_hash": "0471759eb7a7cfba6713c6f5dd574430"
+  },
+  "assets/libros/1_juan.txt": {
+    "mtime": 1783973834.8088126,
+    "ast_hash": "96f5f122f3e8cd2df725f162484fd4af",
+    "semantic_hash": "96f5f122f3e8cd2df725f162484fd4af"
+  },
+  "assets/libros/1_pedro.txt": {
+    "mtime": 1783973834.8088126,
+    "ast_hash": "cf05a3eee4ccc2b069d2d500fdceff39",
+    "semantic_hash": "cf05a3eee4ccc2b069d2d500fdceff39"
+  },
+  "assets/libros/1_reyes.txt": {
+    "mtime": 1783973834.8102095,
+    "ast_hash": "cfe12fab2840f0cd0213c2e4c7d910cb",
+    "semantic_hash": "cfe12fab2840f0cd0213c2e4c7d910cb"
+  },
+  "assets/libros/1_samuel.txt": {
+    "mtime": 1783973834.811211,
+    "ast_hash": "64bf2472f4896dad1b2cacaa63cc1fbd",
+    "semantic_hash": "64bf2472f4896dad1b2cacaa63cc1fbd"
+  },
+  "assets/libros/1_tesalonicenses.txt": {
+    "mtime": 1783973834.8122127,
+    "ast_hash": "73418af6b4b496de461c3baa194d13b3",
+    "semantic_hash": "73418af6b4b496de461c3baa194d13b3"
+  },
+  "assets/libros/1_timoteo.txt": {
+    "mtime": 1783973834.8122127,
+    "ast_hash": "7cae46ae7fb446c7e9b8eb752a9d0a91",
+    "semantic_hash": "7cae46ae7fb446c7e9b8eb752a9d0a91"
+  },
+  "assets/libros/2_corintios.txt": {
+    "mtime": 1783973834.8132124,
+    "ast_hash": "28f8ea4e3449417c9d17772eea7057e3",
+    "semantic_hash": "28f8ea4e3449417c9d17772eea7057e3"
+  },
+  "assets/libros/2_cronicas.txt": {
+    "mtime": 1783973834.8142123,
+    "ast_hash": "74693ffcfdaa77de1c4268f25376137e",
+    "semantic_hash": "74693ffcfdaa77de1c4268f25376137e"
+  },
+  "assets/libros/2_juan.txt": {
+    "mtime": 1783973834.8152122,
+    "ast_hash": "8de7fda481b5fd67c975ad4b3626557d",
+    "semantic_hash": "8de7fda481b5fd67c975ad4b3626557d"
+  },
+  "assets/libros/2_pedro.txt": {
+    "mtime": 1783973834.8152122,
+    "ast_hash": "0b2644daad1d6da16a54a98bed34aa2f",
+    "semantic_hash": "0b2644daad1d6da16a54a98bed34aa2f"
+  },
+  "assets/libros/2_reyes.txt": {
+    "mtime": 1783973834.8162277,
+    "ast_hash": "fee5b4fede6bbc4f8fd7cb24cd3fc2e2",
+    "semantic_hash": "fee5b4fede6bbc4f8fd7cb24cd3fc2e2"
+  },
+  "assets/libros/2_samuel.txt": {
+    "mtime": 1783973834.8174214,
+    "ast_hash": "d45405f8dc3339a26a5455f87bf6ec3e",
+    "semantic_hash": "d45405f8dc3339a26a5455f87bf6ec3e"
+  },
+  "assets/libros/2_tesalonicenses.txt": {
+    "mtime": 1783973834.8174214,
+    "ast_hash": "67b29eea07829a1a0eca584faa752143",
+    "semantic_hash": "67b29eea07829a1a0eca584faa752143"
+  },
+  "assets/libros/2_timoteo.txt": {
+    "mtime": 1783973834.818428,
+    "ast_hash": "a1a5e42c02f3f11a5e32b6b881a6f130",
+    "semantic_hash": "a1a5e42c02f3f11a5e32b6b881a6f130"
+  },
+  "assets/libros/3_juan.txt": {
+    "mtime": 1783973834.818428,
+    "ast_hash": "5190575d53734894e64c26723061eb03",
+    "semantic_hash": "5190575d53734894e64c26723061eb03"
+  },
+  "assets/libros/abdias.txt": {
+    "mtime": 1783973834.8191764,
+    "ast_hash": "37911a07266491bb63c10c3407ff6338",
+    "semantic_hash": "37911a07266491bb63c10c3407ff6338"
+  },
+  "assets/libros/amos.txt": {
+    "mtime": 1783973834.8191764,
+    "ast_hash": "5de150db790bf8df160d106512459d8c",
+    "semantic_hash": "5de150db790bf8df160d106512459d8c"
+  },
+  "assets/libros/apocalipsis.txt": {
+    "mtime": 1783973834.82018,
+    "ast_hash": "5af972aac0cf5bf3fdf476d970fd94d8",
+    "semantic_hash": "5af972aac0cf5bf3fdf476d970fd94d8"
+  },
+  "assets/libros/cantares.txt": {
+    "mtime": 1783973834.82018,
+    "ast_hash": "484ee495a08973338896c13371f02359",
+    "semantic_hash": "484ee495a08973338896c13371f02359"
+  },
+  "assets/libros/colosenses.txt": {
+    "mtime": 1783973834.82018,
+    "ast_hash": "7dfac5ca8c20db0f574ee7d6a997d107",
+    "semantic_hash": "7dfac5ca8c20db0f574ee7d6a997d107"
+  },
+  "assets/libros/daniel.txt": {
+    "mtime": 1783973834.8216672,
+    "ast_hash": "055dffa8a005e12762862ccb1de1e472",
+    "semantic_hash": "055dffa8a005e12762862ccb1de1e472"
+  },
+  "assets/libros/deuteronomio.txt": {
+    "mtime": 1783973834.82267,
+    "ast_hash": "e11cbc69f6b72c844678915f9b7af8d1",
+    "semantic_hash": "e11cbc69f6b72c844678915f9b7af8d1"
+  },
+  "assets/libros/eclesiastes.txt": {
+    "mtime": 1783973834.823595,
+    "ast_hash": "4707e7dae00510878da71fd227492804",
+    "semantic_hash": "4707e7dae00510878da71fd227492804"
+  },
+  "assets/libros/efesios.txt": {
+    "mtime": 1783973834.823595,
+    "ast_hash": "6ef39713709b671cbe015ec3b4efefa2",
+    "semantic_hash": "6ef39713709b671cbe015ec3b4efefa2"
+  },
+  "assets/libros/esdras.txt": {
+    "mtime": 1783973834.8245971,
+    "ast_hash": "b3b09bbdd82d54b89fa7203ea3291839",
+    "semantic_hash": "b3b09bbdd82d54b89fa7203ea3291839"
+  },
+  "assets/libros/ester.txt": {
+    "mtime": 1783973834.8245971,
+    "ast_hash": "bf130e4445f1cff9ab3e30052f6b2e0f",
+    "semantic_hash": "bf130e4445f1cff9ab3e30052f6b2e0f"
+  },
+  "assets/libros/exodo.txt": {
+    "mtime": 1783973834.825597,
+    "ast_hash": "fcd97168984bee059e2c30778941a945",
+    "semantic_hash": "fcd97168984bee059e2c30778941a945"
+  },
+  "assets/libros/ezequiel.txt": {
+    "mtime": 1783973834.8276858,
+    "ast_hash": "f5cc09a53d2bfe5b12627e6a7d2f1e58",
+    "semantic_hash": "f5cc09a53d2bfe5b12627e6a7d2f1e58"
+  },
+  "assets/libros/filemon.txt": {
+    "mtime": 1783973834.8276858,
+    "ast_hash": "e60af50eb0bb6d29ebf57c3b0c0699ea",
+    "semantic_hash": "e60af50eb0bb6d29ebf57c3b0c0699ea"
+  },
+  "assets/libros/filipenses.txt": {
+    "mtime": 1783973834.828597,
+    "ast_hash": "3a8061edac3e95c3ab48082dc6d3b632",
+    "semantic_hash": "3a8061edac3e95c3ab48082dc6d3b632"
+  },
+  "assets/libros/galatas.txt": {
+    "mtime": 1783973834.828597,
+    "ast_hash": "50f50afa955772ff5a5d285387177854",
+    "semantic_hash": "50f50afa955772ff5a5d285387177854"
+  },
+  "assets/libros/genesis.txt": {
+    "mtime": 1783973834.830113,
+    "ast_hash": "d5d83a82d2df4b36430dd00c6bda7b55",
+    "semantic_hash": "d5d83a82d2df4b36430dd00c6bda7b55"
+  },
+  "assets/libros/habacuc.txt": {
+    "mtime": 1783973834.831119,
+    "ast_hash": "95778af5630036c4dfc1793f1ef63181",
+    "semantic_hash": "95778af5630036c4dfc1793f1ef63181"
+  },
+  "assets/libros/hageo.txt": {
+    "mtime": 1783973834.831119,
+    "ast_hash": "d8b9e06e5172e3c43ccd4c3aa599fa82",
+    "semantic_hash": "d8b9e06e5172e3c43ccd4c3aa599fa82"
+  },
+  "assets/libros/hebreos.txt": {
+    "mtime": 1783973834.831119,
+    "ast_hash": "661c947a5c1a0aa1b29b302dc957a1d3",
+    "semantic_hash": "661c947a5c1a0aa1b29b302dc957a1d3"
+  },
+  "assets/libros/hechos.txt": {
+    "mtime": 1783973834.833238,
+    "ast_hash": "fa6161330e5f20a6f4196072450bea87",
+    "semantic_hash": "fa6161330e5f20a6f4196072450bea87"
+  },
+  "assets/libros/isaias.txt": {
+    "mtime": 1783973834.8342385,
+    "ast_hash": "41b279d3f36a0dbb2b661a6bdb8f12a6",
+    "semantic_hash": "41b279d3f36a0dbb2b661a6bdb8f12a6"
+  },
+  "assets/libros/jeremias.txt": {
+    "mtime": 1783973834.8362896,
+    "ast_hash": "1a255f46332677cfc9904bef088bbb0b",
+    "semantic_hash": "1a255f46332677cfc9904bef088bbb0b"
+  },
+  "assets/libros/job.txt": {
+    "mtime": 1783973834.8372898,
+    "ast_hash": "c86f95cf156f10aa31795da3d9a24dee",
+    "semantic_hash": "c86f95cf156f10aa31795da3d9a24dee"
+  },
+  "assets/libros/joel.txt": {
+    "mtime": 1783973834.8372898,
+    "ast_hash": "2a30c697c2f592f679421faa84330b4a",
+    "semantic_hash": "2a30c697c2f592f679421faa84330b4a"
+  },
+  "assets/libros/jonas.txt": {
+    "mtime": 1783973834.8382902,
+    "ast_hash": "73aed648961877a0490c9ad73cb09b9a",
+    "semantic_hash": "73aed648961877a0490c9ad73cb09b9a"
+  },
+  "assets/libros/josue.txt": {
+    "mtime": 1783973834.8392897,
+    "ast_hash": "4d0fb8dc3f3fb8cc5273d5bd14a4f085",
+    "semantic_hash": "4d0fb8dc3f3fb8cc5273d5bd14a4f085"
+  },
+  "assets/libros/juan.txt": {
+    "mtime": 1783973834.8402886,
+    "ast_hash": "2093aab0694ed7b169a78219f0700c05",
+    "semantic_hash": "2093aab0694ed7b169a78219f0700c05"
+  },
+  "assets/libros/judas.txt": {
+    "mtime": 1783973834.8402886,
+    "ast_hash": "f07d5e5be74d30e83bd2f362fbf2fdb8",
+    "semantic_hash": "f07d5e5be74d30e83bd2f362fbf2fdb8"
+  },
+  "assets/libros/jueces.txt": {
+    "mtime": 1783973834.841365,
+    "ast_hash": "ee3edc2f6abc9c71d9eea78efd19453b",
+    "semantic_hash": "ee3edc2f6abc9c71d9eea78efd19453b"
+  },
+  "assets/libros/lamentaciones.txt": {
+    "mtime": 1783973834.841365,
+    "ast_hash": "998adad09ef137ba02acd91669af56a0",
+    "semantic_hash": "998adad09ef137ba02acd91669af56a0"
+  },
+  "assets/libros/levitico.txt": {
+    "mtime": 1783973834.8423636,
+    "ast_hash": "62d865863ecdaa2bdf6153fbbab869bc",
+    "semantic_hash": "62d865863ecdaa2bdf6153fbbab869bc"
+  },
+  "assets/libros/lucas.txt": {
+    "mtime": 1783973834.8443637,
+    "ast_hash": "865ee9977eb97d6e851c93a2797a043d",
+    "semantic_hash": "865ee9977eb97d6e851c93a2797a043d"
+  },
+  "assets/libros/malaquias.txt": {
+    "mtime": 1783973834.8443637,
+    "ast_hash": "33ec3f55dd2f0b2b4f243d3f11acd9fc",
+    "semantic_hash": "33ec3f55dd2f0b2b4f243d3f11acd9fc"
+  },
+  "assets/libros/marcos.txt": {
+    "mtime": 1783973834.8453639,
+    "ast_hash": "d9b500d23e77d5c19324b29aa046fce5",
+    "semantic_hash": "d9b500d23e77d5c19324b29aa046fce5"
+  },
+  "assets/libros/mateo.txt": {
+    "mtime": 1783973834.846381,
+    "ast_hash": "17ac1f6c20f4a86592e57ef1b913b0a1",
+    "semantic_hash": "17ac1f6c20f4a86592e57ef1b913b0a1"
+  },
+  "assets/libros/miqueas.txt": {
+    "mtime": 1783973834.846381,
+    "ast_hash": "f48f4bcdc9d83ab6c19c4248ae3b06a4",
+    "semantic_hash": "f48f4bcdc9d83ab6c19c4248ae3b06a4"
+  },
+  "assets/libros/nahum.txt": {
+    "mtime": 1783973834.8473637,
+    "ast_hash": "4654e1c81f06728ce05d570380d72568",
+    "semantic_hash": "4654e1c81f06728ce05d570380d72568"
+  },
+  "assets/libros/nehemias.txt": {
+    "mtime": 1783973834.8473637,
+    "ast_hash": "3635055f5d3d5da1a7c2f3ddc13cbd93",
+    "semantic_hash": "3635055f5d3d5da1a7c2f3ddc13cbd93"
+  },
+  "assets/libros/numeros.txt": {
+    "mtime": 1783973834.849364,
+    "ast_hash": "4b1ee347ccaa7e4c038ffcf5429e2edb",
+    "semantic_hash": "4b1ee347ccaa7e4c038ffcf5429e2edb"
+  },
+  "assets/libros/oseas.txt": {
+    "mtime": 1783973834.849364,
+    "ast_hash": "90098bc1185c5efb3d2a7aa6e285a69a",
+    "semantic_hash": "90098bc1185c5efb3d2a7aa6e285a69a"
+  },
+  "assets/libros/proverbios.txt": {
+    "mtime": 1783973834.8512769,
+    "ast_hash": "3206deb0a7ced7cbf41a1931710434ce",
+    "semantic_hash": "3206deb0a7ced7cbf41a1931710434ce"
+  },
+  "assets/libros/romanos.txt": {
+    "mtime": 1783973834.8512769,
+    "ast_hash": "bdae6f411c01cdd218b0669be6953c0b",
+    "semantic_hash": "bdae6f411c01cdd218b0669be6953c0b"
+  },
+  "assets/libros/rut.txt": {
+    "mtime": 1783973834.8522792,
+    "ast_hash": "62a77db4702b4ab53baa004fd336b94d",
+    "semantic_hash": "62a77db4702b4ab53baa004fd336b94d"
+  },
+  "assets/libros/salmos.txt": {
+    "mtime": 1783973834.853471,
+    "ast_hash": "e2112b21c028b645baa1134a203ec458",
+    "semantic_hash": "e2112b21c028b645baa1134a203ec458"
+  },
+  "assets/libros/santiago.txt": {
+    "mtime": 1783973834.854477,
+    "ast_hash": "b442ef05aa16952ff4e0add1720c9837",
+    "semantic_hash": "b442ef05aa16952ff4e0add1720c9837"
+  },
+  "assets/libros/sofonias.txt": {
+    "mtime": 1783973834.854477,
+    "ast_hash": "2b9181180da7c7b166860eb5a873d086",
+    "semantic_hash": "2b9181180da7c7b166860eb5a873d086"
+  },
+  "assets/libros/tito.txt": {
+    "mtime": 1783973834.8554783,
+    "ast_hash": "752203d4001118bb90ec7391d13f130b",
+    "semantic_hash": "752203d4001118bb90ec7391d13f130b"
+  },
+  "assets/libros/zacarias.txt": {
+    "mtime": 1783973834.8554783,
+    "ast_hash": "2e487de9836672f44e35acfe99d6547f",
+    "semantic_hash": "2e487de9836672f44e35acfe99d6547f"
+  },
+  "assets/strong/index.txt": {
+    "mtime": 1785960371.0843172,
+    "ast_hash": "50390f72d2d836c151862f64a47cceb2",
+    "semantic_hash": "50390f72d2d836c151862f64a47cceb2"
+  },
+  "assets/strong/libros/1_corintios.txt": {
+    "mtime": 1785960378.2920618,
+    "ast_hash": "33913ecb056237fe9be78e080a0d85f1",
+    "semantic_hash": "33913ecb056237fe9be78e080a0d85f1"
+  },
+  "assets/strong/libros/1_cronicas.txt": {
+    "mtime": 1785960378.263144,
+    "ast_hash": "248e1c0518cf50b75909b85b4be624e0",
+    "semantic_hash": "248e1c0518cf50b75909b85b4be624e0"
+  },
+  "assets/strong/libros/1_juan.txt": {
+    "mtime": 1785960378.303738,
+    "ast_hash": "b87692c0a9cc0ba97f90fbc98d28da15",
+    "semantic_hash": "b87692c0a9cc0ba97f90fbc98d28da15"
+  },
+  "assets/strong/libros/1_pedro.txt": {
+    "mtime": 1785960378.3011875,
+    "ast_hash": "4f9cb8e617a082b8af42a951fe1b57b0",
+    "semantic_hash": "4f9cb8e617a082b8af42a951fe1b57b0"
+  },
+  "assets/strong/libros/1_reyes.txt": {
+    "mtime": 1785960378.2611296,
+    "ast_hash": "a59c3403c546470530b2a0906ef870a2",
+    "semantic_hash": "a59c3403c546470530b2a0906ef870a2"
+  },
+  "assets/strong/libros/1_samuel.txt": {
+    "mtime": 1785960378.2595952,
+    "ast_hash": "81dc343e92c959bf7e766e574e485632",
+    "semantic_hash": "81dc343e92c959bf7e766e574e485632"
+  },
+  "assets/strong/libros/1_tesalonicenses.txt": {
+    "mtime": 1785960378.2966022,
+    "ast_hash": "c30a0b8b5c8e34a228762cc125a903ae",
+    "semantic_hash": "c30a0b8b5c8e34a228762cc125a903ae"
+  },
+  "assets/strong/libros/1_timoteo.txt": {
+    "mtime": 1785960378.298117,
+    "ast_hash": "5d77bb9504474dd251da441108cefe38",
+    "semantic_hash": "5d77bb9504474dd251da441108cefe38"
+  },
+  "assets/strong/libros/2_corintios.txt": {
+    "mtime": 1785960378.2935467,
+    "ast_hash": "d0b10a016376c9fa84fe6533675a69e8",
+    "semantic_hash": "d0b10a016376c9fa84fe6533675a69e8"
+  },
+  "assets/strong/libros/2_cronicas.txt": {
+    "mtime": 1785960378.264335,
+    "ast_hash": "6bc6717fb86619e8574aa11f1c525d7b",
+    "semantic_hash": "6bc6717fb86619e8574aa11f1c525d7b"
+  },
+  "assets/strong/libros/2_juan.txt": {
+    "mtime": 1785960378.303738,
+    "ast_hash": "eee56167b62176ef68cc82699d2e78ce",
+    "semantic_hash": "eee56167b62176ef68cc82699d2e78ce"
+  },
+  "assets/strong/libros/2_pedro.txt": {
+    "mtime": 1785960378.3026962,
+    "ast_hash": "5e64c015d762e675cb305b4f3a24e61c",
+    "semantic_hash": "5e64c015d762e675cb305b4f3a24e61c"
+  },
+  "assets/strong/libros/2_reyes.txt": {
+    "mtime": 1785960378.2621355,
+    "ast_hash": "0648aeda9140a685998d92fe6f72af81",
+    "semantic_hash": "0648aeda9140a685998d92fe6f72af81"
+  },
+  "assets/strong/libros/2_samuel.txt": {
+    "mtime": 1785960378.2595952,
+    "ast_hash": "c99678e3cadb89991dbfed7dbb88fd6d",
+    "semantic_hash": "c99678e3cadb89991dbfed7dbb88fd6d"
+  },
+  "assets/strong/libros/2_tesalonicenses.txt": {
+    "mtime": 1785960378.2971077,
+    "ast_hash": "2300c720c3c48a864f7c914960db81b3",
+    "semantic_hash": "2300c720c3c48a864f7c914960db81b3"
+  },
+  "assets/strong/libros/2_timoteo.txt": {
+    "mtime": 1785960378.298117,
+    "ast_hash": "c7ec89c4a7e8b9399cdc98ff200898c9",
+    "semantic_hash": "c7ec89c4a7e8b9399cdc98ff200898c9"
+  },
+  "assets/strong/libros/3_juan.txt": {
+    "mtime": 1785960378.3047035,
+    "ast_hash": "e49daf0acf5f183956068a0bc9c06b4e",
+    "semantic_hash": "e49daf0acf5f183956068a0bc9c06b4e"
+  },
+  "assets/strong/libros/abdias.txt": {
+    "mtime": 1785960378.2793827,
+    "ast_hash": "de4c77621fac0ae77d6ceded21f0dc66",
+    "semantic_hash": "de4c77621fac0ae77d6ceded21f0dc66"
+  },
+  "assets/strong/libros/amos.txt": {
+    "mtime": 1785960378.2793827,
+    "ast_hash": "7cd431fe77bbf35870e1a662bb9e2ed7",
+    "semantic_hash": "7cd431fe77bbf35870e1a662bb9e2ed7"
+  },
+  "assets/strong/libros/apocalipsis.txt": {
+    "mtime": 1785960378.3057075,
+    "ast_hash": "cb4fd4c297873d6367f530d5a8f4de9c",
+    "semantic_hash": "cb4fd4c297873d6367f530d5a8f4de9c"
+  },
+  "assets/strong/libros/cantares.txt": {
+    "mtime": 1785960378.2714467,
+    "ast_hash": "22307006d2121d3255f0a67d39592a18",
+    "semantic_hash": "22307006d2121d3255f0a67d39592a18"
+  },
+  "assets/strong/libros/colosenses.txt": {
+    "mtime": 1785960378.2955601,
+    "ast_hash": "35e1c4cf55f478f07e0ee458f053c1b5",
+    "semantic_hash": "35e1c4cf55f478f07e0ee458f053c1b5"
+  },
+  "assets/strong/libros/daniel.txt": {
+    "mtime": 1785960378.2768705,
+    "ast_hash": "8ca2f6efbe47be88467fbd86f2f0ddfa",
+    "semantic_hash": "8ca2f6efbe47be88467fbd86f2f0ddfa"
+  },
+  "assets/strong/libros/deuteronomio.txt": {
+    "mtime": 1785960378.2565935,
+    "ast_hash": "b29923612881d4c7a4401fd619f7d566",
+    "semantic_hash": "b29923612881d4c7a4401fd619f7d566"
+  },
+  "assets/strong/libros/eclesiastes.txt": {
+    "mtime": 1785960378.2701137,
+    "ast_hash": "cf2bf4e8859b58de3533ecbbbb2e4587",
+    "semantic_hash": "cf2bf4e8859b58de3533ecbbbb2e4587"
+  },
+  "assets/strong/libros/efesios.txt": {
+    "mtime": 1785960378.2945526,
+    "ast_hash": "42bfce0383f676455d8bb1d4053c5b51",
+    "semantic_hash": "42bfce0383f676455d8bb1d4053c5b51"
+  },
+  "assets/strong/libros/esdras.txt": {
+    "mtime": 1785960378.264335,
+    "ast_hash": "da17b50d459308939f073b17c199d8e0",
+    "semantic_hash": "da17b50d459308939f073b17c199d8e0"
+  },
+  "assets/strong/libros/ester.txt": {
+    "mtime": 1785960378.2665799,
+    "ast_hash": "578b7843ec7da35654a54e689853ae56",
+    "semantic_hash": "578b7843ec7da35654a54e689853ae56"
+  },
+  "assets/strong/libros/exodo.txt": {
+    "mtime": 1785960378.2521465,
+    "ast_hash": "e3304d383fdedfed3f78bdbb1929169a",
+    "semantic_hash": "e3304d383fdedfed3f78bdbb1929169a"
+  },
+  "assets/strong/libros/ezequiel.txt": {
+    "mtime": 1785960378.275854,
+    "ast_hash": "fab04bcbcd48981d78d1e8086d01d50d",
+    "semantic_hash": "fab04bcbcd48981d78d1e8086d01d50d"
+  },
+  "assets/strong/libros/filemon.txt": {
+    "mtime": 1785960378.300187,
+    "ast_hash": "49b762f9389f5688846f6fbea8bea82f",
+    "semantic_hash": "49b762f9389f5688846f6fbea8bea82f"
+  },
+  "assets/strong/libros/filipenses.txt": {
+    "mtime": 1785960378.2955601,
+    "ast_hash": "7843f05c3c06e3f35c4a51b565b0deab",
+    "semantic_hash": "7843f05c3c06e3f35c4a51b565b0deab"
+  },
+  "assets/strong/libros/galatas.txt": {
+    "mtime": 1785960378.2945526,
+    "ast_hash": "310902f84037c8a69a5d84a4399524ea",
+    "semantic_hash": "310902f84037c8a69a5d84a4399524ea"
+  },
+  "assets/strong/libros/genesis.txt": {
+    "mtime": 1785960378.2505245,
+    "ast_hash": "df03320f6fcc05a96ecb1272a825c6dd",
+    "semantic_hash": "df03320f6fcc05a96ecb1272a825c6dd"
+  },
+  "assets/strong/libros/habacuc.txt": {
+    "mtime": 1785960378.2823987,
+    "ast_hash": "66aa47d210f832d89939c0dc79ec89e6",
+    "semantic_hash": "66aa47d210f832d89939c0dc79ec89e6"
+  },
+  "assets/strong/libros/hageo.txt": {
+    "mtime": 1785960378.2838159,
+    "ast_hash": "e6fa91ca8e2ac2aebc7dcdd4637ccb34",
+    "semantic_hash": "e6fa91ca8e2ac2aebc7dcdd4637ccb34"
+  },
+  "assets/strong/libros/hebreos.txt": {
+    "mtime": 1785960378.3011875,
+    "ast_hash": "22fe94d1af6c8b5e149df58b68adab92",
+    "semantic_hash": "22fe94d1af6c8b5e149df58b68adab92"
+  },
+  "assets/strong/libros/hechos.txt": {
+    "mtime": 1785960378.2910619,
+    "ast_hash": "e4992121e9fe835ef06c7a03af613f92",
+    "semantic_hash": "e4992121e9fe835ef06c7a03af613f92"
+  },
+  "assets/strong/libros/isaias.txt": {
+    "mtime": 1785960378.2724533,
+    "ast_hash": "813eb13943937906ea754fa26e9144f0",
+    "semantic_hash": "813eb13943937906ea754fa26e9144f0"
+  },
+  "assets/strong/libros/jeremias.txt": {
+    "mtime": 1785960378.2737007,
+    "ast_hash": "15e9f88bf994b5d9f35fdd6dfbd21e44",
+    "semantic_hash": "15e9f88bf994b5d9f35fdd6dfbd21e44"
+  },
+  "assets/strong/libros/job.txt": {
+    "mtime": 1785960378.2665799,
+    "ast_hash": "bd0feeeb208f8e5967e8e8314c8ab87e",
+    "semantic_hash": "bd0feeeb208f8e5967e8e8314c8ab87e"
+  },
+  "assets/strong/libros/joel.txt": {
+    "mtime": 1785960378.2783668,
+    "ast_hash": "9129d7d9ba48eb23f3c13783fa5dd916",
+    "semantic_hash": "9129d7d9ba48eb23f3c13783fa5dd916"
+  },
+  "assets/strong/libros/jonas.txt": {
+    "mtime": 1785960378.280803,
+    "ast_hash": "6c144c380f1b4c313a2725aa16b97436",
+    "semantic_hash": "6c144c380f1b4c313a2725aa16b97436"
+  },
+  "assets/strong/libros/josue.txt": {
+    "mtime": 1785960378.2575934,
+    "ast_hash": "caa39a8e7f749c6a62c59e09dcde0d07",
+    "semantic_hash": "caa39a8e7f749c6a62c59e09dcde0d07"
+  },
+  "assets/strong/libros/juan.txt": {
+    "mtime": 1785960378.2900553,
+    "ast_hash": "ca4d5830103c1c63453185d831b314dc",
+    "semantic_hash": "ca4d5830103c1c63453185d831b314dc"
+  },
+  "assets/strong/libros/judas.txt": {
+    "mtime": 1785960378.3057075,
+    "ast_hash": "d42202e2201adb35754c64707f86f1d8",
+    "semantic_hash": "d42202e2201adb35754c64707f86f1d8"
+  },
+  "assets/strong/libros/jueces.txt": {
+    "mtime": 1785960378.2586255,
+    "ast_hash": "be9af1238356d363505a64a929c2b751",
+    "semantic_hash": "be9af1238356d363505a64a929c2b751"
+  },
+  "assets/strong/libros/lamentaciones.txt": {
+    "mtime": 1785960378.2747128,
+    "ast_hash": "dc9e1157af054f0e395519df02faa731",
+    "semantic_hash": "dc9e1157af054f0e395519df02faa731"
+  },
+  "assets/strong/libros/levitico.txt": {
+    "mtime": 1785960378.2532227,
+    "ast_hash": "032f115659d6b541166e53afed9ff6f2",
+    "semantic_hash": "032f115659d6b541166e53afed9ff6f2"
+  },
+  "assets/strong/libros/lucas.txt": {
+    "mtime": 1785960378.288664,
+    "ast_hash": "5ac0ef81797114d64fd3033ba4be4af1",
+    "semantic_hash": "5ac0ef81797114d64fd3033ba4be4af1"
+  },
+  "assets/strong/libros/malaquias.txt": {
+    "mtime": 1785960378.2852645,
+    "ast_hash": "dff2ecace57f46fe9c54e4cc5e575dc6",
+    "semantic_hash": "dff2ecace57f46fe9c54e4cc5e575dc6"
+  },
+  "assets/strong/libros/marcos.txt": {
+    "mtime": 1785960378.287665,
+    "ast_hash": "2d1b890b443f469d1d365f642b1dabee",
+    "semantic_hash": "2d1b890b443f469d1d365f642b1dabee"
+  },
+  "assets/strong/libros/mateo.txt": {
+    "mtime": 1785960378.2866561,
+    "ast_hash": "7cf11117d2cfbb3aef5379f40e7ddf15",
+    "semantic_hash": "7cf11117d2cfbb3aef5379f40e7ddf15"
+  },
+  "assets/strong/libros/miqueas.txt": {
+    "mtime": 1785960378.2813866,
+    "ast_hash": "f114e2515be54179dbb8e42c35db36d1",
+    "semantic_hash": "f114e2515be54179dbb8e42c35db36d1"
+  },
+  "assets/strong/libros/nahum.txt": {
+    "mtime": 1785960378.2813866,
+    "ast_hash": "e123ec437b8b8cd08d39d2c24e80fc84",
+    "semantic_hash": "e123ec437b8b8cd08d39d2c24e80fc84"
+  },
+  "assets/strong/libros/nehemias.txt": {
+    "mtime": 1785960378.2655563,
+    "ast_hash": "35fb89a8cd493cabee60eda9974380d4",
+    "semantic_hash": "35fb89a8cd493cabee60eda9974380d4"
+  },
+  "assets/strong/libros/numeros.txt": {
+    "mtime": 1785960378.255035,
+    "ast_hash": "c9759907884a1fca00ba1055053defb4",
+    "semantic_hash": "c9759907884a1fca00ba1055053defb4"
+  },
+  "assets/strong/libros/oseas.txt": {
+    "mtime": 1785960378.2778604,
+    "ast_hash": "02dc688ed095f9b41f7a435ba59c865e",
+    "semantic_hash": "02dc688ed095f9b41f7a435ba59c865e"
+  },
+  "assets/strong/libros/proverbios.txt": {
+    "mtime": 1785960378.2701137,
+    "ast_hash": "87cba1de90b738a204b4b077a6d73781",
+    "semantic_hash": "87cba1de90b738a204b4b077a6d73781"
+  },
+  "assets/strong/libros/romanos.txt": {
+    "mtime": 1785960378.2920618,
+    "ast_hash": "18ba32f36ce5c23612d7e357b14de328",
+    "semantic_hash": "18ba32f36ce5c23612d7e357b14de328"
+  },
+  "assets/strong/libros/rut.txt": {
+    "mtime": 1785960378.2586255,
+    "ast_hash": "33756b8b05aecfc8a611e34b7db6249e",
+    "semantic_hash": "33756b8b05aecfc8a611e34b7db6249e"
+  },
+  "assets/strong/libros/salmos.txt": {
+    "mtime": 1785960378.2690837,
+    "ast_hash": "75f4c1d491972099fd6834b613beabef",
+    "semantic_hash": "75f4c1d491972099fd6834b613beabef"
+  },
+  "assets/strong/libros/santiago.txt": {
+    "mtime": 1785960378.3011875,
+    "ast_hash": "69c7ee24d4b6f1629678011eecbe5d90",
+    "semantic_hash": "69c7ee24d4b6f1629678011eecbe5d90"
+  },
+  "assets/strong/libros/sofonias.txt": {
+    "mtime": 1785960378.2823987,
+    "ast_hash": "a0fbae4f677aec6997e77ef62deadd64",
+    "semantic_hash": "a0fbae4f677aec6997e77ef62deadd64"
+  },
+  "assets/strong/libros/tito.txt": {
+    "mtime": 1785960378.2991798,
+    "ast_hash": "e5e8bdb90ce9f451ab60a1e5cddfe3cd",
+    "semantic_hash": "e5e8bdb90ce9f451ab60a1e5cddfe3cd"
+  },
+  "assets/strong/libros/zacarias.txt": {
+    "mtime": 1785960378.2838159,
+    "ast_hash": "2738e0985861342377f902b306adf495",
+    "semantic_hash": "2738e0985861342377f902b306adf495"
+  },
+  "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md": {
+    "mtime": 1783973834.8718596,
+    "ast_hash": "f7ee1b402881509d197f34963e569927",
+    "semantic_hash": "f7ee1b402881509d197f34963e569927"
+  },
+  "linux/CMakeLists.txt": {
+    "mtime": 1783973834.8835988,
+    "ast_hash": "d9a77c7d65b6dad6d313fb32c049e6a5",
+    "semantic_hash": "d9a77c7d65b6dad6d313fb32c049e6a5"
+  },
+  "linux/flutter/CMakeLists.txt": {
+    "mtime": 1783973834.8846047,
+    "ast_hash": "2195470ce31675d31db5a37590d011f6",
+    "semantic_hash": "2195470ce31675d31db5a37590d011f6"
+  },
+  "pubspec.yaml": {
+    "mtime": 1786228325.166128,
+    "ast_hash": "fe39fd2d770d1a1a702f4f536f60ca66",
+    "semantic_hash": "fe39fd2d770d1a1a702f4f536f60ca66"
+  },
+  "web/index.html": {
+    "mtime": 1783973834.901404,
+    "ast_hash": "584be99e0696b541c69394a7b9fc7489",
+    "semantic_hash": "584be99e0696b541c69394a7b9fc7489"
+  },
+  "windows/CMakeLists.txt": {
+    "mtime": 1783973834.9024048,
+    "ast_hash": "83d1d59fe8de8da3baacb768097fb5d4",
+    "semantic_hash": "83d1d59fe8de8da3baacb768097fb5d4"
+  },
+  "windows/flutter/CMakeLists.txt": {
+    "mtime": 1783973834.9034047,
+    "ast_hash": "bbf66fed5180bd9ae8198b8d7c4a0001",
+    "semantic_hash": "bbf66fed5180bd9ae8198b8d7c4a0001"
+  },
+  "windows/runner/CMakeLists.txt": {
+    "mtime": 1783973834.9044042,
+    "ast_hash": "028602ab9754bffe716659ada7590d29",
+    "semantic_hash": "028602ab9754bffe716659ada7590d29"
+  },
+  "assets/icon.png": {
+    "mtime": 1783973834.8065302,
+    "ast_hash": "1355ecfab928f444261385387311f0e1",
+    "semantic_hash": "1355ecfab928f444261385387311f0e1"
+  }
+}

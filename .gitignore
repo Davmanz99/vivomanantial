@@ -58,3 +58,6 @@ key/
 # Se copia desde env/supabase.example.json y se completa en cada máquina.
 /env/*.json
 !/env/*.example.json
+
+# Caché de graphify: se regenera sola y cambia en cada análisis.
+/graphify-out/cache/
