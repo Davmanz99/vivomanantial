@@ -10,6 +10,7 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/providers/auth_providers.dart';
 import 'features/accessible/presentation/providers/accessible_providers.dart';
 import 'features/accessible/presentation/theme/accessible_style.dart';
+import 'features/quizzes/presentation/quiz_links.dart';
 import 'features/settings/presentation/providers/notification_providers.dart';
 import 'features/settings/presentation/providers/settings_providers.dart';
 import 'features/splash/presentation/widgets/splash_gate.dart';
@@ -58,6 +59,8 @@ Future<void> bootstrap({bool forceLargePrint = false}) async {
   unawaited(
     container.read(notificationSettingsProvider.notifier).refreshSchedule(),
   );
+
+  listenForQuizLinks(appRouter);
 
   runApp(
     UncontrolledProviderScope(

@@ -57,6 +57,20 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="vivomanantial" android:host="login"/>
             </intent-filter>
+            <!-- The quiz QR codes: they point at the web version so anyone can
+                 join, and on a phone with the app this opens the app instead.
+                 Verified through /.well-known/assetlinks.json on
+                 davmanz99.github.io (its own repository), which lists this
+                 app's package and the release key's SHA-256. Handled in
+                 lib/features/quizzes/presentation/quiz_links.dart. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https"
+                      android:host="davmanz99.github.io"
+                      android:pathPrefix="/vivomanantial"/>
+            </intent-filter>
             <!-- Flutter would otherwise also hand that link to go_router as
                  a route to open. It is only meant for supabase_flutter. -->
             <meta-data
