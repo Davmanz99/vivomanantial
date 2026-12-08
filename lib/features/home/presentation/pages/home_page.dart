@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../shared/widgets/section_heading.dart';
+import '../../../auth/presentation/widgets/account_invite.dart';
 import '../../../bible/presentation/providers/bible_providers.dart';
 import '../../../bible/presentation/widgets/reading_plan_card.dart';
 import '../../../daily_verse/presentation/widgets/daily_verse_card.dart';
@@ -35,50 +36,52 @@ class HomePage extends ConsumerWidget {
     // is nothing in it yet.
     final serviceCount = ref.watch(serviceItemsProvider).length;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Vivo Manantial'),
-        actions: [
-          IconButton(
-            icon: Badge(
-              isLabelVisible: serviceCount > 0,
-              label: Text('$serviceCount'),
-              child: const Icon(Icons.list_alt_rounded),
+    return AccountInvite(
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Vivo Manantial'),
+          actions: [
+            IconButton(
+              icon: Badge(
+                isLabelVisible: serviceCount > 0,
+                label: Text('$serviceCount'),
+                child: const Icon(Icons.list_alt_rounded),
+              ),
+              tooltip: 'Orden del culto',
+              onPressed: () => context.push(ServiceOrderPage.route),
             ),
-            tooltip: 'Orden del culto',
-            onPressed: () => context.push(ServiceOrderPage.route),
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings_outlined),
-            tooltip: 'Ajustes',
-            onPressed: () => context.push('/settings'),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-        children: [
-          const HomeGreeting(),
-          const SizedBox(height: 22),
-          const DailyVerseCard(),
-          const SizedBox(height: 26),
-          const SectionHeading(title: 'Para hoy'),
-          const SizedBox(height: 10),
-          // Progress and "continue reading" in one card — they answer the
-          // same question ("where am I?"), and it hides itself until there is
-          // something to report.
-          const ReadingPlanCard(),
-          if (showsPlan) const SizedBox(height: 10),
-          // Lifted out of the games hub: it is the only thing in the app that
-          // expires at midnight, and it was two taps away from the screen the
-          // reader actually opens.
-          const DailyChallengeCard(),
-          const UpcomingClasses(),
-          const SizedBox(height: 26),
-          const SectionHeading(title: 'Explorar'),
-          const SizedBox(height: 10),
-          const QuickAccessGrid(),
-        ],
+            IconButton(
+              icon: const Icon(Icons.settings_outlined),
+              tooltip: 'Ajustes',
+              onPressed: () => context.push('/settings'),
+            ),
+          ],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+          children: [
+            const HomeGreeting(),
+            const SizedBox(height: 22),
+            const DailyVerseCard(),
+            const SizedBox(height: 26),
+            const SectionHeading(title: 'Para hoy'),
+            const SizedBox(height: 10),
+            // Progress and "continue reading" in one card — they answer the
+            // same question ("where am I?"), and it hides itself until there is
+            // something to report.
+            const ReadingPlanCard(),
+            if (showsPlan) const SizedBox(height: 10),
+            // Lifted out of the games hub: it is the only thing in the app that
+            // expires at midnight, and it was two taps away from the screen the
+            // reader actually opens.
+            const DailyChallengeCard(),
+            const UpcomingClasses(),
+            const SizedBox(height: 26),
+            const SectionHeading(title: 'Explorar'),
+            const SizedBox(height: 10),
+            const QuickAccessGrid(),
+          ],
+        ),
       ),
     );
   }
