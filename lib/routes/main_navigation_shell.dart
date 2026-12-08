@@ -55,6 +55,13 @@ class MainNavigationShell extends StatelessWidget {
                   selectedIndex: index,
                   onDestinationSelected: _select,
                   labelType: NavigationRailLabelType.all,
+                  minWidth: 88,
+                  selectedIconTheme: const IconThemeData(size: 28),
+                  unselectedIconTheme: const IconThemeData(size: 28),
+                  selectedLabelTextStyle:
+                      const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+                  unselectedLabelTextStyle:
+                      const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
                   groupAlignment: -0.85,
                   destinations: [
                     for (final section in _sections)
@@ -73,8 +80,9 @@ class MainNavigationShell extends StatelessWidget {
         : navigationShell;
 
     return PopScope(
-      // The system back button on another tab goes home first rather than
-      // closing the app from the middle of the hymnal.
+      // Android's back on another tab goes home first rather than closing the
+      // app from the middle of the hymnal. go_router asks this navigator,
+      // the outer one, whenever the tab itself has nothing to pop.
       canPop: index == 0,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _select(0);
@@ -83,21 +91,54 @@ class MainNavigationShell extends StatelessWidget {
         body: body,
         bottomNavigationBar: wide
             ? null
-            : NavigationBar(
-                selectedIndex: index,
-                onDestinationSelected: _select,
-                height: 66,
-                labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-                destinations: [
-                  for (final section in _sections)
-                    NavigationDestination(
-                      icon: Icon(section.icon),
-                      selectedIcon: Icon(section.selectedIcon),
-                      label: section.label,
+            : NavigationBarTheme(
+                // Larger than Material's default: the bar is how most of the
+                // app is reached now, and many readers are older eyes.
+                data: NavigationBarThemeData(
+                  iconTheme: const WidgetStatePropertyAll(IconThemeData(size: 28)),
+                  labelTextStyle: WidgetStateProperty.resolveWith(
+                    (states) => TextStyle(
+                      fontSize: 13.5,
+                      fontWeight:
+                          states.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w600,
                     ),
-                ],
+                  ),
+                ),
+                child: NavigationBar(
+                  selectedIndex: index,
+                  onDestinationSelected: _select,
+                  // Shorter on a short screen (a phone or tablet on its side, or a
+                  // big zoom), where every row of content counts.
+                  height: MediaQuery.sizeOf(context).height < 500 ? 64 : 78,
+                  labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+                  destinations: [
+                    for (final section in _sections)
+                      NavigationDestination(
+                        icon: Icon(section.icon),
+                        selectedIcon: Icon(section.selectedIcon),
+                        label: section.label,
+                      ),
+                  ],
+                ),
               ),
       ),
     );
   }
+}
+
+/// Wraps the root page of every tab but Inicio, so Android knows the app
+/// wants the back gesture there.
+///
+/// On recent Android the system closes the app on back unless the app has
+/// said beforehand that it will handle it, and that announcement comes from
+/// the innermost navigator — the tab's. Without this, the tab reports "nothing
+/// to go back to" and the guard in [MainNavigationShell] is never reached.
+/// The going home itself happens there.
+class BackToHomeTab extends StatelessWidget {
+  const BackToHomeTab({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => PopScope(canPop: false, child: child);
 }
