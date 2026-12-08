@@ -26,4 +26,32 @@ class AppUser {
     if (name != null && name.isNotEmpty) return name;
     return email ?? 'Tu cuenta';
   }
+
+  /// The first name to greet the reader by, or null when there is no
+  /// believable one.
+  ///
+  /// Taken from the name Google gives ("David Manzor Villagra" → "David").
+  /// Failing that, from the start of the e-mail address, up to the first
+  /// dot, dash, underscore or digit ("ana.perez@…" → "Ana"). An address
+  /// that runs a whole name together ("davidmanzorvillagra99@…") can't be
+  /// split reliably, so past [_maxGuessedLength] letters it gives up rather
+  /// than greet someone as "Davidmanzorvillagra".
+  String? get firstName {
+    final fromName = displayName?.trim().split(RegExp(r'\s+')).first ?? '';
+    if (fromName.isNotEmpty) return _capitalize(fromName);
+
+    final local = email?.split('@').first ?? '';
+    final guess = local.split(RegExp(r'[._\-+0-9]+')).firstWhere(
+          (part) => part.isNotEmpty,
+          orElse: () => '',
+        );
+    if (guess.length < 2 || guess.length > _maxGuessedLength) return null;
+    return _capitalize(guess.toLowerCase());
+  }
+
+  static const _maxGuessedLength = 12;
+
+  /// Only the first letter is touched, so a name Google already spells
+  /// with care ("McKenzie") stays as it is.
+  static String _capitalize(String word) => word[0].toUpperCase() + word.substring(1);
 }
