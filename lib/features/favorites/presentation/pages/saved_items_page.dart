@@ -7,6 +7,7 @@ import '../../../../shared/widgets/content_row.dart';
 import '../../../../shared/widgets/page_header.dart';
 import '../../domain/entities/saved_item.dart';
 import '../providers/saved_items_providers.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
 
 class SavedItemsPage extends ConsumerStatefulWidget {
   const SavedItemsPage({super.key});
@@ -38,15 +39,13 @@ class _SavedItemsPageState extends ConsumerState<SavedItemsPage> {
   @override
   Widget build(BuildContext context) {
     final allItems = ref.watch(savedItemsProvider);
-    final items = _filter == null
-        ? allItems
-        : allItems.where((item) => item.type == _filter).toList();
+    final items =
+        _filter == null ? allItems : allItems.where((item) => item.type == _filter).toList();
 
     // Only offer a filter for kinds the reader has actually saved — an empty
     // "Himno" chip would just be a dead control.
-    final presentTypes = SavedItemType.values
-        .where((type) => allItems.any((item) => item.type == type))
-        .toList();
+    final presentTypes =
+        SavedItemType.values.where((type) => allItems.any((item) => item.type == type)).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -55,58 +54,58 @@ class _SavedItemsPageState extends ConsumerState<SavedItemsPage> {
       ),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-        child: Column(
-          children: [
-            PageHeader(
-              title: 'Mis guardados',
-              subtitle: allItems.isEmpty
-                  ? 'Aún no has guardado nada'
-                  : '${allItems.length} ${allItems.length == 1 ? 'elemento' : 'elementos'}',
-            ),
-            if (presentTypes.length > 1) ...[
-              const SizedBox(height: 16),
-              SizedBox(
-                height: 38,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    _FilterChip(
-                      label: 'Todo',
-                      selected: _filter == null,
-                      onSelected: () => setState(() => _filter = null),
-                    ),
-                    for (final type in presentTypes)
-                      _FilterChip(
-                        label: type.label,
-                        selected: _filter == type,
-                        onSelected: () => setState(() => _filter = type),
-                      ),
-                  ],
-                ),
+        child: ScrollAwayHeader(
+          header: Column(
+            children: [
+              PageHeader(
+                title: 'Mis guardados',
+                subtitle: allItems.isEmpty
+                    ? 'Aún no has guardado nada'
+                    : '${allItems.length} ${allItems.length == 1 ? 'elemento' : 'elementos'}',
               ),
+              if (presentTypes.length > 1) ...[
+                const SizedBox(height: 16),
+                SizedBox(
+                  height: 38,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      _FilterChip(
+                        label: 'Todo',
+                        selected: _filter == null,
+                        onSelected: () => setState(() => _filter = null),
+                      ),
+                      for (final type in presentTypes)
+                        _FilterChip(
+                          label: type.label,
+                          selected: _filter == type,
+                          onSelected: () => setState(() => _filter = type),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ],
-            Expanded(
-              child: allItems.isEmpty
-                  ? const _EmptySaved()
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(0, 16, 0, 28),
-                      itemCount: items.length,
-                      separatorBuilder: (context, index) => const SizedBox(height: 10),
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        return Dismissible(
-                          key: ValueKey(item.key),
-                          direction: DismissDirection.endToStart,
-                          background: const _DismissBackground(),
-                          // Removal is undoable, so the swipe needs no
-                          // confirmation dialog in front of it.
-                          onDismissed: (_) => _removeWithUndo(item, allItems.indexOf(item)),
-                          child: _SavedRow(item: item),
-                        );
-                      },
-                    ),
-            ),
-          ],
+          ),
+          body: allItems.isEmpty
+              ? const _EmptySaved()
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(0, 16, 0, 28),
+                  itemCount: items.length,
+                  separatorBuilder: (context, index) => const SizedBox(height: 10),
+                  itemBuilder: (context, index) {
+                    final item = items[index];
+                    return Dismissible(
+                      key: ValueKey(item.key),
+                      direction: DismissDirection.endToStart,
+                      background: const _DismissBackground(),
+                      // Removal is undoable, so the swipe needs no
+                      // confirmation dialog in front of it.
+                      onDismissed: (_) => _removeWithUndo(item, allItems.indexOf(item)),
+                      child: _SavedRow(item: item),
+                    );
+                  },
+                ),
         ),
       ),
     );
@@ -183,7 +182,7 @@ class _EmptySaved extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Center(
+    return ScrollableCenter(
       child: Padding(
         padding: const EdgeInsets.all(24.0),
         child: Column(

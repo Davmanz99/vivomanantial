@@ -19,9 +19,8 @@ abstract final class AppTheme {
 
   /// The page background: a faintly tinted surface that lets white cards
   /// stand out without needing shadows.
-  static Color pageBackground(ColorScheme scheme) => scheme.brightness == Brightness.light
-      ? scheme.surfaceContainerLow
-      : scheme.surface;
+  static Color pageBackground(ColorScheme scheme) =>
+      scheme.brightness == Brightness.light ? scheme.surfaceContainerLow : scheme.surface;
 
   /// The card/panel fill, one step lighter (or, in dark mode, one step
   /// brighter) than [pageBackground] so panels read as raised.

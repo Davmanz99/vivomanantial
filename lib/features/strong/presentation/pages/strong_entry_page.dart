@@ -54,9 +54,8 @@ class StrongEntryPage extends ConsumerWidget {
       ),
       body: AsyncValueView(
         value: entry,
-        data: (context, value) => value == null
-            ? _Undefined(code: canonical)
-            : _EntryBody(entry: value),
+        data: (context, value) =>
+            value == null ? _Undefined(code: canonical) : _EntryBody(entry: value),
       ),
     );
   }

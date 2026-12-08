@@ -228,22 +228,27 @@ class ReaderToolbar extends StatelessWidget {
       ...actions,
     ];
 
+    // Shrinks as a whole rather than spilling off the edge when the app is
+    // set to a very large size: the buttons are only useful all together.
     return Center(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
-          color: AppTheme.panelBackground(colorScheme),
-          borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
-          border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var index = 0; index < slots.length; index++) ...[
-              if (index > 0) divider(),
-              slots[index],
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: AppTheme.panelBackground(colorScheme),
+            borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
+            border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var index = 0; index < slots.length; index++) ...[
+                if (index > 0) divider(),
+                slots[index],
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

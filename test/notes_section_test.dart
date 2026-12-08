@@ -120,8 +120,7 @@ void main() {
       expect(_notesToolbar(), findsOneWidget);
     });
 
-    testWidgets('the text grows with the size shared by the Bible and the hymnal',
-        (tester) async {
+    testWidgets('the text grows with the size shared by the Bible and the hymnal', (tester) async {
       final container = await _pumpLesson(tester);
       addTearDown(container.dispose);
 
@@ -150,8 +149,7 @@ void main() {
       expect(find.text('Apuntes guardados'), findsOneWidget);
     });
 
-    testWidgets('a saved note is there again when the lesson is reopened',
-        (tester) async {
+    testWidgets('a saved note is there again when the lesson is reopened', (tester) async {
       final container = await _pumpLesson(tester);
       addTearDown(container.dispose);
 
@@ -193,8 +191,7 @@ void main() {
       // The write is deferred off the dispose pass, so let the microtask run.
       await tester.pump();
 
-      expect(container.read(noteProvider('lesson#${_lesson.id}'))?.text,
-          'Apunte a medio escribir');
+      expect(container.read(noteProvider('lesson#${_lesson.id}'))?.text, 'Apunte a medio escribir');
     });
 
     testWidgets('clearing the editor and saving removes the note', (tester) async {

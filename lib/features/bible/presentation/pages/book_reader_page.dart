@@ -2,17 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/services/prompt_voice.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/async_value_view.dart';
 import '../../../../shared/widgets/reader_chrome.dart';
 import '../../domain/bible_books.dart';
+import '../../domain/bible_reader_route.dart';
 import '../../domain/entities/bible_verse.dart';
+import '../../domain/verse_range.dart';
+import '../../domain/voice_command.dart';
 import '../providers/bible_audio_controller.dart';
 import '../providers/bible_providers.dart';
 import '../providers/reading_progress_providers.dart';
 import '../widgets/chapter_picker_sheet.dart';
 import '../widgets/verse_actions_sheet.dart';
+import '../widgets/verse_range_sheet.dart';
+// Visión baja (desactivado): botón de voz flotante.
+// import '../widgets/voice_button.dart';
+import '../widgets/voice_command_sheet.dart';
 import 'bible_search_page.dart';
 
 /// One row of the reader. Lets it render as a lazy list instead of one giant
@@ -36,6 +44,8 @@ class BookReaderPage extends ConsumerStatefulWidget {
     required this.bookName,
     this.initialChapter,
     this.initialVerse,
+    this.initialToVerse,
+    this.autoplay = false,
     super.key,
   });
 
@@ -50,6 +60,14 @@ class BookReaderPage extends ConsumerStatefulWidget {
   /// opens scrolled to it and tints it; `null` opens at the top of the
   /// chapter, which is what the book picker and the reading plan want.
   final int? initialVerse;
+
+  /// Last verse of a passage picked by number ("del 1 al 8"): every verse
+  /// from [initialVerse] to here is marked, and a big button offers to read
+  /// them aloud.
+  final int? initialToVerse;
+
+  /// Starts reading the passage aloud as soon as it has loaded.
+  final bool autoplay;
 
   @override
   ConsumerState<BookReaderPage> createState() => _BookReaderPageState();
@@ -84,6 +102,9 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
   /// if the reader still has to count rows to find the verse.
   int? _targetVerse;
 
+  /// End of the picked passage, when more than one verse was picked.
+  int? _targetToVerse;
+
   /// True until the scroll to [_targetVerse] has been carried out. It also
   /// makes the list build every row for one frame (see `cacheExtent`), which
   /// is what lets the scroll reach a verse far below the fold.
@@ -93,12 +114,20 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
   /// the frame that asked for it and the frame that carries it out.
   bool _revealScheduled = false;
 
+  /// The passage handed to the narrator. Its cursor counts from the start
+  /// of the passage, so this is what turns it back into a row of the chapter
+  /// and a verse number for the player.
+  List<BibleVerse> _passage = const [];
+  int _passageOffset = 0;
+
   @override
   void initState() {
     super.initState();
     _chapter = widget.initialChapter ?? 1;
     _targetVerse = widget.initialVerse;
+    _targetToVerse = widget.initialToVerse;
     _targetPending = widget.initialVerse != null;
+    _autoplayPending = widget.autoplay;
   }
 
   @override
@@ -128,6 +157,7 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
       _chapter = chapter;
       // The linked verse belonged to the chapter being left.
       _targetVerse = null;
+      _targetToVerse = null;
       _targetPending = false;
     });
 
@@ -137,13 +167,24 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
   }
 
   Future<void> _pickChapter() async {
-    final chapter = await ChapterPickerSheet.show(
+    final place = await ChapterPickerSheet.show(
       context,
       book: widget.bookName,
       currentChapter: _chapter,
     );
-    if (chapter == null) return;
-    _goToChapter(chapter);
+    if (place == null || !mounted) return;
+    _goToChapter(place.chapter);
+
+    final verse = place.verse;
+    if (verse != null) {
+      // Same path a citation link takes: tint the verse and jump to it.
+      setState(() {
+        _targetVerse = verse;
+        _targetToVerse = place.toVerse;
+        _targetPending = true;
+        _revealScheduled = false;
+      });
+    }
   }
 
   void _toggleRead(int chapter) {
@@ -208,6 +249,124 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
     });
   }
 
+  /// Reads [range] of the chapter's [verses] aloud, announcing it first and
+  /// closing with "Fin de la lectura".
+  /// Set by a spoken request: read the marked passage (or the chapter) as
+  /// soon as the chapter it belongs to is on screen.
+  bool _autoplayPending = false;
+
+  /// Plays what a spoken request asked for, once the chapter has loaded.
+  void _runAutoplay(List<BibleVerse> verses) {
+    if (!_autoplayPending) return;
+    _autoplayPending = false;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || verses.isEmpty) return;
+      final first = _targetVerse ?? verses.first.number;
+      if (!verses.any((verse) => verse.number == first)) {
+        _sayProblem(
+          '${widget.bookName} $_chapter tiene ${verses.last.number} versículos. '
+          'No hay versículo $first.',
+        );
+        return;
+      }
+      final last = (_targetToVerse ?? verses.last.number).clamp(first, verses.last.number);
+      _playRange(verses, (from: first, to: last));
+    });
+  }
+
+  /// Says what went wrong out loud and on screen, so it reaches him whether
+  /// or not he is looking.
+  void _sayProblem(String message) {
+    ref.read(promptVoiceProvider).say(message);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// "Pedir por voz": listens for a request and goes there, reading.
+  Future<void> _listenForRequest() async {
+    await ref.read(bibleAudioControllerProvider.notifier).stop();
+    if (!mounted) return;
+    final command = await VoiceCommandSheet.show(context);
+    if (command == null || !mounted) return;
+    _goToRequest(command);
+  }
+
+  void _goToRequest(VoiceCommand command) {
+    final book = command.book ?? widget.bookName;
+    final otherBook = book != widget.bookName;
+    final chapter = command.chapter ?? (otherBook ? 1 : _chapter);
+
+    final chapters = chapterCountOf(book);
+    if (chapters > 0 && (chapter < 1 || chapter > chapters)) {
+      _sayProblem('$book tiene $chapters capítulos. No hay capítulo $chapter.');
+      return;
+    }
+
+    if (otherBook) {
+      context.pushReplacement(bibleReaderRoute(
+        book: book,
+        chapter: chapter,
+        verse: command.fromVerse,
+        toVerse: command.toVerse,
+        play: true,
+      ));
+      return;
+    }
+
+    if (chapter != _chapter) _goToChapter(chapter);
+    setState(() {
+      _targetVerse = command.fromVerse;
+      _targetToVerse = command.toVerse;
+      _targetPending = command.fromVerse != null;
+      _revealScheduled = false;
+      _autoplayPending = true;
+    });
+  }
+
+  void _playRange(List<BibleVerse> verses, VerseRange range) {
+    final start = verses.indexWhere((verse) => verse.number >= range.from);
+    final end = verses.lastIndexWhere((verse) => verse.number <= range.to);
+    if (start < 0 || end < start) return;
+    final passage = verses.sublist(start, end + 1);
+
+    setState(() {
+      _passage = passage;
+      _passageOffset = start;
+    });
+    ref.read(bibleAudioControllerProvider.notifier).play(
+          passage,
+          fromIndex: 0,
+          intro: announceRange(
+            widget.bookName,
+            _chapter,
+            range,
+            first: verses.first.number,
+            last: verses.last.number,
+          ),
+          outro: endOfReadingAnnouncement,
+        );
+  }
+
+  Future<void> _chooseAndPlay(List<BibleVerse> verses, {int? from}) async {
+    if (verses.isEmpty) return;
+    final range = await VerseRangeSheet.show(
+      context,
+      book: widget.bookName,
+      chapter: _chapter,
+      verseNumbers: [for (final verse in verses) verse.number],
+      from: from,
+    );
+    if (range != null && mounted) _playRange(verses, range);
+  }
+
+  bool _isInPassage(int number) {
+    final first = _targetVerse;
+    if (first == null) return false;
+    return number >= first && number <= (_targetToVerse ?? first);
+  }
+
   List<_ReaderItem> _buildItems(List<BibleVerse> verses) {
     return [
       for (var index = 0; index < verses.length; index++) _VerseLine(verses[index], index),
@@ -237,6 +396,11 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
             // comes to mind: the one being read.
             onPressed: () => context.push(BibleSearchPage.route),
           ),
+          IconButton(
+            icon: const Icon(Icons.mic_rounded),
+            tooltip: 'Pedir por voz',
+            onPressed: _listenForRequest,
+          ),
         ],
       ),
       body: AsyncValueView(
@@ -253,6 +417,7 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
           final items = _buildItems(verses);
 
           _revealTargetVerse();
+          _runAutoplay(verses);
 
           // One leading slot for the chapter pill, toolbar and title, and one
           // trailing slot for the end-of-chapter prompt.
@@ -282,6 +447,8 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
 
           return ListView.builder(
             controller: _scrollController,
+            // Visión baja (desactivado): con el botón de voz flotante el pie
+            // necesitaba 170 para no tapar el final del capítulo.
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
             // For the one frame before the jump to a linked verse, lay out
             // the whole chapter instead of the visible slice: a row a lazy
@@ -300,7 +467,59 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
           );
         },
       ),
-      bottomNavigationBar: audio.isActive ? const _NarrationBar() : null,
+      // Visión baja (desactivado): botón de voz amarillo gigante flotante.
+      // Ahora el micrófono está en la barra superior, a la derecha.
+      // floatingActionButton: VoiceButton(onPressed: _listenForRequest),
+      bottomNavigationBar: audio.isActive
+          ? _NarrationBar(
+              label: _passage.isEmpty
+                  ? null
+                  : 'Versículo ${_passage[audio.currentIndex.clamp(0, _passage.length - 1)].number}'
+                      ' · hasta el ${_passage.last.number}',
+            )
+          : _passageBar(book.valueOrNull),
+    );
+  }
+
+  /// "Escuchar versículos 1 al 8", docked at the foot of the screen while a
+  /// picked passage is marked — the one step between choosing the verses and
+  /// hearing them.
+  Widget? _passageBar(List<BibleVerse>? allVerses) {
+    final first = _targetVerse;
+    if (first == null || allVerses == null) return null;
+    final verses = allVerses.where((verse) => verse.chapter == _chapter).toList();
+    // A stale link to a verse the chapter doesn't have has nothing to read.
+    if (!verses.any((verse) => verse.number == first)) return null;
+    final last = (_targetToVerse ?? verses.last.number).clamp(first, verses.last.number);
+    final label = last == first ? 'Escuchar el versículo $first' : 'Escuchar del $first al $last';
+
+    return Material(
+      color: AppTheme.panelBackground(Theme.of(context).colorScheme),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => _playRange(verses, (from: first, to: last)),
+                  icon: const Icon(Icons.headphones_rounded),
+                  label: Text(label),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close_rounded),
+                tooltip: 'Quitar la selección',
+                onPressed: () => setState(() {
+                  _targetVerse = null;
+                  _targetToVerse = null;
+                }),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -343,7 +562,7 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
                 if (audio.isActive) {
                   controller.stop();
                 } else {
-                  controller.play(verses, fromIndex: 0);
+                  _chooseAndPlay(verses);
                 }
               },
               icon: Icon(
@@ -376,16 +595,17 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
     double fontSize,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isSpoken = audio.isActive && audio.currentIndex == verseIndex;
-    final isTarget = verse.number == _targetVerse;
+    final isSpoken = audio.isActive && audio.currentIndex + _passageOffset == verseIndex;
+    final isTarget = _isInPassage(verse.number);
     final borderRadius = BorderRadius.circular(AppTheme.radiusSmall);
 
     return Padding(
       // A verse can be both the narrator's and the link's; the narrator wins
-      // the key, since it moves and the link's mark does not.
+      // the key, since it moves and the link's mark does not. Only the first
+      // verse of a passage carries it: that is where the jump lands.
       key: isSpoken
           ? _spokenVerseKey
-          : isTarget
+          : verse.number == _targetVerse
               ? _targetVerseKey
               : null,
       padding: const EdgeInsets.symmetric(vertical: 3),
@@ -412,13 +632,16 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
           onTap: () => VerseActionsSheet.show(
             context,
             verse: verse,
-            onListen: () => ref
-                .read(bibleAudioControllerProvider.notifier)
-                .play(verses, fromIndex: verseIndex),
+            onListen: () => _playRange(verses, (from: verse.number, to: verses.last.number)),
+            onListenUntil: () => _chooseAndPlay(verses, from: verse.number),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             child: RichText(
+              // RichText ignores the reader's text size unless handed it —
+              // without this the verses never grew with "Tamaño de letra" or
+              // "Ampliar toda la app".
+              textScaler: MediaQuery.textScalerOf(context),
               text: TextSpan(
                 children: [
                   TextSpan(
@@ -502,9 +725,7 @@ class _ChapterEndCard extends ConsumerWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  isRead
-                      ? 'Leíste $book $chapter'
-                      : '¿Terminaste de leer $book $chapter?',
+                  isRead ? 'Leíste $book $chapter' : '¿Terminaste de leer $book $chapter?',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -545,7 +766,10 @@ class _ChapterEndCard extends ConsumerWidget {
 /// Playback controls docked at the bottom while a chapter is being read
 /// aloud, so they stay reachable no matter how far the reader has scrolled.
 class _NarrationBar extends ConsumerWidget {
-  const _NarrationBar();
+  const _NarrationBar({this.label});
+
+  /// Which verse is being read, by its number in the chapter.
+  final String? label;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -589,7 +813,7 @@ class _NarrationBar extends ConsumerWidget {
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
-                      'Versículo ${audio.currentIndex + 1} de ${audio.total}',
+                      label ?? 'Versículo ${audio.currentIndex + 1} de ${audio.total}',
                       style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,

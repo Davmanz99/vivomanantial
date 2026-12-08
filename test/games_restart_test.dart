@@ -76,9 +76,7 @@ void main() {
     container.read(verseGapControllerProvider.notifier).restart();
     final restarted = await container.read(verseGapControllerProvider.future);
 
-    container
-        .read(verseGapControllerProvider.notifier)
-        .answer(restarted.current.options.first);
+    container.read(verseGapControllerProvider.notifier).answer(restarted.current.options.first);
 
     final answered = container.read(verseGapControllerProvider).requireValue;
     expect(answered.revealed, isTrue, reason: 'la respuesta no llegó a la pantalla');

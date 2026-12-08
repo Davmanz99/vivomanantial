@@ -11,6 +11,7 @@ import '../print/print_service_sheet.dart';
 import '../providers/service_order_providers.dart';
 import 'pulpit_page.dart';
 import 'service_point_editor_page.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
 
 /// What the order screen's overflow menu offers, beyond the PDF.
 enum _OrderAction { rename, share, delete }
@@ -545,9 +546,8 @@ class _ServiceRow extends StatelessWidget {
             ),
           ),
           title: Text(item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-          subtitle: detail == null
-              ? null
-              : Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis),
+          subtitle:
+              detail == null ? null : Text(detail, maxLines: 2, overflow: TextOverflow.ellipsis),
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -597,7 +597,7 @@ class _EmptyOrder extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Center(
+    return ScrollableCenter(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 36),
         child: Column(

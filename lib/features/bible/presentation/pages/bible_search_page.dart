@@ -12,6 +12,7 @@ import '../../domain/bible_reader_route.dart';
 import '../../domain/bible_reference_parser.dart';
 import '../../domain/verse_search.dart';
 import '../providers/bible_search_providers.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
 
 /// Below this the query is too broad to answer anything: two letters match
 /// tens of thousands of verses, and the list would be a wall rather than a
@@ -89,45 +90,41 @@ class _BibleSearchPageState extends ConsumerState<BibleSearchPage> {
         leading: const AppBackButton(fallbackLocation: '/bible'),
         title: const Text('Vivo Manantial'),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const PageHeader(
-                  title: 'Buscar en la Biblia',
-                  subtitle: 'Escribe las palabras que recuerdas del versículo',
-                ),
-                const SizedBox(height: 20),
-                SearchField(
-                  controller: _searchController,
-                  hintText: 'Ej: de tal manera amó Dios',
-                  onChanged: _setQuery,
-                ),
-                const SizedBox(height: 12),
-                _ScopeSelector(
-                  scope: _scope,
-                  onChanged: (scope) => setState(() => _scope = scope),
-                ),
-                const SizedBox(height: 4),
-              ],
-            ),
+      body: ScrollAwayHeader(
+        header: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const PageHeader(
+                title: 'Buscar en la Biblia',
+                subtitle: 'Escribe las palabras que recuerdas del versículo',
+              ),
+              const SizedBox(height: 20),
+              SearchField(
+                controller: _searchController,
+                hintText: 'Ej: de tal manera amó Dios',
+                onChanged: _setQuery,
+              ),
+              const SizedBox(height: 12),
+              _ScopeSelector(
+                scope: _scope,
+                onChanged: (scope) => setState(() => _scope = scope),
+              ),
+              const SizedBox(height: 4),
+            ],
           ),
-          Expanded(
-            child: !isSearchable
-                ? _SearchIntro(onExample: _useExample)
-                : index.when(
-                    loading: () => const _PreparingIndex(),
-                    error: (error, _) => _IndexError(
-                      error: error,
-                      onRetry: () => ref.invalidate(verseSearchIndexProvider),
-                    ),
-                    data: (index) => _buildResults(index, query),
-                  ),
-          ),
-        ],
+        ),
+        body: !isSearchable
+            ? _SearchIntro(onExample: _useExample)
+            : index.when(
+                loading: () => const _PreparingIndex(),
+                error: (error, _) => _IndexError(
+                  error: error,
+                  onRetry: () => ref.invalidate(verseSearchIndexProvider),
+                ),
+                data: (index) => _buildResults(index, query),
+              ),
       ),
     );
   }
@@ -361,6 +358,8 @@ class _MatchRow extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               RichText(
+                // Not inherited by RichText, unlike Text.
+                textScaler: MediaQuery.textScalerOf(context),
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
                 text: TextSpan(
@@ -470,7 +469,7 @@ class _PreparingIndex extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Center(
+    return ScrollableCenter(
       child: Padding(
         padding: const EdgeInsets.all(28),
         child: Column(

@@ -11,6 +11,7 @@ import '../widgets/answer_option_tile.dart';
 import '../widgets/game_hud.dart';
 import '../widgets/game_summary_view.dart';
 import '../widgets/leave_game_guard.dart';
+import '../widgets/adaptive_game_layout.dart';
 
 /// Rosco Bíblico: the whole alphabet in three minutes, with the option to
 /// pass a letter and come back to it.
@@ -75,86 +76,83 @@ class _RoscoGamePageState extends ConsumerState<RoscoGamePage> {
               );
             }
 
-            return Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-                  child: GameHud(
-                    secondsLeft: round.secondsLeft,
-                    totalSeconds: roscoRoundSeconds,
-                    leading: [
-                      StatPill(
-                        icon: Icons.check_circle_outline,
-                        label: '${round.correctCount}',
-                        color: gameCorrectColor(context),
-                      ),
-                    ],
-                    trailing: [
-                      StatPill(
-                        icon: Icons.radio_button_unchecked,
-                        label: '${round.remaining} por resolver',
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ],
-                  ),
+            return AdaptiveGameLayout(
+              top: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                child: GameHud(
+                  secondsLeft: round.secondsLeft,
+                  totalSeconds: roscoRoundSeconds,
+                  leading: [
+                    StatPill(
+                      icon: Icons.check_circle_outline,
+                      label: '${round.correctCount}',
+                      color: gameCorrectColor(context),
+                    ),
+                  ],
+                  trailing: [
+                    StatPill(
+                      icon: Icons.radio_button_unchecked,
+                      label: '${round.remaining} por resolver',
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                    children: [
-                      Center(child: _RoscoRing(round: round)),
-                      const SizedBox(height: 18),
-                      _ClueCard(clue: round.current.clue, item: round.current.prompt),
-                      const SizedBox(height: 16),
-                      TextField(
-                        controller: _field,
-                        focusNode: _focus,
-                        autofocus: true,
-                        textInputAction: TextInputAction.done,
-                        textCapitalization: TextCapitalization.words,
-                        onSubmitted: (_) => _submit(controller),
-                        decoration: InputDecoration(
-                          hintText: 'Escribe tu respuesta',
-                          prefixIcon: const Icon(Icons.edit_outlined),
-                          suffixIcon: IconButton(
-                            icon: const Icon(Icons.send_rounded),
-                            tooltip: 'Responder',
-                            onPressed: () => _submit(controller),
-                          ),
+              ),
+              middle: (scrollsWhole) => AdaptiveGameLayout.list(
+                scrollsWhole: scrollsWhole,
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                children: [
+                  Center(child: _RoscoRing(round: round)),
+                  const SizedBox(height: 18),
+                  _ClueCard(clue: round.current.clue, item: round.current.prompt),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: _field,
+                    focusNode: _focus,
+                    autofocus: true,
+                    textInputAction: TextInputAction.done,
+                    textCapitalization: TextCapitalization.words,
+                    onSubmitted: (_) => _submit(controller),
+                    decoration: InputDecoration(
+                      hintText: 'Escribe tu respuesta',
+                      prefixIcon: const Icon(Icons.edit_outlined),
+                      suffixIcon: IconButton(
+                        icon: const Icon(Icons.send_rounded),
+                        tooltip: 'Responder',
+                        onPressed: () => _submit(controller),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              bottom: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => _pass(controller),
+                        icon: const Icon(Icons.fast_forward_rounded, size: 20),
+                        label: const Text('Pasapalabra'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(52),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () => _pass(controller),
-                          icon: const Icon(Icons.fast_forward_rounded, size: 20),
-                          label: const Text('Pasapalabra'),
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                          ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: () => _submit(controller),
+                        icon: const Icon(Icons.check_rounded, size: 20),
+                        label: const Text('Responder'),
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(52),
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: () => _submit(controller),
-                          icon: const Icon(Icons.check_rounded, size: 20),
-                          label: const Text('Responder'),
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             );
           },
         ),
@@ -202,30 +200,38 @@ class _RoscoRing extends StatelessWidget {
                     ),
                   );
                 }),
-              Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      round.current.letter,
-                      style: TextStyle(
-                        fontSize: 64,
-                        height: 1,
-                        fontWeight: FontWeight.w900,
-                        color: colorScheme.primary,
-                      ),
+              // Kept inside the ring of letters: at the enlarged app sizes the
+              // big letter would otherwise grow past the ring and the box.
+              Padding(
+                padding: const EdgeInsets.all(cell + 6),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          round.current.letter,
+                          style: TextStyle(
+                            fontSize: 64,
+                            height: 1,
+                            fontWeight: FontWeight.w900,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          round.current.mode.prefix.toUpperCase(),
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.2,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      round.current.mode.prefix.toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 1.2,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],

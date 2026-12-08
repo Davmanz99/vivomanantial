@@ -30,8 +30,7 @@ final strongVerseProvider =
 });
 
 /// One dictionary entry. `null` for a number the dictionary doesn't define.
-final strongEntryProvider =
-    FutureProvider.autoDispose.family<StrongEntry?, String>((ref, code) {
+final strongEntryProvider = FutureProvider.autoDispose.family<StrongEntry?, String>((ref, code) {
   return ref.watch(strongRepositoryProvider).getEntry(code);
 });
 

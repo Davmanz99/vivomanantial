@@ -122,8 +122,7 @@ void main() {
       expect(find.byType(ReaderNavigator), findsOneWidget);
     });
 
-    testWidgets('a hymn number the hymnal does not have shows the missing screen',
-        (tester) async {
+    testWidgets('a hymn number the hymnal does not have shows the missing screen', (tester) async {
       final container = await _openHymn(tester, 9999);
       addTearDown(container.dispose);
 

@@ -151,8 +151,9 @@ class TrueFalseController extends AutoDisposeAsyncNotifier<TrueFalseState> {
     final statement = current.current;
     final isCorrect = saidTrue == statement.isTrue;
     final streak = isCorrect ? current.streak + 1 : 0;
-    final gained =
-        isCorrect ? _pointsPerCorrect + min<int>(current.streak * _streakBonus, _maxStreakBonus) : 0;
+    final gained = isCorrect
+        ? _pointsPerCorrect + min<int>(current.streak * _streakBonus, _maxStreakBonus)
+        : 0;
     final secondsLeft = isCorrect
         ? current.secondsLeft
         : max<int>(0, current.secondsLeft - _wrongAnswerPenaltySeconds);

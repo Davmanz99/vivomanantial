@@ -12,19 +12,27 @@ final _random = Random();
 /// after it — came out with the same id. Two records sharing an id are then
 /// edited as one, which is how a point written into the new service also
 /// appeared in the old one.
-String newServiceId() =>
-    '${DateTime.now().microsecondsSinceEpoch}-${_random.nextInt(0xFFFFFF)}';
+String newServiceId() => '${DateTime.now().microsecondsSinceEpoch}-${_random.nextInt(0xFFFFFF)}';
 
 const _months = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
 ];
 
 /// What a service is called when nobody has named it: the day it was made
 /// for. A list of "Culto sin título" tells you nothing about which one is
 /// the one you prepared last Sunday.
-String defaultOrderName(DateTime date) =>
-    'Culto del ${date.day} de ${_months[date.month - 1]}';
+String defaultOrderName(DateTime date) => 'Culto del ${date.day} de ${_months[date.month - 1]}';
 
 /// One prepared service, kept whole.
 ///

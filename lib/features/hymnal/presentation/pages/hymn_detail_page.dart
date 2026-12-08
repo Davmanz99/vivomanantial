@@ -173,9 +173,7 @@ class _HymnReader extends ConsumerWidget {
             icon: Icons.library_music_outlined,
             onTapLabel: onPickHymn,
             onPrevious: index > 0 ? () => onGoToHymn(hymns[index - 1].number) : null,
-            onNext: index < hymns.length - 1
-                ? () => onGoToHymn(hymns[index + 1].number)
-                : null,
+            onNext: index < hymns.length - 1 ? () => onGoToHymn(hymns[index + 1].number) : null,
             previousTooltip: 'Himno anterior',
             nextTooltip: 'Himno siguiente',
           ),

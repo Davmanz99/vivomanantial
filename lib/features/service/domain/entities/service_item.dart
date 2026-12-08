@@ -246,10 +246,8 @@ String serviceOrderAsText(List<ServiceItem> items) {
     final item = items[index];
     buffer.writeln('${index + 1}. ${item.title}');
 
-    final references = item.noteCitations
-        .map((block) => block.label)
-        .whereType<String>()
-        .join(' · ');
+    final references =
+        item.noteCitations.map((block) => block.label).whereType<String>().join(' · ');
     if (references.isNotEmpty) buffer.writeln('   $references');
     if (item.notes != null) buffer.writeln('   ${item.notes}');
   }

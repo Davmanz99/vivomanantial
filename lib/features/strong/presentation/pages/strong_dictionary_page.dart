@@ -14,6 +14,7 @@ import '../../domain/strong_code.dart';
 import '../providers/strong_providers.dart';
 import '../widgets/strong_rows.dart';
 import '../widgets/strong_source_note.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
 
 /// How many results a query shows. Searching "amor" matches several hundred
 /// entries; past the first few dozen the list stops being an answer and
@@ -75,63 +76,59 @@ class _StrongDictionaryPageState extends ConsumerState<StrongDictionaryPage> {
         leading: const AppBackButton(fallbackLocation: '/bible'),
         title: const Text('Vivo Manantial'),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-            child: Column(
-              children: [
-                const PageHeader(
-                  title: 'Diccionario Strong',
-                  subtitle: '14.197 palabras del hebreo, arameo y griego',
-                ),
-                const SizedBox(height: 20),
-                SearchField(
-                  controller: _searchController,
-                  hintText: 'Buscar palabra o número (amor, H430)...',
-                  onChanged: (value) => setState(() => _query = value),
-                ),
-                const SizedBox(height: 16),
-              ],
-            ),
+      body: ScrollAwayHeader(
+        header: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+          child: Column(
+            children: [
+              const PageHeader(
+                title: 'Diccionario Strong',
+                subtitle: '14.197 palabras del hebreo, arameo y griego',
+              ),
+              const SizedBox(height: 20),
+              SearchField(
+                controller: _searchController,
+                hintText: 'Buscar palabra o número (amor, H430)...',
+                onChanged: (value) => setState(() => _query = value),
+              ),
+              const SizedBox(height: 16),
+            ],
           ),
-          Expanded(
-            child: AsyncValueView(
-              value: index,
-              data: (context, entries) {
-                if (query.isEmpty) return const _DictionaryIntro();
+        ),
+        body: AsyncValueView(
+          value: index,
+          data: (context, entries) {
+            if (query.isEmpty) return const _DictionaryIntro();
 
-                final results = _search(entries, query);
-                if (results.isEmpty) return EmptySearchResults(query: query);
+            final results = _search(entries, query);
+            if (results.isEmpty) return EmptySearchResults(query: query);
 
-                return ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-                  itemCount: results.length + 1,
-                  separatorBuilder: (context, index) => const SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    if (index == results.length) {
-                      return Padding(
-                        padding: const EdgeInsets.only(top: 8),
-                        child: Text(
-                          results.length == _resultLimit
-                              ? 'Se muestran los primeros $_resultLimit resultados. '
-                                  'Afina la búsqueda para ver otros.'
-                              : '${results.length} '
-                                  '${results.length == 1 ? 'resultado' : 'resultados'}',
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      );
-                    }
-                    return StrongIndexRow(entry: results[index]);
-                  },
-                );
+            return ListView.separated(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+              itemCount: results.length + 1,
+              separatorBuilder: (context, index) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                if (index == results.length) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      results.length == _resultLimit
+                          ? 'Se muestran los primeros $_resultLimit resultados. '
+                              'Afina la búsqueda para ver otros.'
+                          : '${results.length} '
+                              '${results.length == 1 ? 'resultado' : 'resultados'}',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  );
+                }
+                return StrongIndexRow(entry: results[index]);
               },
-            ),
-          ),
-        ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -163,12 +160,14 @@ class _DictionaryIntro extends StatelessWidget {
                 children: [
                   Icon(Icons.translate, size: 20, color: colorScheme.primary),
                   const SizedBox(width: 10),
-                  Text(
-                    'Qué son los números de Strong',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: colorScheme.onSurface,
+                  Flexible(
+                    child: Text(
+                      'Qué son los números de Strong',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
                   ),
                 ],

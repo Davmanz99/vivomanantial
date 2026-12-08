@@ -18,20 +18,35 @@ import '../../domain/entities/bible_verse.dart';
 /// where every persistent control competes with the reading, and a plain tap
 /// is already spoken for by the narrator.
 class VerseActionsSheet extends ConsumerWidget {
-  const VerseActionsSheet({required this.verse, required this.onListen, super.key});
+  const VerseActionsSheet({
+    required this.verse,
+    required this.onListen,
+    this.onListenUntil,
+    super.key,
+  });
 
   final BibleVerse verse;
   final VoidCallback onListen;
+
+  /// "Escuchar desde aquí hasta…": asks where the passage ends.
+  final VoidCallback? onListenUntil;
 
   static Future<void> show(
     BuildContext context, {
     required BibleVerse verse,
     required VoidCallback onListen,
+    VoidCallback? onListenUntil,
   }) {
     return showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
-      builder: (context) => VerseActionsSheet(verse: verse, onListen: onListen),
+      // Scrollable: at the enlarged sizes the actions outgrow half a screen.
+      isScrollControlled: true,
+      builder: (context) => VerseActionsSheet(
+        verse: verse,
+        onListen: onListen,
+        onListenUntil: onListenUntil,
+      ),
     );
   }
 
@@ -117,14 +132,11 @@ class VerseActionsSheet extends ConsumerWidget {
             ),
             ListTile(
               leading: Icon(
-                isInService
-                    ? Icons.playlist_add_check_rounded
-                    : Icons.playlist_add_rounded,
+                isInService ? Icons.playlist_add_check_rounded : Icons.playlist_add_rounded,
               ),
               title: Text(isInService ? 'Quitar del culto' : 'Añadir al orden del culto'),
               onTap: () {
-                final nowIn =
-                    ref.read(serviceOrderProvider.notifier).toggle(serviceItem);
+                final nowIn = ref.read(serviceOrderProvider.notifier).toggle(serviceItem);
                 closeWith(nowIn ? 'Añadido al orden del culto' : 'Quitado del orden');
               },
             ),
@@ -152,6 +164,15 @@ class VerseActionsSheet extends ConsumerWidget {
                 onListen();
               },
             ),
+            if (onListenUntil != null)
+              ListTile(
+                leading: const Icon(Icons.format_list_numbered_rounded),
+                title: const Text('Escuchar desde aquí hasta…'),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  onListenUntil!();
+                },
+              ),
             ListTile(
               leading: const Icon(Icons.translate),
               title: const Text('Números de Strong'),

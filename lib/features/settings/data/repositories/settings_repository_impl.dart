@@ -14,8 +14,19 @@ class SettingsRepositoryImpl implements SettingsRepository {
   ThemePreference load() {
     final palette = _dataSource.readPalette() ?? ThemePreference.defaults.palette;
     final themeMode = _parseThemeMode(_dataSource.readThemeModeName());
-    final fontScale = _dataSource.readFontScale() ?? ThemePreference.defaults.fontScale;
-    return ThemePreference(palette: palette, themeMode: themeMode, fontScale: fontScale);
+    // Clamped because an older build could store values past the slider's
+    // ends, and a Slider handed a value outside its range throws — which
+    // took down the whole settings screen.
+    final fontScale = (_dataSource.readFontScale() ?? ThemePreference.defaults.fontScale)
+        .clamp(ThemePreference.minFontScale, ThemePreference.maxFontScale);
+    final zoom = (_dataSource.readZoom() ?? ThemePreference.defaults.zoom)
+        .clamp(ThemePreference.minZoom, ThemePreference.maxZoom);
+    return ThemePreference(
+      palette: palette,
+      themeMode: themeMode,
+      fontScale: fontScale,
+      zoom: zoom,
+    );
   }
 
   @override
@@ -23,6 +34,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
     await _dataSource.writePalette(preference.palette);
     await _dataSource.writeThemeModeName(preference.themeMode.name);
     await _dataSource.writeFontScale(preference.fontScale);
+    await _dataSource.writeZoom(preference.zoom);
   }
 
   @override

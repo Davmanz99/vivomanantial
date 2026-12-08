@@ -72,8 +72,7 @@ class NotificationService {
       return await android.requestNotificationsPermission() ?? false;
     }
 
-    final ios =
-        _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+    final ios = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
     if (ios != null) {
       return await ios.requestPermissions(alert: true, badge: true, sound: true) ?? false;
     }

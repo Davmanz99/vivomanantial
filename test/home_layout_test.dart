@@ -58,8 +58,7 @@ Future<void> pumpHome(
 }
 
 void main() {
-  testWidgets('the home leads with today and ends with the section grid',
-      (tester) async {
+  testWidgets('the home leads with today and ends with the section grid', (tester) async {
     await pumpHome(tester);
 
     // Today's block comes before the map of the app, so the order of these
@@ -80,8 +79,7 @@ void main() {
     expect(find.text('Reto del día'), findsOneWidget);
   });
 
-  testWidgets('the section grid survives the largest text size on a narrow phone',
-      (tester) async {
+  testWidgets('the section grid survives the largest text size on a narrow phone', (tester) async {
     // 320 is the narrowest screen the app still has to work on, and 1.5 is the
     // top of the font-size setting. A grid laid out at a fixed aspect ratio
     // overflows under exactly this combination; sizing the tiles to their own
@@ -113,8 +111,13 @@ void main() {
 
   group('the class the home points at', () {
     test('is the next one still to come, not the first in the file', () {
-      final lessons = [_lesson('03 marzo 2025'), _lesson('10 agosto 2026'), _lesson('06 agosto 2026')];
-      expect(pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4))!.date, '06 agosto 2026');
+      final lessons = [
+        _lesson('03 marzo 2025'),
+        _lesson('10 agosto 2026'),
+        _lesson('06 agosto 2026')
+      ];
+      expect(
+          pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4))!.date, '06 agosto 2026');
     });
 
     test('falls back to the most recent one when the curriculum ran out', () {
@@ -127,7 +130,8 @@ void main() {
 
     test('a class dated today still counts as upcoming', () {
       final lessons = [_lesson('04 agosto 2026'), _lesson('11 agosto 2026')];
-      expect(pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4, 23))!.date, '04 agosto 2026');
+      expect(pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4, 23))!.date,
+          '04 agosto 2026');
     });
   });
 }

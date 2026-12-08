@@ -57,8 +57,7 @@ void main() {
 
   // The app bar carries the app's name on every screen; the lesson's own
   // title moved into the body, where it can wrap instead of being clipped.
-  testWidgets('a lesson names the app in the bar and itself in the body',
-      (tester) async {
+  testWidgets('a lesson names the app in the bar and itself in the body', (tester) async {
     await _pumpDetail(tester, const LessonDetailPage(lessonId: '2025-03-03'));
 
     expect(
@@ -70,8 +69,7 @@ void main() {
     expect(find.text('TEMARIO'), findsOneWidget);
   });
 
-  testWidgets('an unknown lesson id explains itself instead of crashing',
-      (tester) async {
+  testWidgets('an unknown lesson id explains itself instead of crashing', (tester) async {
     await _pumpDetail(tester, const LessonDetailPage(lessonId: 'no-existe'));
 
     expect(find.byType(MissingContent), findsOneWidget);
@@ -80,8 +78,7 @@ void main() {
 
   // The curriculum copied over from the published site carries a central
   // truth on lessons; the 2025 entries predate it and must still render.
-  testWidgets('a lesson shows its central truth when the entry has one',
-      (tester) async {
+  testWidgets('a lesson shows its central truth when the entry has one', (tester) async {
     await _pumpDetail(tester, const LessonDetailPage(lessonId: '2026-06-01'));
 
     expect(find.text('01 junio 2026'), findsOneWidget);
@@ -114,8 +111,7 @@ void main() {
     expect(find.byType(MissingContent), findsNothing);
   });
 
-  testWidgets('an unknown class id explains itself instead of crashing',
-      (tester) async {
+  testWidgets('an unknown class id explains itself instead of crashing', (tester) async {
     await _pumpDetail(tester, const ExpositorDetailPage(classId: 'no-existe'));
 
     expect(find.byType(MissingContent), findsOneWidget);

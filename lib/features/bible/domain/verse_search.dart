@@ -129,7 +129,9 @@ class VerseMatch {
 class VerseSearchResults {
   const VerseSearchResults({required this.matches, required this.total});
 
-  const VerseSearchResults.empty() : matches = const [], total = 0;
+  const VerseSearchResults.empty()
+      : matches = const [],
+        total = 0;
 
   final List<VerseMatch> matches;
 

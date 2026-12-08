@@ -49,8 +49,8 @@ class _HymnPickerSheetState extends State<HymnPickerSheet> {
   List<Hymn> get _results {
     if (_query.isEmpty) return widget.hymns;
     return widget.hymns
-        .where((hymn) =>
-            matchesQuery(hymn.title, _query) || hymn.number.toString().startsWith(_query))
+        .where(
+            (hymn) => matchesQuery(hymn.title, _query) || hymn.number.toString().startsWith(_query))
         .toList();
   }
 

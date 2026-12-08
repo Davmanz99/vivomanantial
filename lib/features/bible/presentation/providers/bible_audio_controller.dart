@@ -77,6 +77,14 @@ class BibleAudioController extends AutoDisposeNotifier<BibleAudioState> {
 
   List<BibleVerse> _queue = const [];
 
+  /// Said before the first verse instead of the bare "Capítulo N" — for a
+  /// chosen passage, so the listener hears what is about to be read.
+  String? _intro;
+
+  /// Said once the last verse of the queue has been read, so a passage that
+  /// ends mid-chapter doesn't just fall silent.
+  String? _outro;
+
   /// Guards against the previous playback loop resuming after a stop, a
   /// pause or a restart: each run captures the token and bails out as soon
   /// as it no longer matches.
@@ -100,9 +108,19 @@ class BibleAudioController extends AutoDisposeNotifier<BibleAudioState> {
 
   /// Starts reading [verses], from [fromIndex] when the user tapped a
   /// specific verse, otherwise from wherever playback was paused.
-  Future<void> play(List<BibleVerse> verses, {int? fromIndex}) async {
+  ///
+  /// [intro] replaces the chapter announcement before the first verse and
+  /// [outro] is spoken after the last one.
+  Future<void> play(
+    List<BibleVerse> verses, {
+    int? fromIndex,
+    String? intro,
+    String? outro,
+  }) async {
     if (verses.isEmpty) return;
     _queue = verses;
+    _intro = intro;
+    _outro = outro;
     state = state.copyWith(total: verses.length);
 
     final start = (fromIndex ?? state.currentIndex).clamp(0, verses.length - 1);
@@ -157,6 +175,9 @@ class BibleAudioController extends AutoDisposeNotifier<BibleAudioState> {
 
     await _tts.stop();
     await _tts.setRate(state.speed.rate);
+    // The prompt voice shares the engine at a lower pitch; scripture is
+    // always read in the natural one.
+    await _tts.setPitch(1);
 
     for (var i = index; i < _queue.length; i++) {
       if (session != _session) return;
@@ -164,6 +185,8 @@ class BibleAudioController extends AutoDisposeNotifier<BibleAudioState> {
       await _tts.speak(_utteranceFor(i));
     }
 
+    if (session != _session) return;
+    if (_outro != null) await _tts.speak(_outro!);
     if (session != _session) return;
     state = state.copyWith(status: BibleAudioStatus.idle, currentIndex: 0);
   }
@@ -174,6 +197,7 @@ class BibleAudioController extends AutoDisposeNotifier<BibleAudioState> {
   /// help.
   String _utteranceFor(int index) {
     final verse = _queue[index];
+    if (index == 0 && _intro != null) return '$_intro ${verse.text}';
     final startsChapter = index == 0 || _queue[index - 1].chapter != verse.chapter;
 
     return startsChapter ? 'Capítulo ${verse.chapter}. ${verse.text}' : verse.text;
