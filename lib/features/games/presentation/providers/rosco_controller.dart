@@ -69,8 +69,7 @@ class RoscoState {
 
   RoscoItem get current => round.items[index];
 
-  int get correctCount =>
-      statuses.where((status) => status == RoscoLetterStatus.correct).length;
+  int get correctCount => statuses.where((status) => status == RoscoLetterStatus.correct).length;
 
   int get wrongCount => statuses.where((status) => status == RoscoLetterStatus.wrong).length;
 

@@ -5,6 +5,7 @@ import '../../../../core/theme/app_palette.dart';
 const _paletteKey = 'theme_palette';
 const _themeModeKey = 'theme_mode';
 const _fontScaleKey = 'font_scale';
+const _zoomKey = 'ui_zoom';
 const _dailyVerseEnabledKey = 'daily_verse_notification_enabled';
 const _dailyVerseHourKey = 'daily_verse_notification_hour';
 const _dailyVerseMinuteKey = 'daily_verse_notification_minute';
@@ -33,6 +34,10 @@ class SettingsLocalDataSource {
   double? readFontScale() => _prefs.getDouble(_fontScaleKey);
 
   Future<void> writeFontScale(double scale) => _prefs.setDouble(_fontScaleKey, scale);
+
+  double? readZoom() => _prefs.getDouble(_zoomKey);
+
+  Future<void> writeZoom(double zoom) => _prefs.setDouble(_zoomKey, zoom);
 
   bool? readDailyVerseEnabled() => _prefs.getBool(_dailyVerseEnabledKey);
 

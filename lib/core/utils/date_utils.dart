@@ -51,7 +51,8 @@ class MonthYear {
   }
 
   @override
-  bool operator ==(Object other) => other is MonthYear && other.month == month && other.year == year;
+  bool operator ==(Object other) =>
+      other is MonthYear && other.month == month && other.year == year;
 
   @override
   int get hashCode => Object.hash(month, year);

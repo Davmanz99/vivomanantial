@@ -224,7 +224,8 @@ class TriviaController extends AutoDisposeFamilyAsyncNotifier<TriviaState, Trivi
   /// difficulty falls back to that category at any difficulty, and then to
   /// the whole bank.
   List<QuizQuestion> _draw(List<QuizQuestion> all, TriviaConfig config, Random random) {
-    bool matchesCategory(QuizQuestion q) => config.category == null || q.category == config.category;
+    bool matchesCategory(QuizQuestion q) =>
+        config.category == null || q.category == config.category;
     bool matchesDifficulty(QuizQuestion q) =>
         config.difficulty == null || q.difficulty == config.difficulty;
 

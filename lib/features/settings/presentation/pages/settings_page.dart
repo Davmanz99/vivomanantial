@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/services/notification_service.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../shared/widgets/app_back_button.dart';
+import '../../../auth/presentation/pages/account_page.dart';
+import '../../../auth/presentation/providers/auth_providers.dart';
+import '../../domain/entities/theme_preference.dart';
 import '../providers/notification_providers.dart';
 import '../providers/settings_providers.dart';
 
@@ -23,6 +27,15 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
+          const _ZoomCard(),
+          // Absent rather than disabled in a build without a backend, like
+          // the reminder below: nothing on screen promises an account that
+          // cannot exist.
+          if (ref.watch(authRepositoryProvider).isAvailable) ...[
+            const SizedBox(height: 16),
+            const _AccountTile(),
+          ],
+          const SizedBox(height: 32),
           Text('Paleta de colores', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
           Wrap(
@@ -42,9 +55,14 @@ class SettingsPage extends ConsumerWidget {
           const SizedBox(height: 12),
           SegmentedButton<ThemeMode>(
             segments: const [
-              ButtonSegment(value: ThemeMode.light, label: Text('Claro'), icon: Icon(Icons.light_mode)),
-              ButtonSegment(value: ThemeMode.dark, label: Text('Oscuro'), icon: Icon(Icons.dark_mode)),
-              ButtonSegment(value: ThemeMode.system, label: Text('Sistema'), icon: Icon(Icons.brightness_auto)),
+              ButtonSegment(
+                  value: ThemeMode.light, label: Text('Claro'), icon: Icon(Icons.light_mode)),
+              ButtonSegment(
+                  value: ThemeMode.dark, label: Text('Oscuro'), icon: Icon(Icons.dark_mode)),
+              ButtonSegment(
+                  value: ThemeMode.system,
+                  label: Text('Sistema'),
+                  icon: Icon(Icons.brightness_auto)),
             ],
             selected: {preference.themeMode},
             onSelectionChanged: (selection) => controller.setThemeMode(selection.first),
@@ -67,12 +85,16 @@ class SettingsPage extends ConsumerWidget {
                 children: [
                   Text(
                     'Vivo Manantial',
-                    style: TextStyle(fontSize: 20 * preference.fontScale, fontWeight: FontWeight.bold),
+                    style:
+                        TextStyle(fontSize: 20 * preference.fontScale, fontWeight: FontWeight.bold),
                   ),
                   Slider(
-                    value: preference.fontScale,
-                    min: 0.8,
-                    max: 1.4,
+                    value: preference.fontScale.clamp(
+                      ThemePreference.minFontScale,
+                      ThemePreference.maxFontScale,
+                    ),
+                    min: ThemePreference.minFontScale,
+                    max: ThemePreference.maxFontScale,
                     divisions: 6,
                     label: '${(preference.fontScale * 100).round()}%',
                     onChanged: controller.setFontScale,
@@ -94,13 +116,36 @@ class SettingsPage extends ConsumerWidget {
   }
 }
 
+/// The way into "Cuenta", saying at a glance whether someone is signed in.
+class _AccountTile extends ConsumerWidget {
+  const _AccountTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authUserProvider);
+
+    return Card(
+      child: ListTile(
+        leading: Icon(user == null ? Icons.account_circle_outlined : Icons.account_circle),
+        title: const Text('Cuenta'),
+        subtitle: Text(
+          user == null ? 'Entra para guardar tu progreso en la nube.' : 'Has entrado como ${user.label}.',
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push(AccountPage.route),
+      ),
+    );
+  }
+}
+
 /// The opt-in for the daily verse reminder: one switch, one time, and
 /// nothing else. The time picker only appears once the reminder is on, so
 /// the section reads as a single decision rather than a settings panel.
 class _DailyVerseReminder extends ConsumerWidget {
   const _DailyVerseReminder();
 
-  Future<void> _pickTime(BuildContext context, WidgetRef ref, NotificationPreferenceTime current) async {
+  Future<void> _pickTime(
+      BuildContext context, WidgetRef ref, NotificationPreferenceTime current) async {
     final picked = await showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
@@ -160,6 +205,63 @@ class _DailyVerseReminder extends ConsumerWidget {
   }
 }
 
+/// Magnifies the whole app — not just the text — for low vision. First on
+/// the page and deliberately loud: the person who needs it is the one least
+/// able to hunt for it.
+class _ZoomCard extends ConsumerWidget {
+  const _ZoomCard();
+
+  static const _levels = [1.0, 2.0, 3.0, 4.0, 5.0];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final zoom = ref.watch(themeSettingsProvider.select((preference) => preference.zoom));
+
+    return Card(
+      color: colorScheme.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Ampliar toda la app',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w900,
+                color: colorScheme.onPrimaryContainer,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Agranda letras, botones e iconos a la vez. Pensado para tablets y '
+              'para quien necesita ver todo mucho más grande.',
+              style: TextStyle(color: colorScheme.onPrimaryContainer),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final level in _levels)
+                  ChoiceChip(
+                    label: Text(
+                      level == 1 ? 'Normal' : '${level.round()}x',
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                    ),
+                    selected: (zoom - level).abs() < 0.01,
+                    onSelected: (_) => ref.read(themeSettingsProvider.notifier).setZoom(level),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 typedef NotificationPreferenceTime = ({int hour, int minute});
 
 class _PaletteSwatch extends StatelessWidget {
@@ -187,9 +289,7 @@ class _PaletteSwatch extends StatelessWidget {
                   ? Border.all(color: Theme.of(context).colorScheme.onSurface, width: 3)
                   : null,
             ),
-            child: selected
-                ? const Icon(Icons.check, color: Colors.white)
-                : null,
+            child: selected ? const Icon(Icons.check, color: Colors.white) : null,
           ),
           const SizedBox(height: 6),
           Text(palette.label, style: Theme.of(context).textTheme.bodySmall),

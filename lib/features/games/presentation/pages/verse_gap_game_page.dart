@@ -10,6 +10,7 @@ import '../widgets/game_hud.dart';
 import '../widgets/game_summary_view.dart';
 import '../widgets/leave_game_guard.dart';
 import '../widgets/reveal_bar.dart';
+import '../widgets/adaptive_game_layout.dart';
 
 /// Versículo Perdido: a real verse with one word missing.
 class VerseGapGamePage extends ConsumerWidget {
@@ -45,65 +46,65 @@ class VerseGapGamePage extends ConsumerWidget {
             final isLast = round.index + 1 >= round.questions.length;
             final gotItRight = round.selected == question.answer;
 
-            return Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-                  child: GameHud(
-                    secondsLeft: round.secondsLeft,
-                    totalSeconds: verseGapSecondsPerItem,
-                    leading: [
-                      StatPill(
-                        icon: Icons.format_quote,
-                        label: '${round.index + 1}/${round.questions.length}',
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ],
-                    trailing: [
-                      StatPill(
-                        icon: Icons.stars_rounded,
-                        label: '${round.score}',
-                        emphasised: true,
-                      ),
-                    ],
-                  ),
+            return AdaptiveGameLayout(
+              top: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                child: GameHud(
+                  secondsLeft: round.secondsLeft,
+                  totalSeconds: verseGapSecondsPerItem,
+                  leading: [
+                    StatPill(
+                      icon: Icons.format_quote,
+                      label: '${round.index + 1}/${round.questions.length}',
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ],
+                  trailing: [
+                    StatPill(
+                      icon: Icons.stars_rounded,
+                      label: '${round.score}',
+                      emphasised: true,
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-                    children: [
-                      _MaskedVerse(
-                        text: question.masked,
-                        // The citation is the strongest hint there is, so it
-                        // stays hidden until the answer is in.
-                        reference: round.revealed ? question.reference : null,
-                      ),
-                      const SizedBox(height: 22),
-                      for (final option in question.options) ...[
-                        AnswerOptionTile(
-                          label: option,
-                          state: _stateOf(option, round),
-                          onTap: round.revealed ? null : () => controller.answer(option),
-                        ),
-                        const SizedBox(height: 10),
-                      ],
-                    ],
+              ),
+              middle: (scrollsWhole) => AdaptiveGameLayout.list(
+                scrollsWhole: scrollsWhole,
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+                children: [
+                  _MaskedVerse(
+                    text: question.masked,
+                    // The citation is the strongest hint there is, so it
+                    // stays hidden until the answer is in.
+                    reference: round.revealed ? question.reference : null,
                   ),
-                ),
-                if (round.revealed)
-                  RevealBar(
-                    isCorrect: gotItRight,
-                    title: gotItRight
-                        ? '¡Correcto!'
-                        : (round.selected == null
-                            ? 'Se acabó el tiempo'
-                            : 'La palabra era "${question.answer}"'),
-                    gained: round.lastGain,
-                    reference: question.reference,
-                    actionLabel: isLast ? 'Ver resultados' : 'Siguiente',
-                    onAction: controller.next,
-                  ),
-              ],
+                  const SizedBox(height: 22),
+                  for (final option in question.options) ...[
+                    AnswerOptionTile(
+                      label: option,
+                      state: _stateOf(option, round),
+                      onTap: round.revealed ? null : () => controller.answer(option),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                ],
+              ),
+// Pinned under the play area normally; part of the page's scroll at
+// the enlarged sizes, where it can be taller than the space left.
+              bottom: !round.revealed
+                  ? const SizedBox.shrink()
+                  : RevealBar(
+                      isCorrect: gotItRight,
+                      title: gotItRight
+                          ? '¡Correcto!'
+                          : (round.selected == null
+                              ? 'Se acabó el tiempo'
+                              : 'La palabra era "${question.answer}"'),
+                      gained: round.lastGain,
+                      reference: question.reference,
+                      actionLabel: isLast ? 'Ver resultados' : 'Siguiente',
+                      onAction: controller.next,
+                    ),
             );
           },
         ),

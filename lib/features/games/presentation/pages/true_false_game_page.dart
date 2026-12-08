@@ -9,6 +9,8 @@ import '../widgets/answer_option_tile.dart';
 import '../widgets/game_hud.dart';
 import '../widgets/game_summary_view.dart';
 import '../widgets/leave_game_guard.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
+import '../widgets/adaptive_game_layout.dart';
 
 /// Verdadero o Falso: one minute, one statement at a time, and three seconds
 /// off the clock for every mistake.
@@ -41,66 +43,67 @@ class TrueFalseGamePage extends ConsumerWidget {
               );
             }
 
-            return Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-                  child: GameHud(
-                    secondsLeft: round.secondsLeft,
-                    totalSeconds: trueFalseRoundSeconds,
-                    leading: [
-                      if (round.streak > 1)
-                        StatPill(
-                          icon: Icons.local_fire_department,
-                          label: '×${round.streak}',
-                          color: Colors.orange.shade700,
-                        ),
-                    ],
-                    trailing: [
+            return AdaptiveGameLayout(
+              top: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                child: GameHud(
+                  secondsLeft: round.secondsLeft,
+                  totalSeconds: trueFalseRoundSeconds,
+                  leading: [
+                    if (round.streak > 1)
                       StatPill(
-                        icon: Icons.check_circle_outline,
-                        label: '${round.correctCount}',
-                        color: gameCorrectColor(context),
+                        icon: Icons.local_fire_department,
+                        label: '×${round.streak}',
+                        color: Colors.orange.shade700,
                       ),
-                      StatPill(
-                        icon: Icons.stars_rounded,
-                        label: '${round.score}',
-                        emphasised: true,
-                      ),
-                    ],
-                  ),
+                  ],
+                  trailing: [
+                    StatPill(
+                      icon: Icons.check_circle_outline,
+                      label: '${round.correctCount}',
+                      color: gameCorrectColor(context),
+                    ),
+                    StatPill(
+                      icon: Icons.stars_rounded,
+                      label: '${round.score}',
+                      emphasised: true,
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-                    child: _StatementCard(round: round),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _VerdictButton(
-                          label: 'Verdadero',
-                          icon: Icons.check_rounded,
-                          tint: gameCorrectColor(context),
-                          onPressed: round.revealed ? null : () => controller.answer(true),
-                        ),
+              ),
+              middle: (scrollsWhole) => scrollsWhole
+                  ? Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                      child: _StatementCard(round: round),
+                    )
+                  : FillOrScroll(
+                      padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                      child: _StatementCard(round: round),
+                    ),
+              bottom: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _VerdictButton(
+                        label: 'Verdadero',
+                        icon: Icons.check_rounded,
+                        tint: gameCorrectColor(context),
+                        onPressed: round.revealed ? null : () => controller.answer(true),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _VerdictButton(
-                          label: 'Falso',
-                          icon: Icons.close_rounded,
-                          tint: gameWrongColor(context),
-                          onPressed: round.revealed ? null : () => controller.answer(false),
-                        ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _VerdictButton(
+                        label: 'Falso',
+                        icon: Icons.close_rounded,
+                        tint: gameWrongColor(context),
+                        onPressed: round.revealed ? null : () => controller.answer(false),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             );
           },
         ),
@@ -125,9 +128,8 @@ class _StatementCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: round.revealed
-            ? tint.withValues(alpha: 0.12)
-            : AppTheme.panelBackground(colorScheme),
+        color:
+            round.revealed ? tint.withValues(alpha: 0.12) : AppTheme.panelBackground(colorScheme),
         borderRadius: BorderRadius.circular(AppTheme.radius),
         border: Border.all(
           color: round.revealed ? tint : colorScheme.outlineVariant.withValues(alpha: 0.6),
@@ -157,11 +159,13 @@ class _StatementCard extends StatelessWidget {
                   color: tint,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  round.lastCorrect
-                      ? '¡Correcto!'
-                      : 'Era ${statement.isTrue ? 'verdadero' : 'falso'}',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: tint),
+                Flexible(
+                  child: Text(
+                    round.lastCorrect
+                        ? '¡Correcto!'
+                        : 'Era ${statement.isTrue ? 'verdadero' : 'falso'}',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: tint),
+                  ),
                 ),
               ],
             ),

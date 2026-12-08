@@ -49,12 +49,27 @@ void main() {
   testWidgets('a lesson resolves from its id alone', (tester) async {
     await _pumpDetail(tester, const LessonDetailPage(lessonId: '2025-03-03'));
 
-    expect(find.text('Fecha: 03 marzo 2025'), findsOneWidget);
+    // The date now sits under the title, where the readers put their context
+    // line, instead of as a "Fecha:" row in the body.
+    expect(find.text('03 marzo 2025'), findsOneWidget);
     expect(find.byType(MissingContent), findsNothing);
   });
 
-  testWidgets('an unknown lesson id explains itself instead of crashing',
-      (tester) async {
+  // The app bar carries the app's name on every screen; the lesson's own
+  // title moved into the body, where it can wrap instead of being clipped.
+  testWidgets('a lesson names the app in the bar and itself in the body', (tester) async {
+    await _pumpDetail(tester, const LessonDetailPage(lessonId: '2025-03-03'));
+
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.text('Vivo Manantial')),
+      findsOneWidget,
+    );
+    expect(tester.widget<AppBar>(find.byType(AppBar)).actions, isNull,
+        reason: 'guardar y compartir viven en la barra de lectura, no en el app bar');
+    expect(find.text('TEMARIO'), findsOneWidget);
+  });
+
+  testWidgets('an unknown lesson id explains itself instead of crashing', (tester) async {
     await _pumpDetail(tester, const LessonDetailPage(lessonId: 'no-existe'));
 
     expect(find.byType(MissingContent), findsOneWidget);
@@ -63,13 +78,13 @@ void main() {
 
   // The curriculum copied over from the published site carries a central
   // truth on lessons; the 2025 entries predate it and must still render.
-  testWidgets('a lesson shows its central truth when the entry has one',
-      (tester) async {
+  testWidgets('a lesson shows its central truth when the entry has one', (tester) async {
     await _pumpDetail(tester, const LessonDetailPage(lessonId: '2026-06-01'));
 
-    expect(find.text('Fecha: 01 junio 2026'), findsOneWidget);
+    expect(find.text('01 junio 2026'), findsOneWidget);
+    expect(find.text('VERDAD CENTRAL'), findsOneWidget);
     expect(
-      find.text('Verdad Central: Motivos que llevan a la destrucción del matrimonio.'),
+      find.text('Motivos que llevan a la destrucción del matrimonio.'),
       findsOneWidget,
     );
   });
@@ -85,18 +100,18 @@ void main() {
   testWidgets('a lesson without a central truth omits the line', (tester) async {
     await _pumpDetail(tester, const LessonDetailPage(lessonId: '2025-03-03'));
 
-    expect(find.textContaining('Verdad Central:'), findsNothing);
+    expect(find.text('VERDAD CENTRAL'), findsNothing);
   });
 
   testWidgets('an Expositor class resolves from its id alone', (tester) async {
     await _pumpDetail(tester, const ExpositorDetailPage(classId: '2025-01-05'));
 
-    expect(find.text('Fecha: 05 enero 2025'), findsOneWidget);
+    expect(find.text('05 enero 2025'), findsOneWidget);
+    expect(find.text('EXPOSITOR'), findsOneWidget);
     expect(find.byType(MissingContent), findsNothing);
   });
 
-  testWidgets('an unknown class id explains itself instead of crashing',
-      (tester) async {
+  testWidgets('an unknown class id explains itself instead of crashing', (tester) async {
     await _pumpDetail(tester, const ExpositorDetailPage(classId: 'no-existe'));
 
     expect(find.byType(MissingContent), findsOneWidget);

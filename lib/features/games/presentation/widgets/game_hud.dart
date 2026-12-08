@@ -39,9 +39,13 @@ class StatPill extends StatelessWidget {
         children: [
           Icon(icon, size: 15, color: foreground),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: foreground),
+          // Flexible so that at the enlarged sizes a long label ("12 por
+          // resolver") wraps inside the pill instead of running off screen.
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: foreground),
+            ),
           ),
         ],
       ),
@@ -90,16 +94,28 @@ class GameHud extends StatelessWidget {
 
     return Column(
       children: [
-        Row(
+        // A Wrap rather than a Row with a Spacer: at the enlarged app sizes
+        // the pills don't fit on one line, and the trailing ones drop below
+        // instead of running off the screen.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
           children: [
-            StatPill(
-              icon: Icons.timer_outlined,
-              label: formatSeconds(secondsLeft),
-              color: clockColor,
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                StatPill(
+                  icon: Icons.timer_outlined,
+                  label: formatSeconds(secondsLeft),
+                  color: clockColor,
+                ),
+                ...leading,
+              ],
             ),
-            for (final widget in leading) ...[const SizedBox(width: 8), widget],
-            const Spacer(),
-            for (final widget in trailing) ...[widget, const SizedBox(width: 8)],
+            if (trailing.isNotEmpty) Wrap(spacing: 8, runSpacing: 8, children: trailing),
           ],
         ),
         const SizedBox(height: 12),

@@ -64,7 +64,8 @@ void main() {
     final dates = _visibleDates(tester);
     expect(dates, isNotEmpty);
     for (final date in dates) {
-      expect(date.isBefore(_startOfMonth), isFalse, reason: '$date es de un mes cerrado y no debería listarse');
+      expect(date.isBefore(_startOfMonth), isFalse,
+          reason: '$date es de un mes cerrado y no debería listarse');
     }
     expect(find.text('Clases pasadas'), findsNothing);
   });

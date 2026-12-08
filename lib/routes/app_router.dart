@@ -1,5 +1,7 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/presentation/pages/account_page.dart';
+import '../features/bible/presentation/pages/bible_search_page.dart';
 import '../features/bible/presentation/pages/book_reader_page.dart';
 import '../features/bible/presentation/pages/book_selector_page.dart';
 import '../features/expositor/domain/entities/expositor_class.dart';
@@ -19,15 +21,42 @@ import '../features/hymnal/presentation/pages/hymn_list_page.dart';
 import '../features/lessons/domain/entities/lesson.dart';
 import '../features/lessons/presentation/pages/lesson_detail_page.dart';
 import '../features/lessons/presentation/pages/lesson_list_page.dart';
+import '../features/service/presentation/pages/pulpit_page.dart';
+import '../features/service/presentation/pages/service_order_page.dart';
+import '../features/service/presentation/pages/service_point_editor_page.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
+import '../features/strong/presentation/pages/strong_dictionary_page.dart';
+import '../features/strong/presentation/pages/strong_entry_page.dart';
+import '../features/strong/presentation/pages/strong_verse_page.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
   routes: [
     GoRoute(path: '/', builder: (context, state) => const HomePage()),
     GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
+    GoRoute(path: AccountPage.route, builder: (context, state) => const AccountPage()),
     GoRoute(path: '/saved', builder: (context, state) => const SavedItemsPage()),
     GoRoute(path: '/games', builder: (context, state) => const GamesHubPage()),
+    GoRoute(
+      path: ServiceOrderPage.route,
+      builder: (context, state) => const ServiceOrderPage(),
+      routes: [
+        // Nested so closing the pulpit lands back on the order it is running,
+        // even when the service was started from a cold link.
+        GoRoute(
+          path: 'pulpito',
+          builder: (context, state) => const PulpitPage(),
+        ),
+        // Addressed by the point's key rather than by `extra`, so preparing a
+        // sermon survives the app being backgrounded and restored.
+        GoRoute(
+          path: ServicePointEditorPage.route,
+          builder: (context, state) => ServicePointEditorPage(
+            itemKey: state.uri.queryParameters['punto'] ?? '',
+          ),
+        ),
+      ],
+    ),
     // Each game is registered under the path its own [GameMode] declares, so
     // the hub's links and the router can't drift apart.
     GoRoute(
@@ -87,6 +116,16 @@ final appRouter = GoRouter(
       path: '/bible',
       builder: (context, state) => const BookSelectorPage(),
       routes: [
+        // Declared before `:book`, which would otherwise swallow it and open
+        // a reader for a book named "buscar".
+        GoRoute(
+          path: 'buscar',
+          builder: (context, state) => BibleSearchPage(
+            // Carried in the URL so the book picker can hand over what was
+            // already typed there instead of asking for it twice.
+            initialQuery: state.uri.queryParameters['q'] ?? '',
+          ),
+        ),
         GoRoute(
           path: ':book',
           builder: (context, state) => BookReaderPage(
@@ -96,7 +135,32 @@ final appRouter = GoRouter(
             // verse — a reference inside a lesson, a saved verse, a game's
             // verse panel.
             initialVerse: int.tryParse(state.uri.queryParameters['verse'] ?? ''),
+            initialToVerse: int.tryParse(state.uri.queryParameters['to'] ?? ''),
+            autoplay: state.uri.queryParameters['leer'] == '1',
           ),
+          routes: [
+            // Nested under the book so the word study keeps the reader
+            // behind it: closing it lands back in the passage it came from,
+            // even when it was opened from a cold link.
+            GoRoute(
+              path: 'strong',
+              builder: (context, state) => StrongVersePage(
+                book: state.pathParameters['book']!,
+                chapter: int.tryParse(state.uri.queryParameters['chapter'] ?? '') ?? 1,
+                verse: int.tryParse(state.uri.queryParameters['verse'] ?? '') ?? 1,
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: StrongDictionaryPage.route,
+      builder: (context, state) => const StrongDictionaryPage(),
+      routes: [
+        GoRoute(
+          path: ':code',
+          builder: (context, state) => StrongEntryPage(code: state.pathParameters['code']!),
         ),
       ],
     ),
