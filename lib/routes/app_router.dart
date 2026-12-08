@@ -28,6 +28,12 @@ import '../features/service/presentation/pages/service_point_editor_page.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/strong/presentation/pages/strong_dictionary_page.dart';
 import '../features/strong/presentation/pages/strong_entry_page.dart';
+import '../features/quizzes/presentation/pages/host_session_page.dart';
+import '../features/quizzes/presentation/pages/join_quiz_page.dart';
+import '../features/quizzes/presentation/pages/play_session_page.dart';
+import '../features/quizzes/presentation/pages/quiz_editor_page.dart';
+import '../features/quizzes/presentation/pages/quiz_moderation_page.dart';
+import '../features/quizzes/presentation/pages/quizzes_page.dart';
 import '../features/strong/presentation/pages/strong_verse_page.dart';
 import 'main_navigation_shell.dart';
 
@@ -54,8 +60,7 @@ final appRouter = GoRouter(
             routes: [
               GoRoute(
                 path: path,
-                builder: (context, state) =>
-                    path == '/' ? page : BackToHomeTab(child: page),
+                builder: (context, state) => path == '/' ? page : BackToHomeTab(child: page),
               ),
             ],
           ),
@@ -65,6 +70,31 @@ final appRouter = GoRouter(
     GoRoute(path: AccountPage.route, builder: (context, state) => const AccountPage()),
     GoRoute(path: '/saved', builder: (context, state) => const SavedItemsPage()),
     GoRoute(path: '/games', builder: (context, state) => const GamesHubPage()),
+    GoRoute(path: QuizzesPage.route, builder: (context, state) => const QuizzesPage()),
+    GoRoute(
+      path: QuizEditorPage.route,
+      // The id rides in the URL rather than `extra`, so a browser refresh
+      // while writing reopens the same quiz.
+      builder: (context, state) => QuizEditorPage(quizId: state.uri.queryParameters['id']),
+    ),
+    GoRoute(
+      path: QuizModerationPage.route,
+      builder: (context, state) => const QuizModerationPage(),
+    ),
+    GoRoute(
+      path: '/quizzes/partida/:id',
+      builder: (context, state) => HostSessionPage(sessionId: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/quizzes/jugar/:id',
+      builder: (context, state) => PlaySessionPage(sessionId: state.pathParameters['id']!),
+    ),
+    // What the QR codes open.
+    GoRoute(
+      path: JoinQuizPage.route,
+      builder: (context, state) =>
+          JoinQuizPage(initialCode: state.uri.queryParameters['codigo'] ?? ''),
+    ),
     GoRoute(
       path: ServiceOrderPage.route,
       builder: (context, state) => const ServiceOrderPage(),
