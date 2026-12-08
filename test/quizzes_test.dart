@@ -14,6 +14,7 @@ import 'package:vivo_manantial/features/quizzes/domain/entities/quiz.dart';
 import 'package:vivo_manantial/features/quizzes/presentation/pages/join_quiz_page.dart';
 import 'package:vivo_manantial/features/quizzes/presentation/pages/quizzes_page.dart';
 import 'package:vivo_manantial/features/quizzes/presentation/providers/quiz_providers.dart';
+import 'package:vivo_manantial/features/quizzes/presentation/quiz_links.dart';
 import 'package:vivo_manantial/features/settings/presentation/providers/settings_providers.dart';
 
 class _FakeAuth implements AuthRepository {
@@ -161,6 +162,17 @@ void main() {
         'https://davmanz99.github.io/vivomanantial/#/unirse?codigo=ABC234',
       );
     });
+  });
+
+  test('the app opens the join screen only for a quiz QR link', () {
+    expect(quizRouteFromLink(Uri.parse(quizJoinUrl('ABC234'))), '/unirse?codigo=ABC234');
+    expect(quizRouteFromLink(Uri.parse('https://davmanz99.github.io/vivomanantial/')), isNull);
+    expect(
+      quizRouteFromLink(Uri.parse('https://davmanz99.github.io/vivomanantial/#/bible')),
+      isNull,
+    );
+    expect(quizRouteFromLink(Uri.parse('https://example.com/vivomanantial/#/unirse')), isNull);
+    expect(quizRouteFromLink(Uri.parse('vivomanantial://login?code=x')), isNull);
   });
 
   group('without an account', () {
