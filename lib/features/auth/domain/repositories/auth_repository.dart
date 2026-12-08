@@ -24,6 +24,11 @@ abstract class AuthRepository {
   Future<void> sendMagicLink(String email);
 
   Future<void> signOut();
+
+  /// Deletes the signed-in account and everything stored with it — progress,
+  /// church, quizzes and games — then signs out. Cannot be undone. What was
+  /// only ever kept on this device stays.
+  Future<void> deleteAccount();
 }
 
 /// A sign-in step that failed, worded for the reader.

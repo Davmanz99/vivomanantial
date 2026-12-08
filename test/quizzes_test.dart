@@ -34,6 +34,8 @@ class _FakeAuth implements AuthRepository {
   Future<void> sendMagicLink(String email) async {}
   @override
   Future<void> signOut() async {}
+  @override
+  Future<void> deleteAccount() async {}
 }
 
 const _question = QuizItem(

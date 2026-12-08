@@ -12,6 +12,11 @@
     <!-- Spoken requests in the Bible reader ("Salmos 3 del 1 al 8"). Asked
          for the first time the microphone button is pressed, never before. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Without this, asking for the microphone makes Google Play treat it as
+         required and hide the app from tablets and TVs that have none. The
+         voice commands already tell the reader when there is no microphone;
+         everything else works without one. -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE"/>

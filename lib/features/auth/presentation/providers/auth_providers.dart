@@ -13,7 +13,7 @@ final supabaseReadyProvider = Provider<bool>((ref) => false);
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   if (!ref.watch(supabaseReadyProvider)) return const UnavailableAuthRepository();
-  return SupabaseAuthRepository(Supabase.instance.client.auth);
+  return SupabaseAuthRepository(Supabase.instance.client);
 });
 
 final authUserProvider = NotifierProvider<AuthUserController, AppUser?>(AuthUserController.new);

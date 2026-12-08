@@ -76,6 +76,9 @@ class _FakeAuth implements AuthRepository {
     _user = null;
     _changes.add(null);
   }
+
+  @override
+  Future<void> deleteAccount() => signOut();
 }
 
 const _ana = AppUser(id: 'ana', email: 'ana@example.com');
