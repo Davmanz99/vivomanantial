@@ -2,7 +2,7 @@ name: vivo_manantial
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 1.0.6+6
+version: 1.1.0+13
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -21,6 +21,13 @@ dependencies:
   # would drop Android 5 devices. 19 keeps minSdk at 21.
   flutter_local_notifications: ^19.0.0
   timezone: ^0.10.0
+  # The order of service and the sermon sheet are printed on paper as often
+  # as they are read on screen — for anyone leading who would rather not
+  # stand up with a phone in their hand.
+  pdf: ^3.11.0
+  printing: ^5.13.0
+  speech_to_text: ^7.5.0
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:
@@ -38,6 +45,11 @@ flutter:
   assets:
     - assets/libros/
     - assets/data/
+    # Built from the two Strong's SQLite modules by
+    # `tool/build_strong_assets.py`; see that file for the sources.
+    - assets/strong/index.txt
+    - assets/strong/dict/
+    - assets/strong/libros/
     - assets/icon.png
 
 

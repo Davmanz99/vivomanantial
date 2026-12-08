@@ -24,7 +24,8 @@ class MonthYearFilterButton extends StatelessWidget {
     return IconButton(
       tooltip: 'Filtrar por mes y año',
       style: IconButton.styleFrom(
-        backgroundColor: isActive ? colorScheme.primaryContainer : colorScheme.surfaceContainerHighest,
+        backgroundColor:
+            isActive ? colorScheme.primaryContainer : colorScheme.surfaceContainerHighest,
         foregroundColor: isActive ? colorScheme.onPrimaryContainer : colorScheme.onSurfaceVariant,
       ),
       icon: const Icon(Icons.calendar_month),
@@ -33,7 +34,8 @@ class MonthYearFilterButton extends StatelessWidget {
           : () async {
               final result = await showDialog<_PickerResult>(
                 context: context,
-                builder: (_) => _MonthYearPickerDialog(availableYears: availableYears, initial: selected),
+                builder: (_) =>
+                    _MonthYearPickerDialog(availableYears: availableYears, initial: selected),
               );
               if (result == null) return;
               onChanged(result.value);
@@ -94,7 +96,8 @@ class _MonthYearPickerDialogState extends State<_MonthYearPickerDialog> {
                 return ChoiceChip(
                   label: Text('${name[0].toUpperCase()}${name.substring(1)}'),
                   selected: isSelected,
-                  onSelected: (_) => Navigator.of(context).pop(_PickerResult(MonthYear(month, _year))),
+                  onSelected: (_) =>
+                      Navigator.of(context).pop(_PickerResult(MonthYear(month, _year))),
                 );
               }),
             ),

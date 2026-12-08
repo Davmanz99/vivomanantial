@@ -17,9 +17,8 @@ SavedItem savedVerse({
   required int number,
   required String text,
 }) {
-  final preview = text.length <= _previewLength
-      ? text
-      : '${text.substring(0, _previewLength).trimRight()}…';
+  final preview =
+      text.length <= _previewLength ? text : '${text.substring(0, _previewLength).trimRight()}…';
 
   return SavedItem(
     type: SavedItemType.verse,

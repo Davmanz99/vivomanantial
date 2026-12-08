@@ -38,16 +38,26 @@ class BookOrderGamePage extends ConsumerWidget {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
                 children: [
-                  Row(
+                  // Wraps instead of overflowing at the enlarged app sizes.
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      StatPill(
-                        icon: Icons.layers_outlined,
-                        label: '${round.setIndex + 1}/${round.sets.length}',
-                        color: colorScheme.onSurfaceVariant,
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          StatPill(
+                            icon: Icons.layers_outlined,
+                            label: '${round.setIndex + 1}/${round.sets.length}',
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                          _Lives(lives: round.lives),
+                        ],
                       ),
-                      const SizedBox(width: 8),
-                      _Lives(lives: round.lives),
-                      const Spacer(),
                       StatPill(
                         icon: Icons.stars_rounded,
                         label: '${round.score}',
@@ -132,9 +142,7 @@ class _PlacedSlots extends StatelessWidget {
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(AppTheme.radiusSmall),
               border: Border.all(
-                color: i < placed.length
-                    ? gameCorrectColor(context)
-                    : colorScheme.outlineVariant,
+                color: i < placed.length ? gameCorrectColor(context) : colorScheme.outlineVariant,
               ),
             ),
             child: Text(
@@ -142,9 +150,7 @@ class _PlacedSlots extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
-                color: i < placed.length
-                    ? gameCorrectColor(context)
-                    : colorScheme.onSurfaceVariant,
+                color: i < placed.length ? gameCorrectColor(context) : colorScheme.onSurfaceVariant,
               ),
             ),
           ),

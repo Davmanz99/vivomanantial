@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +19,11 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Vivo Manantial'), findsOneWidget);
+    // In the app bar: the splash over it spells the name out too while it
+    // plays.
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.text('Vivo Manantial')),
+      findsOneWidget,
+    );
   });
 }

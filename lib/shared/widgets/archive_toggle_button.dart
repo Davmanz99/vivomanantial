@@ -22,9 +22,7 @@ class ArchiveToggleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return IconButton(
-      tooltip: showingArchive
-          ? 'Volver al temario actual'
-          : 'Ver clases pasadas ($archivedCount)',
+      tooltip: showingArchive ? 'Volver al temario actual' : 'Ver clases pasadas ($archivedCount)',
       style: IconButton.styleFrom(
         backgroundColor:
             showingArchive ? colorScheme.primaryContainer : colorScheme.surfaceContainerHighest,
