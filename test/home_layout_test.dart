@@ -104,6 +104,28 @@ void main() {
     expect(find.text('Reto del día').hitTestable(), findsOneWidget);
   });
 
+  testWidgets("Android's back on another tab goes home instead of closing", (tester) async {
+    await pumpHome(tester);
+    await tester.pump(const Duration(seconds: 3));
+
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Himnos'),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Reto del día').hitTestable(), findsNothing);
+
+    // What the system back gesture does: true means the app handled it,
+    // false would let Android close the app.
+    final handled = await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(handled, isTrue);
+    expect(find.text('Reto del día').hitTestable(), findsOneWidget);
+  });
+
   testWidgets('the bar survives the largest text size on a narrow phone', (tester) async {
     // 320 is the narrowest screen the app still has to work on, and 1.5 is
     // the top of the font-size setting.

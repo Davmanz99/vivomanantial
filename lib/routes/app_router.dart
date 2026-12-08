@@ -51,7 +51,13 @@ final appRouter = GoRouter(
           ('/expositor', ExpositorListPage()),
         ])
           StatefulShellBranch(
-            routes: [GoRoute(path: path, builder: (context, state) => page)],
+            routes: [
+              GoRoute(
+                path: path,
+                builder: (context, state) =>
+                    path == '/' ? page : BackToHomeTab(child: page),
+              ),
+            ],
           ),
       ],
     ),
