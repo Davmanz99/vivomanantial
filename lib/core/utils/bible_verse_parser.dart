@@ -1,4 +1,7 @@
-final RegExp _verseLinePattern = RegExp(r"\((\d+), (\d+), (\d+), '(.*)'\),");
+// The trailing comma is optional: every bundled book file closes its last
+// verse with `')` and no comma, so requiring it dropped the final verse of
+// all 66 books.
+final RegExp _verseLinePattern = RegExp(r"\((\d+), (\d+), (\d+), '(.*)'\),?");
 
 /// A single parsed line from the bundled `assets/libros/*.txt` format.
 typedef ParsedVerseLine = ({int chapter, int number, String text});
