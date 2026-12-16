@@ -50,6 +50,10 @@ app.*.map.json
 key/
 *.jks
 *.keystore
+key.properties
+
+# Variables locales: tampoco van al repositorio.
+.env
 
 # APKs built to hand out — 60 MB binaries that do not belong in the repo.
 /*.apk
