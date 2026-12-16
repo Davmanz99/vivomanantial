@@ -11,9 +11,11 @@ import 'features/auth/presentation/providers/auth_providers.dart';
 import 'features/accessible/presentation/providers/accessible_providers.dart';
 import 'features/accessible/presentation/theme/accessible_style.dart';
 import 'features/quizzes/presentation/quiz_links.dart';
+import 'features/service/presentation/providers/shared_service_providers.dart';
 import 'features/settings/presentation/providers/notification_providers.dart';
 import 'features/settings/presentation/providers/settings_providers.dart';
 import 'features/splash/presentation/widgets/splash_gate.dart';
+import 'features/sync/record_sync.dart';
 import 'routes/accessible_router.dart';
 import 'routes/app_router.dart';
 import 'shared/widgets/app_zoom.dart';
@@ -61,6 +63,16 @@ Future<void> bootstrap({bool forceLargePrint = false}) async {
   );
 
   listenForQuizLinks(appRouter);
+
+  if (supabaseReady) {
+    // Read once so it lives for the whole run: it republishes a shared
+    // service whenever it changes, from whichever screen changed it.
+    container.read(sharedServicesProvider);
+    // Back in the foreground: pick up what was done on other devices.
+    AppLifecycleListener(
+      onResume: () => container.read(syncTriggerProvider.notifier).state++,
+    );
+  }
 
   runApp(
     UncontrolledProviderScope(

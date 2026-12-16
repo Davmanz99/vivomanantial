@@ -24,6 +24,7 @@ import '../features/lessons/presentation/pages/lesson_detail_page.dart';
 import '../features/lessons/presentation/pages/lesson_list_page.dart';
 import '../features/service/presentation/pages/pulpit_page.dart';
 import '../features/service/presentation/pages/service_order_page.dart';
+import '../features/service/presentation/pages/shared_service_page.dart';
 import '../features/service/presentation/pages/service_point_editor_page.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
 import '../features/strong/presentation/pages/strong_dictionary_page.dart';
@@ -94,6 +95,11 @@ final appRouter = GoRouter(
       path: JoinQuizPage.route,
       builder: (context, state) =>
           JoinQuizPage(initialCode: state.uri.queryParameters['codigo'] ?? ''),
+    ),
+    // A service someone shared with their team, from its link or QR.
+    GoRoute(
+      path: '/compartido/:code',
+      builder: (context, state) => SharedServicePage(code: state.pathParameters['code']!),
     ),
     GoRoute(
       path: ServiceOrderPage.route,

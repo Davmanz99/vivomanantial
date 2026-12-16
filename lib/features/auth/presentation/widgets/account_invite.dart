@@ -76,8 +76,8 @@ class _InviteSheet extends StatelessWidget {
             Text('¿Quieres guardar tu progreso?', style: textTheme.titleLarge),
             const SizedBox(height: 8),
             const Text(
-              'Con una cuenta, los capítulos que lees quedan guardados y los ves '
-              'en otro teléfono o en la web. También puedes usar la app como '
+              'Con una cuenta, tu lectura, tus apuntes, tus guardados y tus cultos '
+              'quedan guardados y los tienes en otro teléfono o en la web. También puedes usar la app como '
               'invitado, sin cuenta, y entrar más adelante desde Ajustes.',
             ),
             const SizedBox(height: 24),

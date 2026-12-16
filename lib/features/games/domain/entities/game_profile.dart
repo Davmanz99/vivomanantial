@@ -36,6 +36,14 @@ class GameStats {
         'answered': answered,
       };
 
+  /// The best of both records, field by field — see [GameProfile.mergedWith].
+  GameStats mergedWith(GameStats other) => GameStats(
+        bestScore: _max(bestScore, other.bestScore),
+        gamesPlayed: _max(gamesPlayed, other.gamesPlayed),
+        correct: _max(correct, other.correct),
+        answered: _max(answered, other.answered),
+      );
+
   static GameStats fromJson(Map<String, dynamic> json) {
     return GameStats(
       bestScore: (json['bestScore'] as num?)?.toInt() ?? 0,
@@ -143,6 +151,45 @@ class GameProfile {
     );
   }
 
+  /// Combines the profile kept on two devices into one.
+  ///
+  /// Each counter keeps the larger of the two, and the streak and daily
+  /// challenge come from whichever device played last. Rounds played on both
+  /// phones while offline don't add up — the larger side wins — but nothing
+  /// the player already had is ever taken away, which is what matters for a
+  /// record of progress.
+  GameProfile mergedWith(GameProfile other) {
+    final later = _laterDay(lastPlayedDay, other.lastPlayedDay);
+    final int streak;
+    if (lastPlayedDay == other.lastPlayedDay) {
+      streak = _max(dayStreak, other.dayStreak);
+    } else {
+      streak = later == lastPlayedDay ? dayStreak : other.dayStreak;
+    }
+
+    final challengeDay = _laterDay(dailyChallengeDay, other.dailyChallengeDay);
+    final int challengeScore;
+    if (dailyChallengeDay == other.dailyChallengeDay) {
+      challengeScore = _max(dailyChallengeScore, other.dailyChallengeScore);
+    } else {
+      challengeScore =
+          challengeDay == dailyChallengeDay ? dailyChallengeScore : other.dailyChallengeScore;
+    }
+
+    return GameProfile(
+      xp: _max(xp, other.xp),
+      dayStreak: streak,
+      lastPlayedDay: later,
+      dailyChallengeDay: challengeDay,
+      dailyChallengeScore: challengeScore,
+      statsByMode: {
+        for (final mode in {...statsByMode.keys, ...other.statsByMode.keys})
+          mode: (statsByMode[mode] ?? const GameStats())
+              .mergedWith(other.statsByMode[mode] ?? const GameStats()),
+      },
+    );
+  }
+
   Map<String, dynamic> toJson() => {
         'xp': xp,
         'dayStreak': dayStreak,
@@ -172,6 +219,15 @@ class GameProfile {
       statsByMode: stats,
     );
   }
+}
+
+int _max(int a, int b) => a > b ? a : b;
+
+/// The later of two `yyyy-MM-dd` keys, which sort as plain strings.
+String? _laterDay(String? a, String? b) {
+  if (a == null) return b;
+  if (b == null) return a;
+  return a.compareTo(b) >= 0 ? a : b;
 }
 
 /// The `yyyy-MM-dd` key a day is recorded under. Local time on purpose: the

@@ -4,88 +4,82 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../shared/widgets/async_value_view.dart';
 import '../../../../shared/widgets/content_row.dart';
+import '../../../../shared/widgets/empty_search_results.dart';
 import '../../../../shared/widgets/icon_tile.dart';
 import '../../../../shared/widgets/page_header.dart';
-import '../../../../shared/widgets/searchable_number_dialog.dart';
-import '../../domain/entities/hymn.dart';
+import '../../../../shared/widgets/scroll_away_header.dart';
+import '../../../../shared/widgets/search_field.dart';
+import '../../domain/hymn_search.dart';
 import '../providers/hymn_providers.dart';
 
-class HymnListPage extends ConsumerWidget {
+/// The hymnal index. One search box takes a number ("125"), a title
+/// ("santo") or any half-remembered phrase of the lyrics ("rio de paz"), and
+/// each lyrics match shows the line it came from.
+class HymnListPage extends ConsumerStatefulWidget {
   const HymnListPage({super.key});
 
-  Future<void> _searchByNumber(BuildContext context, List<Hymn> hymns) async {
-    final number = await SearchableNumberDialog.show(
-      context,
-      title: 'Buscar Himno por Número',
-      label: 'Número de Himno',
-    );
-    if (number == null) return;
+  @override
+  ConsumerState<HymnListPage> createState() => _HymnListPageState();
+}
 
-    Hymn? match;
-    for (final hymn in hymns) {
-      if (hymn.number == number) {
-        match = hymn;
-        break;
-      }
-    }
-    if (match == null) {
-      if (!context.mounted) return;
-      showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Himno no encontrado'),
-          content: Text('El himno con el número $number no se encuentra en la lista.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Aceptar'),
-            ),
-          ],
-        ),
-      );
-      return;
-    }
+class _HymnListPageState extends ConsumerState<HymnListPage> {
+  final _searchController = TextEditingController();
+  String _query = '';
 
-    if (!context.mounted) return;
-    context.push('/hymnal/${match.number}');
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final hymns = ref.watch(hymnListProvider);
+  Widget build(BuildContext context) {
+    final search = ref.watch(hymnSearchProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Vivo Manantial'),
       ),
-      body: AsyncValueView(
-        value: hymns,
-        data: (context, hymns) => ListView.separated(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-          // Two extra leading slots: the page header and the search field.
-          itemCount: hymns.length + 2,
-          separatorBuilder: (context, index) => SizedBox(
-            height: switch (index) { 0 => 20, 1 => 14, _ => 10 },
-          ),
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return PageHeader(
-                title: 'Himnario',
-                subtitle: 'Busca entre ${hymns.length} himnos de alabanza y adoración',
-              );
-            }
-            if (index == 1) {
-              return SearchTrigger(
-                hintText: 'Buscar por número...',
-                onTap: () => _searchByNumber(context, hymns),
-              );
-            }
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+        child: AsyncValueView<HymnSearch>(
+          value: search,
+          data: (context, search) {
+            final total = search.length;
+            final results = search.search(_query);
 
-            final hymn = hymns[index - 2];
-            return ContentRow(
-              leading: NumberTile(label: hymn.number.toString().padLeft(3, '0')),
-              title: hymn.title,
-              onTap: () => context.push('/hymnal/${hymn.number}'),
+            return ScrollAwayHeader(
+              header: Column(
+                children: [
+                  PageHeader(
+                    title: 'Himnario',
+                    subtitle: 'Busca entre $total himnos de alabanza y adoración',
+                  ),
+                  const SizedBox(height: 20),
+                  SearchField(
+                    controller: _searchController,
+                    hintText: 'Número, título o una frase del himno...',
+                    onChanged: (value) => setState(() => _query = value),
+                  ),
+                ],
+              ),
+              body: results.isEmpty
+                  ? EmptySearchResults(query: _query.trim())
+                  : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(0, 14, 0, 28),
+                      itemCount: results.length,
+                      separatorBuilder: (context, index) => const SizedBox(height: 10),
+                      itemBuilder: (context, index) {
+                        final result = results[index];
+                        final hymn = result.hymn;
+                        return ContentRow(
+                          leading: NumberTile(label: hymn.number.toString().padLeft(3, '0')),
+                          title: hymn.title,
+                          subtitle: result.matchedLine == null ? null : '«${result.matchedLine}»',
+                          onTap: () => context.push('/hymnal/${hymn.number}'),
+                        );
+                      },
+                    ),
             );
           },
         ),

@@ -4,6 +4,8 @@ import '../../../bible/domain/bible_reference_parser.dart';
 import '../../../bible/domain/entities/bible_verse.dart';
 import '../../../bible/presentation/providers/bible_providers.dart';
 import '../../../settings/presentation/providers/settings_providers.dart';
+import '../../../sync/domain/sync_record.dart';
+import '../../../sync/record_sync.dart';
 import '../../data/datasources/game_content_local_data_source.dart';
 import '../../data/datasources/game_profile_local_data_source.dart';
 import '../../data/repositories/game_content_repository_impl.dart';
@@ -76,9 +78,41 @@ final gameProfileProvider =
 /// Synchronous like the rest of the app's preference-backed state: the
 /// profile is already in memory when the hub builds, so the summary screen
 /// can show an updated best score in the same frame it appears.
-class GameProfileController extends Notifier<GameProfile> {
+///
+/// With an account, the profile follows the player to every device as a
+/// single record, combined rather than replaced (see [GameProfile.mergedWith]).
+class GameProfileController extends Notifier<GameProfile> with SyncedRecords {
+  static const _syncKey = 'profile';
+
   @override
-  GameProfile build() => ref.watch(gameProfileRepositoryProvider).load();
+  String get syncKind => 'game_profile';
+
+  @override
+  RecordMerge get syncMerge => (local, remote) =>
+      GameProfile.fromJson(local).mergedWith(GameProfile.fromJson(remote)).toJson();
+
+  @override
+  GameProfile build() {
+    watchAccount();
+    return ref.watch(gameProfileRepositoryProvider).load();
+  }
+
+  @override
+  Map<String, LocalRecord> syncSnapshot() {
+    // A fresh install's empty profile is a placeholder, not progress.
+    if (!recordSync.isTracked(_syncKey) && state.xp == 0 && state.statsByMode.isEmpty) {
+      return const {};
+    }
+    return {_syncKey: LocalRecord(state.toJson(), legacyChoiceTime)};
+  }
+
+  @override
+  void syncApply(Map<String, Map<String, dynamic>> live) {
+    final json = live[_syncKey];
+    if (json == null) return;
+    state = GameProfile.fromJson(json);
+    ref.read(gameProfileRepositoryProvider).save(state);
+  }
 
   /// Folds a finished round into the profile. [daily] additionally marks
   /// today's challenge as done.
@@ -104,6 +138,7 @@ class GameProfileController extends Notifier<GameProfile> {
 
     state = next;
     ref.read(gameProfileRepositoryProvider).save(next);
+    syncChanged(upserts: {_syncKey: next.toJson()});
   }
 }
 

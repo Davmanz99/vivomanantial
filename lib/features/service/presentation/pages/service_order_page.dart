@@ -9,12 +9,13 @@ import '../../domain/entities/service_item.dart';
 import '../../domain/entities/service_order.dart';
 import '../print/print_service_sheet.dart';
 import '../providers/service_order_providers.dart';
+import '../widgets/share_with_team_sheet.dart';
 import 'pulpit_page.dart';
 import 'service_point_editor_page.dart';
 import '../../../../shared/widgets/scroll_away_header.dart';
 
 /// What the order screen's overflow menu offers, beyond the PDF.
-enum _OrderAction { rename, share, delete }
+enum _OrderAction { rename, team, share, delete }
 
 /// The order of service: everything the meeting will go through, in the order
 /// it will happen, built beforehand and run from the platform.
@@ -56,6 +57,7 @@ class ServiceOrderPage extends ConsumerWidget {
             tooltip: 'Más opciones',
             onSelected: (action) => switch (action) {
               _OrderAction.rename => _rename(context, controller, book.current),
+              _OrderAction.team => ShareWithTeamSheet.show(context, book.current),
               _OrderAction.share => ShareService.share(
                   serviceOrderAsText(items),
                   subject: book.current.name,
@@ -68,6 +70,14 @@ class ServiceOrderPage extends ConsumerWidget {
                 child: ListTile(
                   leading: Icon(Icons.edit_outlined),
                   title: Text('Renombrar este culto'),
+                  contentPadding: EdgeInsets.zero,
+                ),
+              ),
+              const PopupMenuItem(
+                value: _OrderAction.team,
+                child: ListTile(
+                  leading: Icon(Icons.group_outlined),
+                  title: Text('Compartir con el equipo'),
                   contentPadding: EdgeInsets.zero,
                 ),
               ),

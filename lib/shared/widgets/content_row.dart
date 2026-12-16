@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_theme.dart';
 
 /// A small uppercase pill labelling what kind of content a row holds
 /// ("TEMARIO", "EXPOSITOR"). Tinted from [color], which defaults to primary.
@@ -104,50 +103,6 @@ class ContentRow extends StatelessWidget {
               const SizedBox(width: 8),
               if (trailing != null) ...[trailing!, const SizedBox(width: 8)],
               Icon(Icons.chevron_right, size: 20, color: colorScheme.onSurfaceVariant),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A tappable field styled like a search input but which opens a dialog
-/// instead of accepting inline text — used where the screen searches through
-/// a modal (hymn number, Bible chapter) yet should still present the
-/// prominent search bar the design calls for.
-class SearchTrigger extends StatelessWidget {
-  const SearchTrigger({required this.hintText, required this.onTap, super.key});
-
-  final String hintText;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Material(
-      color: AppTheme.panelBackground(colorScheme),
-      borderRadius: BorderRadius.circular(AppTheme.radius),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppTheme.radius),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppTheme.radius),
-            border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.search, size: 20, color: colorScheme.onSurfaceVariant),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  hintText,
-                  style: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant),
-                ),
-              ),
             ],
           ),
         ),

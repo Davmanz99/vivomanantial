@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../settings/presentation/providers/settings_providers.dart';
+import '../../../sync/domain/sync_record.dart';
+import '../../../sync/record_sync.dart';
 import '../../data/datasources/notes_local_data_source.dart';
 import '../../data/repositories/notes_repository_impl.dart';
 import '../../domain/entities/note.dart';
@@ -16,9 +18,16 @@ final notesProvider = NotifierProvider<NotesController, Map<String, Note>>(Notes
 /// note without scanning the list. Synchronous throughout, like the saved
 /// list: the data is already in preferences, so writing a note updates the
 /// state in the same frame and the persistence is fire-and-forget.
-class NotesController extends Notifier<Map<String, Note>> {
+///
+/// With an account, the apuntes also follow the reader to every device: each
+/// note is one record in the account, and the most recent edit wins.
+class NotesController extends Notifier<Map<String, Note>> with SyncedRecords {
+  @override
+  String get syncKind => 'note';
+
   @override
   Map<String, Note> build() {
+    watchAccount();
     return {
       for (final note in ref.watch(notesRepositoryProvider).load()) note.contentKey: note,
     };
@@ -40,20 +49,29 @@ class NotesController extends Notifier<Map<String, Note>> {
       return false;
     }
 
-    _commit({
-      ...state,
-      contentKey: Note(
-        contentKey: contentKey,
-        text: trimmed,
-        updatedAt: DateTime.now(),
-      ),
-    });
+    final note = Note(contentKey: contentKey, text: trimmed, updatedAt: DateTime.now());
+    _commit({...state, contentKey: note});
+    syncChanged(upserts: {contentKey: note.toJson()});
     return true;
   }
 
   void remove(String contentKey) {
     if (!state.containsKey(contentKey)) return;
     _commit({...state}..remove(contentKey));
+    syncChanged(deletes: [contentKey]);
+  }
+
+  @override
+  Map<String, LocalRecord> syncSnapshot() => {
+        for (final note in state.values) note.contentKey: LocalRecord(note.toJson(), note.updatedAt),
+      };
+
+  @override
+  void syncApply(Map<String, Map<String, dynamic>> live) {
+    _commit({
+      for (final json in live.values)
+        if (Note.tryFromJson(json) case final note?) note.contentKey: note,
+    });
   }
 
   void _commit(Map<String, Note> notes) {

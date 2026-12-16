@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../settings/presentation/providers/settings_providers.dart';
+import '../../../sync/domain/sync_record.dart';
+import '../../../sync/record_sync.dart';
 import '../../data/datasources/service_order_local_data_source.dart';
 import '../../data/repositories/service_order_repository_impl.dart';
 import '../../domain/entities/service_item.dart';
@@ -26,9 +28,20 @@ final serviceItemsProvider = Provider<List<ServiceItem>>((ref) {
 ///
 /// Order is the whole point: points stay exactly where they were put, and
 /// nothing is ever sorted behind the leader's back.
-class ServiceOrderController extends Notifier<ServiceBook> {
+///
+/// With an account, every service follows the leader to every device — one
+/// record per service, the most recent edit wins. Which one is open stays
+/// per device. The empty service the app makes so the screen is never blank
+/// is not sent until something is put in it.
+class ServiceOrderController extends Notifier<ServiceBook> with SyncedRecords {
   @override
-  ServiceBook build() => ref.watch(serviceOrderRepositoryProvider).load();
+  String get syncKind => 'service_order';
+
+  @override
+  ServiceBook build() {
+    watchAccount();
+    return ref.watch(serviceOrderRepositoryProvider).load();
+  }
 
   List<ServiceItem> get items => state.items;
 
@@ -110,6 +123,19 @@ class ServiceOrderController extends Notifier<ServiceBook> {
     _save(ServiceBook(orders: [...state.orders, order], currentId: order.id));
   }
 
+  /// Adds a copy of someone else's shared service as a new one of the
+  /// reader's own, and opens it. A copy, under a new id: editing it must
+  /// never be mistaken for the original.
+  void addCopy(ServiceOrder order) {
+    final copy = ServiceOrder(
+      id: newServiceId(),
+      name: order.name,
+      savedAt: DateTime.now(),
+      items: order.items,
+    );
+    _save(ServiceBook(orders: [...state.orders, copy], currentId: copy.id));
+  }
+
   void openOrder(String id) {
     if (!state.orders.any((order) => order.id == id)) return;
     _save(ServiceBook(orders: state.orders, currentId: id));
@@ -127,7 +153,7 @@ class ServiceOrderController extends Notifier<ServiceBook> {
   void deleteOrder(String id) {
     final remaining = state.orders.where((order) => order.id != id).toList();
     if (remaining.isEmpty) {
-      _save(ServiceBook.empty());
+      _save(ServiceBook.empty(), syncAdded: false);
       return;
     }
 
@@ -147,7 +173,67 @@ class ServiceOrderController extends Notifier<ServiceBook> {
     _save(state.withCurrent(state.current.copyWith(items: next)));
   }
 
-  void _save(ServiceBook book) {
+  /// [syncAdded] false for a placeholder service the app made on its own.
+  void _save(ServiceBook book, {bool syncAdded = true}) {
+    final before = {for (final order in state.orders) order.id: order};
+    final after = {for (final order in book.orders) order.id: order};
+    state = book;
+    ref.read(serviceOrderRepositoryProvider).save(book);
+
+    final changed = [
+      for (final order in book.orders)
+        if (before[order.id] == null ? syncAdded : !identical(before[order.id], order)) order,
+    ];
+    syncChanged(
+      upserts: {for (final order in changed) order.id: order.toJson()},
+      deletes: [for (final id in before.keys) if (!after.containsKey(id)) id],
+    );
+  }
+
+  /// An untouched service the app made itself, never edited or synced.
+  bool _isPlaceholder(ServiceOrder order) =>
+      order.items.isEmpty && !recordSync.isTracked(order.id);
+
+  @override
+  Map<String, LocalRecord> syncSnapshot() => {
+        for (final order in state.orders)
+          if (!_isPlaceholder(order)) order.id: LocalRecord(order.toJson(), order.savedAt),
+      };
+
+  @override
+  void syncApply(Map<String, Map<String, dynamic>> live) {
+    final fromAccount = {
+      for (final json in live.values)
+        if (ServiceOrder.tryFromJson(json) case final order?) order.id: order,
+    };
+
+    final orders = <ServiceOrder>[
+      for (final order in state.orders)
+        if (fromAccount.containsKey(order.id))
+          fromAccount[order.id]!
+        // A placeholder stays only if the account brought nothing to open
+        // instead — otherwise it is just an empty extra in the list.
+        else if (_isPlaceholder(order) && fromAccount.isEmpty)
+          order,
+      for (final order in fromAccount.values)
+        if (!state.orders.any((existing) => existing.id == order.id)) order,
+    ];
+
+    if (orders.isEmpty) {
+      final book = ServiceBook.empty();
+      state = book;
+      ref.read(serviceOrderRepositoryProvider).save(book);
+      return;
+    }
+
+    final String currentId;
+    if (orders.any((order) => order.id == state.currentId)) {
+      currentId = state.currentId;
+    } else {
+      final newest = [...orders]..sort((a, b) => b.savedAt.compareTo(a.savedAt));
+      currentId = newest.first.id;
+    }
+    final book = ServiceBook(orders: orders, currentId: currentId);
     state = book;
     ref.read(serviceOrderRepositoryProvider).save(book);
   }

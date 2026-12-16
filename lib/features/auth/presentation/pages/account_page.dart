@@ -136,8 +136,9 @@ class _SignedInState extends ConsumerState<_SignedIn> {
             ],
             const SizedBox(height: 16),
             const Text(
-              'Los capítulos que marcas como leídos se guardan en esta cuenta. '
-              'Entra con ella en otro teléfono o en la web y verás el mismo progreso.',
+              'Tu lectura, tus apuntes, tus guardados, tus cultos, tu progreso en los '
+              'juegos y el color de la app se guardan en esta cuenta. Entra con ella en '
+              'otro teléfono o en la web y tendrás todo igual.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -220,9 +221,10 @@ class _SignInOptionsState extends ConsumerState<_SignInOptions> {
         Text('Entra con tu cuenta', style: textTheme.titleLarge),
         const SizedBox(height: 8),
         const Text(
-          'Con una cuenta, los capítulos que marcas como leídos quedan '
-          'guardados y los ves desde otro teléfono o desde la web. Sin '
-          'cuenta, la app funciona igual que siempre.',
+          'Con una cuenta, tu lectura, tus apuntes, tus guardados, tus cultos y '
+          'tu progreso en los juegos quedan guardados: si cambias de teléfono o '
+          'entras desde la web, está todo ahí. Lo que ya tienes en este teléfono '
+          'se sube al entrar. Sin cuenta, la app funciona igual que siempre.',
         ),
         const SizedBox(height: 24),
         FilledButton.icon(

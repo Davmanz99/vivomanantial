@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/utils/text_normalizer.dart';
 import '../../../../shared/widgets/empty_search_results.dart';
 import '../../../../shared/widgets/search_field.dart';
 import '../../domain/entities/hymn.dart';
+import '../../domain/hymn_search.dart';
 
 /// The hymn picker, opened from the pill at the top of the reader.
 ///
 /// The Bible's chapter picker can be a bare grid of numbers because a chapter
 /// has no name; a hymn does, and it is usually the only thing the singer
 /// remembers. So this lists number *and* title, and searches both — typing a
-/// number jumps straight to it, typing "santo" finds it by name.
+/// number jumps straight to it, typing "santo" finds it by name, and a
+/// phrase of the lyrics finds the hymn that sings it.
 class HymnPickerSheet extends StatefulWidget {
   const HymnPickerSheet({required this.hymns, required this.currentNumber, super.key});
 
@@ -38,6 +39,7 @@ class HymnPickerSheet extends StatefulWidget {
 
 class _HymnPickerSheetState extends State<HymnPickerSheet> {
   final _controller = TextEditingController();
+  late final _search = HymnSearch(widget.hymns);
   String _query = '';
 
   @override
@@ -46,13 +48,7 @@ class _HymnPickerSheetState extends State<HymnPickerSheet> {
     super.dispose();
   }
 
-  List<Hymn> get _results {
-    if (_query.isEmpty) return widget.hymns;
-    return widget.hymns
-        .where(
-            (hymn) => matchesQuery(hymn.title, _query) || hymn.number.toString().startsWith(_query))
-        .toList();
-  }
+  List<HymnSearchResult> get _results => _search.search(_query);
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +86,7 @@ class _HymnPickerSheetState extends State<HymnPickerSheet> {
                     const SizedBox(height: 14),
                     SearchField(
                       controller: _controller,
-                      hintText: 'Buscar por número o título...',
+                      hintText: 'Número, título o una frase...',
                       onChanged: (value) => setState(() => _query = value.trim()),
                     ),
                   ],
@@ -104,9 +100,11 @@ class _HymnPickerSheetState extends State<HymnPickerSheet> {
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         itemCount: results.length,
                         itemBuilder: (context, index) {
-                          final hymn = results[index];
+                          final result = results[index];
+                          final hymn = result.hymn;
                           return _HymnCell(
                             hymn: hymn,
+                            matchedLine: result.matchedLine,
                             isCurrent: hymn.number == widget.currentNumber,
                             onTap: () => Navigator.of(context).pop(hymn.number),
                           );
@@ -122,9 +120,15 @@ class _HymnPickerSheetState extends State<HymnPickerSheet> {
 }
 
 class _HymnCell extends StatelessWidget {
-  const _HymnCell({required this.hymn, required this.isCurrent, required this.onTap});
+  const _HymnCell({
+    required this.hymn,
+    required this.isCurrent,
+    required this.onTap,
+    this.matchedLine,
+  });
 
   final Hymn hymn;
+  final String? matchedLine;
   final bool isCurrent;
   final VoidCallback onTap;
 
@@ -154,14 +158,26 @@ class _HymnCell extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Text(
-                  hymn.title,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: isCurrent ? FontWeight.w800 : FontWeight.w600,
-                    height: 1.25,
-                    color: isCurrent ? colorScheme.primary : colorScheme.onSurface,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      hymn.title,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: isCurrent ? FontWeight.w800 : FontWeight.w600,
+                        height: 1.25,
+                        color: isCurrent ? colorScheme.primary : colorScheme.onSurface,
+                      ),
+                    ),
+                    if (matchedLine != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        '«$matchedLine»',
+                        style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+                      ),
+                    ],
+                  ],
                 ),
               ),
               if (isCurrent) Icon(Icons.check, size: 18, color: colorScheme.primary),

@@ -5,7 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import 'providers/quiz_providers.dart';
 
-/// The in-app route a quiz QR link stands for, or null for any other link.
+/// The in-app route a quiz QR link — or a shared service's link — stands
+/// for, or null for any other link.
 ///
 /// The QR codes point at the web version, so they work for anyone with a
 /// camera. On a phone with the app installed, Android hands the same link to
@@ -18,12 +19,12 @@ String? quizRouteFromLink(Uri link) {
     return null;
   }
   final route = link.fragment;
-  if (!route.startsWith('/unirse')) return null;
+  if (!route.startsWith('/unirse') && !route.startsWith('/compartido/')) return null;
   return route;
 }
 
-/// Opens the join screen when the app is started, or brought back, by a
-/// quiz QR link. Sign-in links (vivomanantial://login) are left to
+/// Opens the join screen (or the shared service) when the app is started,
+/// or brought back, by a quiz QR link or a service shared with the team. Sign-in links (vivomanantial://login) are left to
 /// supabase_flutter, which listens to the same stream.
 void listenForQuizLinks(GoRouter router) {
   if (kIsWeb) return;
