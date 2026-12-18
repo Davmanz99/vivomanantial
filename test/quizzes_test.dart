@@ -187,8 +187,7 @@ void main() {
         GoRoute(path: QuizzesPage.route, builder: (context, state) => const QuizzesPage()),
         GoRoute(
           path: JoinQuizPage.route,
-          builder: (context, state) =>
-              JoinQuizPage(initialCode: state.uri.queryParameters['codigo'] ?? ''),
+          builder: (context, state) => JoinQuizPage(initialCode: state.uri.queryParameters['codigo'] ?? ''),
         ),
         GoRoute(path: '/cuenta', builder: (context, state) => const Text('Cuenta')),
       ]);
@@ -227,8 +226,7 @@ void main() {
     final router = GoRouter(initialLocation: quizJoinRoute('abc234'), routes: [
       GoRoute(
         path: JoinQuizPage.route,
-        builder: (context, state) =>
-            JoinQuizPage(initialCode: state.uri.queryParameters['codigo'] ?? ''),
+        builder: (context, state) => JoinQuizPage(initialCode: state.uri.queryParameters['codigo'] ?? ''),
       ),
     ]);
     await tester.pumpWidget(ProviderScope(

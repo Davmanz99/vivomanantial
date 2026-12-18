@@ -194,8 +194,7 @@ void main() {
   // Salmos 3 has exactly eight verses, so "del 1 al 8" is the whole psalm
   // and is announced as such; 1 to 5 exercises a real passage.
   testWidgets('«Salmos 3 del 1 al 5» desde Juan cambia de libro y lee', (tester) async {
-    final recognizer = _FakeRecognizer()
-      ..phrases.add('lee salmos capítulo 3 desde el verso 1 al 5');
+    final recognizer = _FakeRecognizer()..phrases.add('lee salmos capítulo 3 desde el verso 1 al 5');
     final fakes = await _open(tester, '/bible/Juan?chapter=3', recognizer);
 
     await _tapTooltip(tester, 'Pedir por voz');
@@ -245,8 +244,7 @@ void main() {
   });
 
   testWidgets('tras tres intentos fallidos espera el botón amarillo', (tester) async {
-    final recognizer = _FakeRecognizer()
-      ..phrases.addAll(['hola', 'qué tal', 'buenas', 'versículo 2']);
+    final recognizer = _FakeRecognizer()..phrases.addAll(['hola', 'qué tal', 'buenas', 'versículo 2']);
     final fakes = await _open(tester, '/bible/Juan?chapter=3', recognizer);
 
     await _tapTooltip(tester, 'Pedir por voz');

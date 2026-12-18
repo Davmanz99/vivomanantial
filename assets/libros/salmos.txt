@@ -898,7 +898,7 @@
 (19, 62, 9, '/nPor cierto, vanidad son los hijos de los hombres, mentira los hijos de varón; /nPesándolos a todos igualmente en la balanza, /nSerán menos que nada.'),
 (19, 62, 10, '/nNo confiéis en la violencia, /nNi en la rapiña; no os envanezcáis; /nSi se aumentan las riquezas, no pongáis el corazón en ellas.'),
 (19, 62, 11, '/nUna vez habló Dios; /nDos veces he oído esto: /nQue de Dios es el poder,'),
-(19, 62, 12, '/nY tuya, oh Señor, es la misericordia;'),
+(19, 62, 12, '/nY tuya, oh Señor, es la misericordia; /nPorque tú pagas a cada uno conforme a su obra.'),
 (19, 63, 1, '/nDios, Dios mío eres tú; /nDe madrugada te buscaré; /nMi alma tiene sed de ti, mi carne te anhela, /nEn tierra seca y árida donde no hay aguas,'),
 (19, 63, 2, '/nPara ver tu poder y tu gloria, /nAsí como te he mirado en el santuario.'),
 (19, 63, 3, '/nPorque mejor es tu misericordia que la vida; /nMis labios te alabarán.'),

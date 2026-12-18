@@ -38,9 +38,7 @@ void main() {
     final restarted = container.read(triviaControllerProvider(config)).requireValue;
     expect(restarted.revealed, isFalse, reason: 'la ronda nueva empieza sin respuesta');
 
-    container
-        .read(triviaControllerProvider(config).notifier)
-        .answer(restarted.currentOptions.first);
+    container.read(triviaControllerProvider(config).notifier).answer(restarted.currentOptions.first);
 
     final answered = container.read(triviaControllerProvider(config)).requireValue;
     expect(answered.revealed, isTrue, reason: 'la respuesta no llegó a la pantalla');

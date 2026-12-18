@@ -14,6 +14,8 @@ import '../../../bible/presentation/widgets/bible_reference_text.dart';
 import '../../../favorites/domain/entities/saved_item.dart';
 import '../../../favorites/presentation/widgets/save_button.dart';
 import '../../../notes/presentation/widgets/notes_section.dart';
+import '../../../study/domain/study_class.dart';
+import '../../../study/presentation/widgets/study_class_button.dart';
 import '../../domain/entities/expositor_class.dart';
 import '../providers/expositor_providers.dart';
 
@@ -116,6 +118,7 @@ class _ExpositorView extends ConsumerWidget {
             onIncrease: fontController.increase,
             onDecrease: fontController.decrease,
             actions: [
+              StudyClassButton(studyClass: StudyClass.expositor(expositorClass)),
               SaveButton(item: savedItem, saveTooltip: 'Guardar clase'),
               ShareButton(textBuilder: _shareText, subject: expositorClass.title),
             ],

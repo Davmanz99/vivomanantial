@@ -8,8 +8,7 @@ VoiceCommand _cmd({String? book, int? chapter, int? from, int? to}) =>
 void main() {
   group('pasaje completo', () {
     final cases = {
-      'lee salmos capítulo 3 desde el verso 1 al 8':
-          _cmd(book: 'Salmos', chapter: 3, from: 1, to: 8),
+      'lee salmos capítulo 3 desde el verso 1 al 8': _cmd(book: 'Salmos', chapter: 3, from: 1, to: 8),
       'Salmos 3 del 1 al 8': _cmd(book: 'Salmos', chapter: 3, from: 1, to: 8),
       'Juan 3 del 1 al 20': _cmd(book: 'Juan', chapter: 3, from: 1, to: 20),
       'Juan 3 del uno al veinte': _cmd(book: 'Juan', chapter: 3, from: 1, to: 20),
@@ -28,14 +27,12 @@ void main() {
       'Hechos de los apóstoles 2': _cmd(book: 'Hechos', chapter: 2),
       'Génesis 1': _cmd(book: 'Génesis', chapter: 1),
       'genesis uno': _cmd(book: 'Génesis', chapter: 1),
-      'salmos ciento diecinueve versículo ciento cinco':
-          _cmd(book: 'Salmos', chapter: 119, from: 105),
+      'salmos ciento diecinueve versículo ciento cinco': _cmd(book: 'Salmos', chapter: 119, from: 105),
       'salmos 119:105': _cmd(book: 'Salmos', chapter: 119, from: 105),
       'Romanos 8, versículos 28 a 39': _cmd(book: 'Romanos', chapter: 8, from: 28, to: 39),
       'Proverbios 3 5-6': _cmd(book: 'Proverbios', chapter: 3, from: 5, to: 6),
       'Isaías capítulo cincuenta y tres': _cmd(book: 'Isaías', chapter: 53),
-      'apocalipsis 21 desde el uno hasta el cuatro':
-          _cmd(book: 'Apocalipsis', chapter: 21, from: 1, to: 4),
+      'apocalipsis 21 desde el uno hasta el cuatro': _cmd(book: 'Apocalipsis', chapter: 21, from: 1, to: 4),
       'versículo 16 de Juan 3': _cmd(book: 'Juan', chapter: 3, from: 16),
       'capítulo 1 de Juan': _cmd(book: 'Juan', chapter: 1),
       'Cantar de los cantares 2': _cmd(book: 'Cantares', chapter: 2),

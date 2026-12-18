@@ -93,8 +93,7 @@ void main() {
     });
   });
 
-  testWidgets('la letra crece exactamente lo elegido en un teléfono y en una tablet',
-      (tester) async {
+  testWidgets('la letra crece exactamente lo elegido en un teléfono y en una tablet', (tester) async {
     for (final screen in [const Size(390, 844), const Size(800, 1280)]) {
       await _pump(tester, screen, zoom: 3, fontScale: 1);
       await _settle(tester);
@@ -148,10 +147,7 @@ void main() {
             .stateList<ScrollableState>(find.byType(Scrollable))
             .any((scrollable) => scrollable.position.pixels > 100);
         expect(moved, isTrue);
-        expect(
-            find.text('Malaquías').evaluate().isNotEmpty ||
-                !find.text('Génesis').evaluate().isNotEmpty,
-            isTrue);
+        expect(find.text('Malaquías').evaluate().isNotEmpty || !find.text('Génesis').evaluate().isNotEmpty, isTrue);
 
         appRouter.go('/');
         await _settle(tester);

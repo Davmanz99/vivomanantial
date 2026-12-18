@@ -49,9 +49,7 @@ class _FakeBibleRepository implements BibleRepository {
 
   @override
   Future<List<BibleVerse>> getVerses(String book, {int? chapter}) async {
-    return _verses
-        .where((verse) => verse.book == book && (chapter == null || verse.chapter == chapter))
-        .toList();
+    return _verses.where((verse) => verse.book == book && (chapter == null || verse.chapter == chapter)).toList();
   }
 
   /// Nothing here goes near the word search; `bible_search_test.dart` covers

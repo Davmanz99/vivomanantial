@@ -62,7 +62,7 @@
 (30, 5, 3, 'Porque así ha dicho Jehová el Señor: La ciudad que salga con mil, volverá con ciento, y la que salga con ciento volverá con diez, en la casa de Israel.'),
 (30, 5, 4, 'Pero así dice Jehová a la casa de Israel: Buscadme, y viviréis;'),
 (30, 5, 5, 'y no busquéis a Bet-el, ni entréis en Gilgal, ni paséis a Beerseba; porque Gilgal será llevada en cautiverio, y Bet-el será deshecha.'),
-(30, 5, 6, 'Buscad a Jehová, y vivid; no sea que acometa como fuego a la casa de José y la consuma, sin haber en Bet=el quien lo apague.'),
+(30, 5, 6, 'Buscad a Jehová, y vivid; no sea que acometa como fuego a la casa de José y la consuma, sin haber en Bet-el quien lo apague.'),
 (30, 5, 7, 'Los que convertís en ajenjo el juicio, y la justicia la echáis por tierra,'),
 (30, 5, 8, 'buscad al que hace las Pléyades y el Orión, y vuelve las tinieblas en mañana, y hace oscurecer el día como noche; el que llama a las aguas del mar, y las derrama sobre la faz de la tierra; Jehová es su nombre;'),
 (30, 5, 9, 'que da esfuerzo al despojador sobre el fuerte, y hace que el despojador venga sobre la fortaleza.'),

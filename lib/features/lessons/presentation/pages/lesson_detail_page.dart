@@ -14,6 +14,8 @@ import '../../../bible/presentation/widgets/bible_reference_text.dart';
 import '../../../favorites/domain/entities/saved_item.dart';
 import '../../../favorites/presentation/widgets/save_button.dart';
 import '../../../notes/presentation/widgets/notes_section.dart';
+import '../../../study/domain/study_class.dart';
+import '../../../study/presentation/widgets/study_class_button.dart';
 import '../../domain/entities/lesson.dart';
 import '../providers/lesson_providers.dart';
 
@@ -116,6 +118,7 @@ class _LessonView extends ConsumerWidget {
             onIncrease: fontController.increase,
             onDecrease: fontController.decrease,
             actions: [
+              StudyClassButton(studyClass: StudyClass.lesson(lesson)),
               SaveButton(item: savedItem, saveTooltip: 'Guardar lección'),
               ShareButton(textBuilder: _shareText, subject: lesson.title),
             ],

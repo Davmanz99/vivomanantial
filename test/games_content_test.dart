@@ -130,8 +130,7 @@ void main() {
 
           switch (item.mode) {
             case RoscoClueMode.starts:
-              expect(answer.startsWith(letter), isTrue,
-                  reason: '${round.id} ${item.letter}: "${item.answer}"');
+              expect(answer.startsWith(letter), isTrue, reason: '${round.id} ${item.letter}: "${item.answer}"');
             case RoscoClueMode.contains:
               expect(item.answer.toLowerCase().contains(item.letter.toLowerCase()), isTrue,
                   reason: '${round.id} ${item.letter}: "${item.answer}"');

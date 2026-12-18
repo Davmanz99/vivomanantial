@@ -82,9 +82,7 @@ Future<void> _tapInSheet(WidgetTester tester, String text) async {
     await tester.scrollUntilVisible(
       target,
       200,
-      scrollable: find
-          .descendant(of: find.byType(VerseRangeSheet), matching: find.byType(Scrollable))
-          .first,
+      scrollable: find.descendant(of: find.byType(VerseRangeSheet), matching: find.byType(Scrollable)).first,
     );
   }
   await tester.ensureVisible(target.first);
@@ -99,8 +97,7 @@ Future<void> _tapNumberInPicker(WidgetTester tester, String number) async {
     await tester.scrollUntilVisible(
       cell,
       200,
-      scrollable:
-          find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).last,
+      scrollable: find.descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable)).last,
     );
   }
   await tester.ensureVisible(cell);
@@ -113,8 +110,7 @@ void main() {
   tearDown(() => appRouter.go('/'));
 
   test('el anuncio dice qué pasaje se va a leer', () {
-    String say(int from, int to) =>
-        announceRange('Salmos', 3, (from: from, to: to), first: 1, last: 8);
+    String say(int from, int to) => announceRange('Salmos', 3, (from: from, to: to), first: 1, last: 8);
     expect(say(1, 8), 'Salmos, capítulo 3.');
     expect(say(1, 5), 'Salmos, capítulo 3, versículos 1 al 5.');
     expect(say(4, 4), 'Salmos, capítulo 3, versículo 4.');
@@ -134,8 +130,7 @@ void main() {
       await _tapInSheet(tester, '8');
 
       expect(find.byType(VerseRangeSheet), findsNothing);
-      expect(
-          voice.spoken.single, startsWith('Juan, capítulo 3, versículos 1 al 8. Había un hombre'));
+      expect(voice.spoken.single, startsWith('Juan, capítulo 3, versículos 1 al 8. Había un hombre'));
       expect(find.text('Versículo 1 · hasta el 8'), findsOneWidget);
 
       for (var i = 0; i < 9; i++) {

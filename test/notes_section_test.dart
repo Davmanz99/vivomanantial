@@ -101,10 +101,8 @@ void main() {
       // Saving and sharing live in that toolbar, the way the hymn reader
       // arranges them. Resizing is the lesson's own toolbar at the top of the
       // screen, which sizes the apuntes along with everything else.
-      expect(find.descendant(of: _notesToolbar(), matching: find.byIcon(Icons.share_outlined)),
-          findsOneWidget);
-      expect(find.descendant(of: _notesToolbar(), matching: find.byIcon(Icons.text_increase)),
-          findsNothing);
+      expect(find.descendant(of: _notesToolbar(), matching: find.byIcon(Icons.share_outlined)), findsOneWidget);
+      expect(find.descendant(of: _notesToolbar(), matching: find.byIcon(Icons.text_increase)), findsNothing);
       expect(find.byIcon(Icons.text_increase), findsOneWidget);
       expect(find.byIcon(Icons.text_decrease), findsOneWidget);
     });
@@ -207,8 +205,7 @@ void main() {
       expect(find.text('Apuntes eliminados'), findsOneWidget);
     });
 
-    testWidgets('a lesson and an Expositor class of the same date keep separate notes',
-        (tester) async {
+    testWidgets('a lesson and an Expositor class of the same date keep separate notes', (tester) async {
       final container = await _pumpLesson(tester);
       addTearDown(container.dispose);
 

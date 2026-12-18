@@ -64,8 +64,7 @@ void main() {
     final dates = _visibleDates(tester);
     expect(dates, isNotEmpty);
     for (final date in dates) {
-      expect(date.isBefore(_startOfMonth), isFalse,
-          reason: '$date es de un mes cerrado y no debería listarse');
+      expect(date.isBefore(_startOfMonth), isFalse, reason: '$date es de un mes cerrado y no debería listarse');
     }
     expect(find.text('Clases pasadas'), findsNothing);
   });
@@ -83,8 +82,7 @@ void main() {
     }
     // Strictly descending: each row is older than the one above it.
     for (var i = 1; i < dates.length; i++) {
-      expect(dates[i].isBefore(dates[i - 1]), isTrue,
-          reason: '${dates[i]} debería ir después de ${dates[i - 1]}');
+      expect(dates[i].isBefore(dates[i - 1]), isTrue, reason: '${dates[i]} debería ir después de ${dates[i - 1]}');
     }
     // The chip is what tells the reader where they are, and taps back out.
     expect(find.text('Clases pasadas'), findsOneWidget);

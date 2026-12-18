@@ -26,11 +26,20 @@ dependencies:
   # stand up with a phone in their hand.
   pdf: ^3.11.0
   printing: ^5.13.0
+  # Compresses a service into the link it is sent with; already pulled in by
+  # pdf, and unlike dart:io's gzip it also works on the web.
+  archive: ^4.0.0
   speech_to_text: ^7.5.0
   supabase_flutter: ^2.18.3
   qr_flutter: ^4.1.0
+  # The QR drawn on the projector for the room to scan; already pulled in
+  # by qr_flutter, named here because the cast server uses it directly.
+  qr: ^3.0.2
   app_links: ^7.2.2
   url_launcher: ^6.3.1
+  # The map of the study desk. Pure Dart, so it adds no native code.
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
 
 dev_dependencies:
   flutter_test:
@@ -54,5 +63,19 @@ flutter:
     - assets/strong/dict/
     - assets/strong/libros/
     - assets/icon.png
-
-
+    # The study desk: notes, dictionary, places and references, built by
+    # `tool/build_study_assets.py` from openly licensed sources. Web and
+    # Windows only, so the 22 MB never reach the phone app, which has no
+    # screen for them.
+    - path: assets/estudio/
+      platforms: [web, windows]
+    - path: assets/estudio/notas/
+      platforms: [web, windows]
+    - path: assets/estudio/intro/
+      platforms: [web, windows]
+    - path: assets/estudio/dic/
+      platforms: [web, windows]
+    - path: assets/estudio/dic/capitulos/
+      platforms: [web, windows]
+    - path: assets/estudio/ref/
+      platforms: [web, windows]

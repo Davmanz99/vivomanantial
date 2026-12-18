@@ -22,11 +22,16 @@ import '../features/hymnal/presentation/pages/hymn_list_page.dart';
 import '../features/lessons/domain/entities/lesson.dart';
 import '../features/lessons/presentation/pages/lesson_detail_page.dart';
 import '../features/lessons/presentation/pages/lesson_list_page.dart';
+import '../features/notes/presentation/pages/received_notes_page.dart';
+import '../features/notes/presentation/pages/verse_notes_page.dart';
+import '../features/presenter/presentation/pages/presenter_page.dart';
 import '../features/service/presentation/pages/pulpit_page.dart';
+import '../features/service/presentation/pages/received_service_page.dart';
 import '../features/service/presentation/pages/service_order_page.dart';
 import '../features/service/presentation/pages/shared_service_page.dart';
 import '../features/service/presentation/pages/service_point_editor_page.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
+import '../features/study/presentation/pages/study_desk_page.dart';
 import '../features/strong/presentation/pages/strong_dictionary_page.dart';
 import '../features/strong/presentation/pages/strong_entry_page.dart';
 import '../features/quizzes/presentation/pages/host_session_page.dart';
@@ -52,7 +57,7 @@ final appRouter = GoRouter(
       branches: [
         for (final (path, page) in const [
           ('/', HomePage()),
-          ('/bible', BookSelectorPage()),
+          ('/bible', BibleTab(library: BookSelectorPage())),
           ('/hymnal', HymnListPage()),
           ('/lessons', LessonListPage()),
           ('/expositor', ExpositorListPage()),
@@ -68,8 +73,18 @@ final appRouter = GoRouter(
       ],
     ),
     GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
+    // The projection console, for the computer running the screens. Left out
+    // of the web version altogether: a browser cannot run its server.
+    if (!kIsWeb)
+      GoRoute(path: PresenterPage.route, builder: (context, state) => const PresenterPage()),
     GoRoute(path: AccountPage.route, builder: (context, state) => const AccountPage()),
     GoRoute(path: '/saved', builder: (context, state) => const SavedItemsPage()),
+    GoRoute(path: VerseNotesPage.route, builder: (context, state) => const VerseNotesPage()),
+    // Notes on verses someone sent: they ride in the link, like a service.
+    GoRoute(
+      path: '/nota/:data',
+      builder: (context, state) => ReceivedNotesPage(data: state.pathParameters['data']!),
+    ),
     GoRoute(path: '/games', builder: (context, state) => const GamesHubPage()),
     GoRoute(path: QuizzesPage.route, builder: (context, state) => const QuizzesPage()),
     GoRoute(
@@ -100,6 +115,11 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/compartido/:code',
       builder: (context, state) => SharedServicePage(code: state.pathParameters['code']!),
+    ),
+    // A copy of a service someone sent: the whole order rides in the link.
+    GoRoute(
+      path: '/recibir/:data',
+      builder: (context, state) => ReceivedServicePage(data: state.pathParameters['data']!),
     ),
     GoRoute(
       path: ServiceOrderPage.route,
@@ -174,6 +194,9 @@ final appRouter = GoRouter(
         initialQuery: state.uri.queryParameters['q'] ?? '',
       ),
     ),
+    // The list of books with the reading plan, which on the web gives its tab
+    // to the study desk.
+    GoRoute(path: bibleLibraryRoute, builder: (context, state) => const BookSelectorPage()),
     GoRoute(
       path: '/bible/:book',
       builder: (context, state) => BookReaderPage(

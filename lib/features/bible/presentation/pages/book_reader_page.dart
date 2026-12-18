@@ -7,6 +7,11 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/async_value_view.dart';
 import '../../../../shared/widgets/reader_chrome.dart';
+import '../../../notes/domain/verse_note.dart';
+import '../../../notes/presentation/providers/notes_providers.dart';
+import '../../../notes/presentation/widgets/verse_note_card.dart';
+import '../../../study/domain/study_place.dart';
+import '../../../study/presentation/providers/study_providers.dart';
 import '../../domain/bible_books.dart';
 import '../../domain/bible_reader_route.dart';
 import '../../domain/entities/bible_verse.dart';
@@ -389,6 +394,16 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
         leading: const AppBackButton(fallbackLocation: '/bible'),
         title: const Text('Vivo Manantial'),
         actions: [
+          if (ref.watch(studyAvailableProvider))
+            IconButton(
+              icon: const Icon(Icons.history_edu_outlined),
+              tooltip: 'Estudiar este capítulo',
+              onPressed: () {
+                ref.read(studyPlaceProvider.notifier).open(StudyPlace(widget.bookName, _chapter));
+                ref.read(studyTextVisibleProvider.notifier).state = true;
+                context.go('/bible');
+              },
+            ),
           IconButton(
             icon: const Icon(Icons.manage_search),
             tooltip: 'Buscar en el texto',
@@ -598,6 +613,9 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
     final isSpoken = audio.isActive && audio.currentIndex + _passageOffset == verseIndex;
     final isTarget = _isInPassage(verse.number);
     final borderRadius = BorderRadius.circular(AppTheme.radiusSmall);
+    final noteKey =
+        verseNoteKey((book: verse.book, chapter: verse.chapter, verse: verse.number));
+    final hasNote = ref.watch(noteProvider(noteKey)) != null;
 
     return Padding(
       // A verse can be both the narrator's and the link's; the narrator wins
@@ -661,6 +679,7 @@ class _BookReaderPageState extends ConsumerState<BookReaderPage> {
                       color: colorScheme.onSurface,
                     ),
                   ),
+                  if (hasNote) verseNoteMark(colorScheme.primary, fontSize),
                 ],
               ),
             ),
