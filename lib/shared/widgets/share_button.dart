@@ -13,6 +13,7 @@ class ShareButton extends StatelessWidget {
     required this.textBuilder,
     this.subject,
     this.enabled = true,
+    this.onPressed,
     super.key,
   });
 
@@ -22,10 +23,15 @@ class ShareButton extends StatelessWidget {
   /// False greys the button out — an empty note has nothing to send.
   final bool enabled;
 
+  /// Takes over from sharing the text right away, to offer other ways first.
+  final VoidCallback? onPressed;
+
   @override
   Widget build(BuildContext context) {
     return TextButton.icon(
-      onPressed: enabled ? () => ShareService.share(textBuilder(), subject: subject) : null,
+      onPressed: enabled
+          ? onPressed ?? () => ShareService.share(textBuilder(), subject: subject)
+          : null,
       icon: const Icon(Icons.share_outlined, size: 19),
       label: const Text('Compartir'),
       style: TextButton.styleFrom(

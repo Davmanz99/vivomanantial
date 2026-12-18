@@ -62,9 +62,12 @@ class LemmaTile extends StatelessWidget {
 /// batch — they all sit in the same one or two dictionary shards, so the
 /// second lookup onwards is already in memory.
 class StrongWordRow extends ConsumerWidget {
-  const StrongWordRow({required this.word, super.key});
+  const StrongWordRow({required this.word, this.onTap, super.key});
 
   final StrongWord word;
+
+  /// What a tap does instead of opening the entry on a page of its own.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -85,7 +88,7 @@ class StrongWordRow extends ConsumerWidget {
       tagColor: strongTint(Theme.of(context).colorScheme, isHebrew: isHebrew),
       title: word.text.trim(),
       subtitle: subtitle,
-      onTap: () => context.push(strongEntryRoute(code)),
+      onTap: onTap ?? () => context.push(strongEntryRoute(code)),
     );
   }
 }

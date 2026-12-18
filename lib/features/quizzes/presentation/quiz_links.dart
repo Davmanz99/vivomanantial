@@ -20,7 +20,7 @@ String? quizRouteFromLink(Uri link) {
     return null;
   }
   final route = link.fragment;
-  const prefixes = ['/unirse', '/compartido/', '/recibir/'];
+  const prefixes = ['/unirse', '/compartido/', '/recibir/', '/nota/'];
   if (!prefixes.any(route.startsWith)) return null;
   return route;
 }

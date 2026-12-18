@@ -6,6 +6,9 @@ import '../../../../core/services/share_service.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../favorites/domain/saved_verse.dart';
 import '../../../favorites/presentation/providers/saved_items_providers.dart';
+import '../../../notes/domain/verse_note.dart';
+import '../../../notes/presentation/providers/notes_providers.dart';
+import '../../../notes/presentation/widgets/verse_note_editor.dart';
 import '../../../service/domain/entities/service_item.dart';
 import '../../../service/presentation/providers/service_order_providers.dart';
 import '../../../strong/domain/strong_code.dart';
@@ -22,6 +25,7 @@ class VerseActionsSheet extends ConsumerWidget {
     required this.verse,
     required this.onListen,
     this.onListenUntil,
+    this.onNote,
     super.key,
   });
 
@@ -31,11 +35,16 @@ class VerseActionsSheet extends ConsumerWidget {
   /// "Escuchar desde aquí hasta…": asks where the passage ends.
   final VoidCallback? onListenUntil;
 
+  /// Where the note is written, when the screen has its own place for it. By
+  /// default it opens over the text.
+  final VoidCallback? onNote;
+
   static Future<void> show(
     BuildContext context, {
     required BibleVerse verse,
     required VoidCallback onListen,
     VoidCallback? onListenUntil,
+    VoidCallback? onNote,
   }) {
     return showModalBottomSheet<void>(
       context: context,
@@ -46,6 +55,7 @@ class VerseActionsSheet extends ConsumerWidget {
         verse: verse,
         onListen: onListen,
         onListenUntil: onListenUntil,
+        onNote: onNote,
       ),
     );
   }
@@ -73,6 +83,9 @@ class VerseActionsSheet extends ConsumerWidget {
       slides: [ServiceBlock(text: verse.text, label: verse.reference)],
     );
     final isInService = ref.watch(isInServiceProvider(serviceItem.key));
+
+    final at = (book: verse.book, chapter: verse.chapter, verse: verse.number);
+    final hasNote = ref.watch(noteProvider(verseNoteKey(at))) != null;
 
     void closeWith(String message) {
       Navigator.of(context).pop();
@@ -128,6 +141,14 @@ class VerseActionsSheet extends ConsumerWidget {
               onTap: () {
                 final nowSaved = ref.read(savedItemsProvider.notifier).toggle(item);
                 closeWith(nowSaved ? 'Guardado' : 'Quitado de guardados');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.edit_note),
+              title: Text(hasNote ? 'Ver mi nota' : 'Escribir una nota'),
+              onTap: () {
+                final navigator = Navigator.of(context)..pop();
+                onNote == null ? VerseNoteEditor.show(navigator.context, at) : onNote!();
               },
             ),
             ListTile(

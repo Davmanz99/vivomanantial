@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../../../shared/widgets/content_row.dart';
 import '../../../../shared/widgets/page_header.dart';
+import '../../../notes/presentation/pages/verse_notes_page.dart';
 import '../../domain/entities/saved_item.dart';
 import '../providers/saved_items_providers.dart';
 import '../../../../shared/widgets/scroll_away_header.dart';
@@ -51,6 +52,13 @@ class _SavedItemsPageState extends ConsumerState<SavedItemsPage> {
       appBar: AppBar(
         leading: const AppBackButton(fallbackLocation: '/'),
         title: const Text('Mis guardados'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.edit_note),
+            tooltip: 'Notas de versículos',
+            onPressed: () => context.push(VerseNotesPage.route),
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),

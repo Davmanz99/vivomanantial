@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +11,7 @@ import '../../../../core/utils/date_utils.dart';
 import '../../../../shared/widgets/reader_chrome.dart';
 import '../../../../shared/widgets/section_heading.dart';
 import '../../../../shared/widgets/share_button.dart';
+import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../bible/presentation/providers/bible_providers.dart';
 import '../providers/notes_providers.dart';
 
@@ -22,6 +27,9 @@ class NotesSection extends ConsumerStatefulWidget {
   const NotesSection({
     required this.contentKey,
     required this.title,
+    this.heading = 'Mis apuntes',
+    this.hintText = 'Escribe aquí tus apuntes de esta clase…',
+    this.onShare,
     super.key,
   });
 
@@ -31,6 +39,14 @@ class NotesSection extends ConsumerStatefulWidget {
 
   /// What the note is about, used as the heading when it is shared.
   final String title;
+
+  final String heading;
+
+  final String hintText;
+
+  /// Takes over from sharing the plain text, for notes that can also be sent
+  /// to another copy of the app.
+  final void Function(String text)? onShare;
 
   @override
   ConsumerState<NotesSection> createState() => _NotesSectionState();
@@ -43,6 +59,12 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
   /// can tell edited from saved without touching the repository on every
   /// keystroke.
   String _savedText = '';
+
+  /// Keeps what was typed shortly after the reader pauses, so closing the
+  /// window loses nothing.
+  Timer? _autosave;
+
+  static const _autosaveDelay = Duration(milliseconds: 1500);
 
   /// Held from `initState` so the note can still be written on the way out —
   /// `ref` is no longer usable once the widget is being disposed.
@@ -72,6 +94,7 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
 
   @override
   void dispose() {
+    _autosave?.cancel();
     // Leaving the screen must not throw away what was typed. The explicit
     // "Guardar" button is there to confirm the note is kept, not to be the
     // only way it survives — going back is too easy a gesture to punish.
@@ -88,6 +111,12 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
     // Only the edited/saved boundary changes what is on screen, so redraw at
     // the crossing rather than on every character.
     final dirty = _isDirty;
+    _autosave?.cancel();
+    // Not while empty: that deletes the note, and whoever cleared the text may
+    // be about to write it again.
+    if (dirty && _controller.text.trim().isNotEmpty) {
+      _autosave = Timer(_autosaveDelay, _keep);
+    }
     if (dirty != _wasDirty) {
       _wasDirty = dirty;
       setState(() {});
@@ -110,17 +139,25 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
   /// Riverpod refuses. [text] is captured now because the controller is about
   /// to be disposed.
   void _persistLater(String contentKey, String text) {
+    // Untouched here: if what is stored differs by now, it came from somewhere
+    // else — the account, a note someone sent — and must not be undone.
+    if (text.trim() == _savedText) return;
     if (text.trim() == (_notes.noteFor(contentKey)?.text ?? '')) return;
     Future.microtask(() => _persist(contentKey, text));
   }
 
-  void _save() {
-    final kept = _controller.text.trim().isNotEmpty;
-    _persist(widget.contentKey, _controller.text);
+  void _keep() {
+    _autosave?.cancel();
     setState(() {
       _savedText = _controller.text.trim();
       _wasDirty = false;
     });
+    _persist(widget.contentKey, _savedText);
+  }
+
+  void _save() {
+    final kept = _controller.text.trim().isNotEmpty;
+    _keep();
 
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
@@ -145,6 +182,13 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
     final fontSize = ref.watch(readerFontSizeProvider);
 
     final note = ref.watch(noteProvider(widget.contentKey));
+    // Written elsewhere while open here, such as on another device.
+    ref.listen(noteProvider(widget.contentKey), (_, stored) {
+      final text = stored?.text ?? '';
+      if (_isDirty || text == _savedText) return;
+      _savedText = text;
+      _controller.text = text;
+    });
     final hasText = _controller.text.trim().isNotEmpty;
 
     return Container(
@@ -157,7 +201,7 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeading(title: 'Mis apuntes'),
+          SectionHeading(title: widget.heading),
           const SizedBox(height: 4),
           Text(
             _statusLine(note?.updatedAt),
@@ -182,6 +226,9 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
                 textBuilder: _shareText,
                 subject: widget.title,
                 enabled: hasText,
+                onPressed: widget.onShare == null
+                    ? null
+                    : () => widget.onShare!(_controller.text.trim()),
               ),
             ],
           ),
@@ -198,8 +245,8 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
               fontFamilyFallback: AppTheme.scriptureFontFallback,
               color: colorScheme.onSurface,
             ),
-            decoration: const InputDecoration(
-              hintText: 'Escribe aquí tus apuntes de esta clase…',
+            decoration: InputDecoration(
+              hintText: widget.hintText,
             ),
           ),
         ],
@@ -209,7 +256,18 @@ class _NotesSectionState extends ConsumerState<NotesSection> {
 
   String _statusLine(DateTime? updatedAt) {
     if (_isDirty) return 'Cambios sin guardar';
-    if (updatedAt == null) return 'Solo tú ves estos apuntes; se guardan en este teléfono.';
+    if (updatedAt == null) {
+      if (ref.watch(authUserProvider) != null) {
+        return 'Solo tú ves estos apuntes; se guardan en tu cuenta.';
+      }
+      final where = kIsWeb
+          ? 'este navegador'
+          : defaultTargetPlatform == TargetPlatform.windows
+              ? 'este equipo'
+              : 'este teléfono';
+      return 'Solo tú ves estos apuntes; se guardan en $where. '
+          'Entra con tu cuenta para verlos en tus otros dispositivos.';
+    }
     final month = spanishMonths[updatedAt.month - 1];
     final time = '${updatedAt.hour.toString().padLeft(2, '0')}:'
         '${updatedAt.minute.toString().padLeft(2, '0')}';

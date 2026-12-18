@@ -9,11 +9,14 @@ import '../../domain/bible_reference_parser.dart';
 /// "Romanos 12:2") becomes a tappable link that opens that chapter in the
 /// Bible reader. Falls back to plain text when no reference is recognized.
 class BibleReferenceText extends StatefulWidget {
-  const BibleReferenceText(this.text, {this.style, this.textAlign, super.key});
+  const BibleReferenceText(this.text, {this.style, this.textAlign, this.onOpen, super.key});
 
   final String text;
   final TextStyle? style;
   final TextAlign? textAlign;
+
+  /// Where a reference opens, instead of the reader.
+  final void Function(BibleReference reference)? onOpen;
 
   @override
   State<BibleReferenceText> createState() => _BibleReferenceTextState();
@@ -36,6 +39,7 @@ class _BibleReferenceTextState extends State<BibleReferenceText> {
   }
 
   void _openReference(BibleReference reference) {
+    if (widget.onOpen case final open?) return open(reference);
     context.push(bibleReaderRoute(
       book: reference.book,
       chapter: reference.chapter,
