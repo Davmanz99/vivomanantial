@@ -12,11 +12,15 @@ void main() {
   group('reconcileRecords', () {
     test('sube lo que solo está en el teléfono', () {
       final result = reconcileRecords(
-        local: {'a': LocalRecord(const {'text': 'hola'}, t1)},
+        local: {
+          'a': LocalRecord(const {'text': 'hola'}, t1)
+        },
         ledger: const {},
         remote: const [],
       );
-      expect(result.live, {'a': {'text': 'hola'}});
+      expect(result.live, {
+        'a': {'text': 'hola'}
+      });
       expect(result.toPush.single.key, 'a');
       expect(result.toPush.single.updatedAt, t1);
       expect(result.localChanged, isFalse);
@@ -26,26 +30,38 @@ void main() {
       final result = reconcileRecords(
         local: const {},
         ledger: const {},
-        remote: [SyncRecord(key: 'b', data: const {'text': 'nube'}, updatedAt: t1)],
+        remote: [
+          SyncRecord(key: 'b', data: const {'text': 'nube'}, updatedAt: t1)
+        ],
       );
-      expect(result.live, {'b': {'text': 'nube'}});
+      expect(result.live, {
+        'b': {'text': 'nube'}
+      });
       expect(result.toPush, isEmpty);
       expect(result.localChanged, isTrue);
     });
 
     test('gana el cambio más reciente', () {
       final result = reconcileRecords(
-        local: {'a': LocalRecord(const {'text': 'viejo'}, t1)},
+        local: {
+          'a': LocalRecord(const {'text': 'viejo'}, t1)
+        },
         ledger: {'a': LedgerEntry(updatedAt: t1)},
-        remote: [SyncRecord(key: 'a', data: const {'text': 'nuevo'}, updatedAt: t2)],
+        remote: [
+          SyncRecord(key: 'a', data: const {'text': 'nuevo'}, updatedAt: t2)
+        ],
       );
       expect(result.live['a'], {'text': 'nuevo'});
       expect(result.toPush, isEmpty);
 
       final mine = reconcileRecords(
-        local: {'a': LocalRecord(const {'text': 'mío'}, t1)},
+        local: {
+          'a': LocalRecord(const {'text': 'mío'}, t1)
+        },
         ledger: {'a': LedgerEntry(updatedAt: t3)},
-        remote: [SyncRecord(key: 'a', data: const {'text': 'nube'}, updatedAt: t2)],
+        remote: [
+          SyncRecord(key: 'a', data: const {'text': 'nube'}, updatedAt: t2)
+        ],
       );
       expect(mine.live['a'], {'text': 'mío'});
       expect(mine.toPush.single.data, {'text': 'mío'});
@@ -53,7 +69,9 @@ void main() {
 
     test('un borrado en otro teléfono borra aquí, y no vuelve a subirse', () {
       final result = reconcileRecords(
-        local: {'a': LocalRecord(const {'text': 'x'}, t1)},
+        local: {
+          'a': LocalRecord(const {'text': 'x'}, t1)
+        },
         ledger: {'a': LedgerEntry(updatedAt: t1)},
         remote: [SyncRecord(key: 'a', data: null, updatedAt: t2)],
       );
@@ -67,7 +85,9 @@ void main() {
       final result = reconcileRecords(
         local: const {},
         ledger: {'a': LedgerEntry(updatedAt: t3, deleted: true)},
-        remote: [SyncRecord(key: 'a', data: const {'text': 'x'}, updatedAt: t2)],
+        remote: [
+          SyncRecord(key: 'a', data: const {'text': 'x'}, updatedAt: t2)
+        ],
       );
       expect(result.live, isEmpty);
       expect(result.toPush.single.isDeleted, isTrue);
@@ -76,7 +96,9 @@ void main() {
 
     test('volver a guardar algo borrado lo recupera', () {
       final result = reconcileRecords(
-        local: {'a': LocalRecord(const {'text': 'otra vez'}, t1)},
+        local: {
+          'a': LocalRecord(const {'text': 'otra vez'}, t1)
+        },
         ledger: {'a': LedgerEntry(updatedAt: t3)},
         remote: [SyncRecord(key: 'a', data: null, updatedAt: t2)],
       );
@@ -86,9 +108,13 @@ void main() {
 
     test('el orden de las claves del JSON no cuenta como cambio', () {
       final result = reconcileRecords(
-        local: {'a': LocalRecord(const {'x': 1, 'y': 2}, t1)},
+        local: {
+          'a': LocalRecord(const {'x': 1, 'y': 2}, t1)
+        },
         ledger: {'a': LedgerEntry(updatedAt: t1)},
-        remote: [SyncRecord(key: 'a', data: const {'y': 2, 'x': 1}, updatedAt: t1)],
+        remote: [
+          SyncRecord(key: 'a', data: const {'y': 2, 'x': 1}, updatedAt: t1)
+        ],
       );
       expect(result.localChanged, isFalse);
       expect(result.toPush, isEmpty);
@@ -96,9 +122,13 @@ void main() {
 
     test('con merge, combina en vez de elegir uno', () {
       final result = reconcileRecords(
-        local: {'p': LocalRecord(const {'n': 5}, t1)},
+        local: {
+          'p': LocalRecord(const {'n': 5}, t1)
+        },
         ledger: const {},
-        remote: [SyncRecord(key: 'p', data: const {'n': 3}, updatedAt: t2)],
+        remote: [
+          SyncRecord(key: 'p', data: const {'n': 3}, updatedAt: t2)
+        ],
         merge: (a, b) => {'n': (a['n'] as int) + (b['n'] as int)},
         now: t3,
       );

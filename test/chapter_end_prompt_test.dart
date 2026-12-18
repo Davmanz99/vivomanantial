@@ -89,8 +89,7 @@ void main() {
     final container = await _openReader(tester, book: 'Génesis', chapter: 1);
     addTearDown(container.dispose);
 
-    expect(find.text('Marcar como leído'), findsNothing,
-        reason: 'no debería verse antes de terminar de leer');
+    expect(find.text('Marcar como leído'), findsNothing, reason: 'no debería verse antes de terminar de leer');
 
     await _scrollToEnd(tester);
 

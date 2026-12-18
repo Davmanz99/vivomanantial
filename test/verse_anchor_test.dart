@@ -112,8 +112,7 @@ void main() {
 
       expect(_verse(_verse25), findsOneWidget);
       expect(_isOnScreen(tester, _verse(_verse25)), isTrue);
-      expect(_verse(_verse1), findsNothing,
-          reason: 'la vista debería haber pasado el principio del capítulo');
+      expect(_verse(_verse1), findsNothing, reason: 'la vista debería haber pasado el principio del capítulo');
     });
 
     testWidgets('marks the verse so it can be picked out of the chapter', (tester) async {

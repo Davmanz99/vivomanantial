@@ -49,10 +49,7 @@ void main() {
 
         // Every non-blank line in these files is one verse, so anything the
         // parser drops shows up as a shortfall here.
-        final written = const LineSplitter()
-            .convert(raw)
-            .where((line) => line.trim().isNotEmpty)
-            .length;
+        final written = const LineSplitter().convert(raw).where((line) => line.trim().isNotEmpty).length;
 
         expect(
           parseBibleVerseLines(raw).length,

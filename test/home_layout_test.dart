@@ -46,8 +46,7 @@ Future<void> pumpHome(
     ProviderScope(
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
       child: MediaQuery(
-        data: MediaQueryData.fromView(tester.view)
-            .copyWith(textScaler: TextScaler.linear(textScale)),
+        data: MediaQueryData.fromView(tester.view).copyWith(textScaler: TextScaler.linear(textScale)),
         child: const VivoManantialApp(),
       ),
     ),
@@ -163,13 +162,8 @@ void main() {
 
   group('the class the home points at', () {
     test('is the next one still to come, not the first in the file', () {
-      final lessons = [
-        _lesson('03 marzo 2025'),
-        _lesson('10 agosto 2026'),
-        _lesson('06 agosto 2026')
-      ];
-      expect(
-          pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4))!.date, '06 agosto 2026');
+      final lessons = [_lesson('03 marzo 2025'), _lesson('10 agosto 2026'), _lesson('06 agosto 2026')];
+      expect(pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4))!.date, '06 agosto 2026');
     });
 
     test('falls back to the most recent one when the curriculum ran out', () {
@@ -182,8 +176,7 @@ void main() {
 
     test('a class dated today still counts as upcoming', () {
       final lessons = [_lesson('04 agosto 2026'), _lesson('11 agosto 2026')];
-      expect(pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4, 23))!.date,
-          '04 agosto 2026');
+      expect(pickUpcoming(lessons, (l) => l.date, now: DateTime(2026, 8, 4, 23))!.date, '04 agosto 2026');
     });
   });
 }
