@@ -5,7 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import 'providers/quiz_providers.dart';
 
-/// The in-app route a quiz QR link — or a shared service's link — stands
+/// The in-app route a quiz QR link — or the link of a service
+/// someone shared or sent — stands
 /// for, or null for any other link.
 ///
 /// The QR codes point at the web version, so they work for anyone with a
@@ -19,7 +20,8 @@ String? quizRouteFromLink(Uri link) {
     return null;
   }
   final route = link.fragment;
-  if (!route.startsWith('/unirse') && !route.startsWith('/compartido/')) return null;
+  const prefixes = ['/unirse', '/compartido/', '/recibir/'];
+  if (!prefixes.any(route.startsWith)) return null;
   return route;
 }
 

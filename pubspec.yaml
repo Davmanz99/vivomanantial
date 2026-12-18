@@ -26,6 +26,9 @@ dependencies:
   # stand up with a phone in their hand.
   pdf: ^3.11.0
   printing: ^5.13.0
+  # Compresses a service into the link it is sent with; already pulled in by
+  # pdf, and unlike dart:io's gzip it also works on the web.
+  archive: ^4.0.0
   speech_to_text: ^7.5.0
   supabase_flutter: ^2.18.3
   qr_flutter: ^4.1.0

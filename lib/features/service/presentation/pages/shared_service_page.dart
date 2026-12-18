@@ -78,14 +78,14 @@ class _SharedServicePageState extends ConsumerState<SharedServicePage> {
       ),
       body: switch (async) {
         _ when shared != null => _SharedOrderView(shared: shared, code: widget.code),
-        AsyncError(:final error) => _Message(
+        AsyncError(:final error) => SharedServiceMessage(
             icon: Icons.cloud_off_outlined,
             text: error is SharedServiceFailure
                 ? error.message
                 : 'No se pudo abrir el culto compartido.',
             onRetry: () => ref.invalidate(sharedServiceProvider(widget.code)),
           ),
-        AsyncData() => const _Message(
+        AsyncData() => const SharedServiceMessage(
             icon: Icons.link_off,
             text: 'Este culto ya no está compartido. Pídele a quien lo preparó un enlace nuevo.',
           ),
@@ -153,14 +153,15 @@ class _SharedOrderView extends StatelessWidget {
             child: Text('Todavía no tiene nada. Aparecerá aquí cuando lo preparen.'),
           ),
         for (var index = 0; index < items.length; index++)
-          _SharedRow(item: items[index], index: index),
+          SharedServiceRow(item: items[index], index: index),
       ],
     );
   }
 }
 
-class _SharedRow extends StatelessWidget {
-  const _SharedRow({required this.item, required this.index});
+/// One point of a service that came from someone else: read-only.
+class SharedServiceRow extends StatelessWidget {
+  const SharedServiceRow({required this.item, required this.index, super.key});
 
   final ServiceItem item;
   final int index;
@@ -210,8 +211,9 @@ class _SharedRow extends StatelessWidget {
   }
 }
 
-class _Message extends StatelessWidget {
-  const _Message({required this.icon, required this.text, this.onRetry});
+/// What a service that cannot be shown says instead.
+class SharedServiceMessage extends StatelessWidget {
+  const SharedServiceMessage({required this.icon, required this.text, this.onRetry, super.key});
 
   final IconData icon;
   final String text;

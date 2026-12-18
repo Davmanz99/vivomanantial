@@ -2,20 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/services/share_service.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../shared/widgets/app_back_button.dart';
 import '../../domain/entities/service_item.dart';
 import '../../domain/entities/service_order.dart';
 import '../print/print_service_sheet.dart';
 import '../providers/service_order_providers.dart';
-import '../widgets/share_with_team_sheet.dart';
+import '../widgets/send_service_sheet.dart';
 import 'pulpit_page.dart';
 import 'service_point_editor_page.dart';
 import '../../../../shared/widgets/scroll_away_header.dart';
 
-/// What the order screen's overflow menu offers, beyond the PDF.
-enum _OrderAction { rename, team, share, delete }
+/// What the order screen's overflow menu offers, beyond the PDF and sending it.
+enum _OrderAction { rename, delete }
 
 /// The order of service: everything the meeting will go through, in the order
 /// it will happen, built beforehand and run from the platform.
@@ -53,15 +52,15 @@ class ServiceOrderPage extends ConsumerWidget {
                 heading: book.current.name,
               ),
             ),
+          IconButton(
+            icon: const Icon(Icons.send_outlined),
+            tooltip: 'Enviar a alguien',
+            onPressed: () => SendServiceSheet.show(context, book.current),
+          ),
           PopupMenuButton<_OrderAction>(
             tooltip: 'Más opciones',
             onSelected: (action) => switch (action) {
               _OrderAction.rename => _rename(context, controller, book.current),
-              _OrderAction.team => ShareWithTeamSheet.show(context, book.current),
-              _OrderAction.share => ShareService.share(
-                  serviceOrderAsText(items),
-                  subject: book.current.name,
-                ),
               _OrderAction.delete => _confirmDelete(context, controller, book.current),
             },
             itemBuilder: (context) => [
@@ -73,23 +72,6 @@ class ServiceOrderPage extends ConsumerWidget {
                   contentPadding: EdgeInsets.zero,
                 ),
               ),
-              const PopupMenuItem(
-                value: _OrderAction.team,
-                child: ListTile(
-                  leading: Icon(Icons.group_outlined),
-                  title: Text('Compartir con el equipo'),
-                  contentPadding: EdgeInsets.zero,
-                ),
-              ),
-              if (items.isNotEmpty)
-                const PopupMenuItem(
-                  value: _OrderAction.share,
-                  child: ListTile(
-                    leading: Icon(Icons.share_outlined),
-                    title: Text('Compartir como texto'),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                ),
               const PopupMenuItem(
                 value: _OrderAction.delete,
                 child: ListTile(

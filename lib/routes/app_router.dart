@@ -24,6 +24,7 @@ import '../features/lessons/presentation/pages/lesson_detail_page.dart';
 import '../features/lessons/presentation/pages/lesson_list_page.dart';
 import '../features/presenter/presentation/pages/presenter_page.dart';
 import '../features/service/presentation/pages/pulpit_page.dart';
+import '../features/service/presentation/pages/received_service_page.dart';
 import '../features/service/presentation/pages/service_order_page.dart';
 import '../features/service/presentation/pages/shared_service_page.dart';
 import '../features/service/presentation/pages/service_point_editor_page.dart';
@@ -105,6 +106,11 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/compartido/:code',
       builder: (context, state) => SharedServicePage(code: state.pathParameters['code']!),
+    ),
+    // A copy of a service someone sent: the whole order rides in the link.
+    GoRoute(
+      path: '/recibir/:data',
+      builder: (context, state) => ReceivedServicePage(data: state.pathParameters['data']!),
     ),
     GoRoute(
       path: ServiceOrderPage.route,
