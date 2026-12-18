@@ -1,5 +1,7 @@
 #include "win32_window.h"
 
+#include <algorithm>
+
 #include <dwmapi.h>
 #include <flutter_windows.h>
 
@@ -134,10 +136,26 @@ bool Win32Window::Create(const std::wstring& title,
   UINT dpi = FlutterDesktopGetDpiForMonitor(monitor);
   double scale_factor = dpi / 96.0;
 
+  // Keep the whole window inside the monitor's work area. On a 1280x720
+  // screen (a laptop at 150 %) the default size reached under the taskbar,
+  // and the bottom of every panel was hidden behind it.
+  int x = Scale(origin.x, scale_factor);
+  int y = Scale(origin.y, scale_factor);
+  int width = Scale(size.width, scale_factor);
+  int height = Scale(size.height, scale_factor);
+  MONITORINFO monitor_info = {sizeof(MONITORINFO)};
+  if (GetMonitorInfo(monitor, &monitor_info)) {
+    const RECT& work = monitor_info.rcWork;
+    width = (std::min)(width, static_cast<int>(work.right - work.left));
+    height = (std::min)(height, static_cast<int>(work.bottom - work.top));
+    x = (std::max)(static_cast<int>(work.left),
+                   (std::min)(x, static_cast<int>(work.right) - width));
+    y = (std::max)(static_cast<int>(work.top),
+                   (std::min)(y, static_cast<int>(work.bottom) - height));
+  }
+
   HWND window = CreateWindow(
-      window_class, title.c_str(), WS_OVERLAPPEDWINDOW,
-      Scale(origin.x, scale_factor), Scale(origin.y, scale_factor),
-      Scale(size.width, scale_factor), Scale(size.height, scale_factor),
+      window_class, title.c_str(), WS_OVERLAPPEDWINDOW, x, y, width, height,
       nullptr, nullptr, GetModuleHandle(nullptr), this);
 
   if (!window) {

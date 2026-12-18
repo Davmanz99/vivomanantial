@@ -22,6 +22,7 @@ import '../features/hymnal/presentation/pages/hymn_list_page.dart';
 import '../features/lessons/domain/entities/lesson.dart';
 import '../features/lessons/presentation/pages/lesson_detail_page.dart';
 import '../features/lessons/presentation/pages/lesson_list_page.dart';
+import '../features/presenter/presentation/pages/presenter_page.dart';
 import '../features/service/presentation/pages/pulpit_page.dart';
 import '../features/service/presentation/pages/service_order_page.dart';
 import '../features/service/presentation/pages/shared_service_page.dart';
@@ -68,6 +69,10 @@ final appRouter = GoRouter(
       ],
     ),
     GoRoute(path: '/settings', builder: (context, state) => const SettingsPage()),
+    // The projection console, for the computer running the screens. Left out
+    // of the web version altogether: a browser cannot run its server.
+    if (!kIsWeb)
+      GoRoute(path: PresenterPage.route, builder: (context, state) => const PresenterPage()),
     GoRoute(path: AccountPage.route, builder: (context, state) => const AccountPage()),
     GoRoute(path: '/saved', builder: (context, state) => const SavedItemsPage()),
     GoRoute(path: '/games', builder: (context, state) => const GamesHubPage()),

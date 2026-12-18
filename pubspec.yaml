@@ -29,6 +29,9 @@ dependencies:
   speech_to_text: ^7.5.0
   supabase_flutter: ^2.18.3
   qr_flutter: ^4.1.0
+  # The QR drawn on the projector for the room to scan; already pulled in
+  # by qr_flutter, named here because the cast server uses it directly.
+  qr: ^3.0.2
   app_links: ^7.2.2
   url_launcher: ^6.3.1
 
@@ -54,5 +57,3 @@ flutter:
     - assets/strong/dict/
     - assets/strong/libros/
     - assets/icon.png
-
-

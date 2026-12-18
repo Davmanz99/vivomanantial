@@ -11,6 +11,7 @@ import '../../../bible/presentation/widgets/reading_plan_card.dart';
 import '../../../daily_verse/presentation/widgets/daily_verse_card.dart';
 import '../../../favorites/presentation/providers/saved_items_providers.dart';
 import '../../../games/presentation/widgets/daily_challenge_card.dart';
+import '../../../presenter/presentation/pages/presenter_page.dart';
 import '../../../service/presentation/pages/service_order_page.dart';
 import '../../../service/presentation/providers/service_order_providers.dart';
 import '../../../quizzes/presentation/widgets/pending_quiz_join.dart';
@@ -47,6 +48,14 @@ class HomePage extends ConsumerWidget {
           appBar: AppBar(
             title: const Text('Vivo Manantial'),
             actions: [
+              // Only where a projector can be driven from: the computer at
+              // the back of the church, not a phone.
+              if (presenterSupported)
+                IconButton(
+                  icon: const Icon(Icons.cast_rounded),
+                  tooltip: 'Proyección',
+                  onPressed: () => context.push(PresenterPage.route),
+                ),
               IconButton(
                 icon: Badge(
                   isLabelVisible: serviceCount > 0,
