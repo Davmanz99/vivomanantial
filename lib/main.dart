@@ -15,6 +15,7 @@ import 'features/service/presentation/providers/shared_service_providers.dart';
 import 'features/settings/presentation/providers/notification_providers.dart';
 import 'features/settings/presentation/providers/settings_providers.dart';
 import 'features/splash/presentation/widgets/splash_gate.dart';
+import 'features/sync/account_signal.dart';
 import 'features/sync/record_sync.dart';
 import 'routes/accessible_router.dart';
 import 'routes/app_router.dart';
@@ -68,6 +69,10 @@ Future<void> bootstrap({bool forceLargePrint = false}) async {
     // Read once so it lives for the whole run: it republishes a shared
     // service whenever it changes, from whichever screen changed it.
     container.read(sharedServicesProvider);
+    // Hears, for as long as the app is open, what the same account changes on
+    // its other devices. Listened to rather than read, so that signing in or
+    // out later opens or closes it.
+    container.listen(accountSignalProvider, (_, __) {}, fireImmediately: true);
     // Back in the foreground: pick up what was done on other devices.
     AppLifecycleListener(
       onResume: () => container.read(syncTriggerProvider.notifier).state++,

@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show Supabase;
 
 import '../auth/presentation/providers/auth_providers.dart';
 import '../settings/presentation/providers/settings_providers.dart';
+import 'account_signal.dart';
 import 'data/user_records_remote_data_source.dart';
 import 'domain/sync_record.dart';
 
@@ -22,16 +23,22 @@ class RecordSync {
     required SharedPreferences prefs,
     required this.kind,
     UserRecordsRemoteDataSource? remote,
+    void Function(String kind)? announce,
   })  : _prefs = prefs,
-        _remote = remote;
+        _remote = remote,
+        _announce = announce;
 
   final SharedPreferences _prefs;
   final UserRecordsRemoteDataSource? _remote;
   final String kind;
 
+  /// Called once a change made here has reached the account.
+  final void Function(String kind)? _announce;
+
   Map<String, LedgerEntry>? _ledger;
   DateTime? _lastSync;
   Future<void>? _running;
+  bool _again = false;
 
   /// Absent in a build without a backend.
   bool get canSync => _remote != null;
@@ -93,6 +100,7 @@ class RecordSync {
     if (userId == null || remote == null) return;
     try {
       await remote.upsert(userId, kind, records);
+      _announce?.call(kind);
     } catch (error) {
       debugPrint('No se pudo enviar "$kind": $error');
     }
@@ -103,7 +111,7 @@ class RecordSync {
   /// [snapshot] is read *after* the account answers, so anything the reader
   /// changed while waiting is part of the merge; [apply] is then called in
   /// the same breath with what the device should hold, only if it changed.
-  /// With [force] false, skips a sync done less than a minute ago.
+  /// With [force] false, skips a sync done a moment ago.
   Future<void> sync(
     String userId, {
     required Map<String, LocalRecord> Function() snapshot,
@@ -112,12 +120,30 @@ class RecordSync {
     bool force = true,
   }) {
     final last = _lastSync;
-    if (!force && last != null && DateTime.now().difference(last) < const Duration(minutes: 1)) {
+    if (!force && last != null && DateTime.now().difference(last) < const Duration(seconds: 10)) {
       return Future.value();
     }
     // One at a time: two overlapping syncs would each push what the other
-    // is about to fetch.
-    return _running ??= _sync(userId, snapshot, apply, merge).whenComplete(() => _running = null);
+    // is about to fetch. One asked for meanwhile runs right after, because
+    // the one under way may have read the account before the change.
+    if (_running case final running?) {
+      _again = _again || force;
+      return running;
+    }
+    return _running = _syncUntilSettled(userId, snapshot, apply, merge)
+        .whenComplete(() => _running = null);
+  }
+
+  Future<void> _syncUntilSettled(
+    String userId,
+    Map<String, LocalRecord> Function() snapshot,
+    void Function(Map<String, Map<String, dynamic>> live) apply,
+    RecordMerge? merge,
+  ) async {
+    do {
+      _again = false;
+      await _sync(userId, snapshot, apply, merge);
+    } while (_again);
   }
 
   Future<void> _sync(
@@ -154,6 +180,7 @@ final recordSyncProvider = Provider.family<RecordSync, String>((ref, kind) {
     remote: ref.watch(supabaseReadyProvider)
         ? UserRecordsRemoteDataSource(Supabase.instance.client)
         : null,
+    announce: (kind) => ref.read(accountSignalProvider)?.announce(kind),
   );
 });
 
@@ -182,8 +209,9 @@ mixin SyncedRecords<S> on Notifier<S> {
 
   RecordSync get recordSync => ref.read(recordSyncProvider(syncKind));
 
-  /// Call from `build`: syncs on launch when signed in, on signing in, and
-  /// when the app returns to the foreground.
+  /// Call from `build`: syncs on launch when signed in, on signing in, when
+  /// the app returns to the foreground, and when another device says it
+  /// changed something.
   void watchAccount() {
     _syncDisposed = false;
     ref.onDispose(() => _syncDisposed = true);
@@ -191,6 +219,7 @@ mixin SyncedRecords<S> on Notifier<S> {
       if (next != null && next.id != previous?.id) unawaited(_syncNow(force: true));
     }, fireImmediately: true);
     ref.listen(syncTriggerProvider, (_, __) => unawaited(_syncNow(force: false)));
+    ref.listen(remoteChangeProvider(syncKind), (_, __) => unawaited(_syncNow(force: true)));
   }
 
   Future<void> _syncNow({required bool force}) async {
