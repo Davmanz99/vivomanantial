@@ -287,7 +287,7 @@
 (26, 14, 20, 'y estuviesen en medio de ella Noé, Daniel y Job, vivo yo, dice Jehová el Señor, no librarían a hijo ni a hija; ellos por su justicia librarían solamente sus propias vidas.'),
 (26, 14, 21, 'Por lo cual así ha dicho Jehová el Señor:  ¿Cuánto más cuando yo enviare contra Jerusalén mis cuatro juicios terribles, espada, hambre, fieras y pestilencia, para cortar de ella hombres y bestias?'),
 (26, 14, 22, 'Sin embargo, he aquí quedará en ella un remanente, hijos e hijas, que serán llevados fuera; he aquí que ellos vendrán a vosotros, y veréis su camino y sus hechos, y seréis consolados del mal que hice venir sobre Jerusalén, de todas las cosas que traje sobre ella.'),
-(26, 14, 23, 'Y os consolarán cuando viereis su camino y sus hechos, y conoceréis que no sin causa hice todo lo que he hecho en ella, dice Jehová el Señor.itulo'),
+(26, 14, 23, 'Y os consolarán cuando viereis su camino y sus hechos, y conoceréis que no sin causa hice todo lo que he hecho en ella, dice Jehová el Señor.'),
 (26, 15, 1, 'Vino a mí palabra de Jehová, diciendo:'),
 (26, 15, 2, 'Hijo de hombre,  ¿qué es la madera de la vid más que cualquier otra madera?  ¿Qué es el sarmiento entre los árboles del bosque?'),
 (26, 15, 3, '¿Tomarán de ella madera para hacer alguna obra?  ¿Tomarán de ella una estaca para colgar en ella alguna cosa?'),
