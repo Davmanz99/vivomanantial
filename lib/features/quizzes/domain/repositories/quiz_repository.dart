@@ -62,5 +62,8 @@ abstract class LiveSessionRepository {
   /// Moves the game one step on (organizer only).
   Future<LiveSession> advance(String sessionId);
 
+  /// Opens the next question for [userId] alone (organizer only).
+  Future<LiveSession> askPlayer(String sessionId, String userId);
+
   Future<void> finish(String sessionId);
 }

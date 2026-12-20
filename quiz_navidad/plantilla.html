@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de Navidad</title>
+<style>
+:root{--fondo:#0d2b22;--panel:#153c30;--linea:#2c5c4b;--texto:#fbf6e9;--suave:#b5cbbf;--oro:#f2c14e;--rojo:#c8373f;--bien:#3fae6b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--fondo);color:var(--texto);font-family:"Segoe UI",system-ui,sans-serif;font-size:clamp(16px,min(1.5vw,2.6vh),28px);line-height:1.35}
+main{max-width:1500px;margin:0 auto;padding:2vh 4vw;min-height:100vh;display:flex;flex-direction:column;gap:1.8vh}
+h1{font-family:Georgia,serif;font-size:clamp(26px,min(3.2vw,5.4vh),64px);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:1.15em;margin:0}
+p{margin:0}.suave{color:var(--suave)}
+button{font:inherit;color:inherit;border:2px solid var(--linea);background:var(--panel);border-radius:14px;padding:.6em 1em;cursor:pointer}
+button:hover{border-color:var(--oro)}button:focus-visible,input:focus-visible{outline:4px solid var(--oro);outline-offset:3px}
+.principal{background:var(--oro);color:#2a1d00;border-color:var(--oro);font-weight:700}
+input{font:inherit;width:100%;min-width:0;padding:.45em .6em;border-radius:10px;border:2px solid var(--linea);background:#0a221b;color:inherit}
+.fila{display:flex;gap:1em;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1em}
+.tarjeta{background:var(--panel);border:2px solid var(--linea);border-radius:18px;padding:1em;display:flex;flex-direction:column;gap:.7em}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(max(300px,40%),100%),1fr));gap:1em}
+.op{display:flex;gap:.8em;align-items:center;background:var(--panel);border:3px solid var(--linea);border-radius:16px;padding:.8em 1em;font-size:1.3em;font-weight:600}
+.op b{color:var(--oro)}
+.op.bien{background:var(--bien);border-color:#fff;color:#04200f}.op.bien b{color:#04200f}.op.no{opacity:.35}
+.reloj{font-size:2.4em;font-weight:800;font-variant-numeric:tabular-nums;min-width:2.2em;text-align:center}
+.reloj.poco{color:#ff8b8f}
+.equipos{display:flex;flex-wrap:wrap;gap:.7em}
+.equipo{flex:1 1 170px;display:flex;justify-content:space-between;gap:.6em;text-align:left}
+.equipo.marca{background:var(--bien);border-color:#fff;color:#04200f;font-weight:700}
+.equipo span{overflow-wrap:anywhere}
+.foto{display:block;height:25vh;max-width:100%;border-radius:18px;align-self:center}
+.pistas{display:grid;gap:1.6vh;text-align:center}
+.pista{font-family:Georgia,serif;font-size:clamp(30px,5vw,84px);line-height:1.15;background:var(--panel);border:3px solid var(--linea);border-radius:18px;padding:.15em .4em;overflow-wrap:anywhere}
+.pista:last-child{border-color:var(--oro);color:var(--oro)}
+.pie{margin-top:auto}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DATOS = /*DATOS*/;
+const CLAVE = 'quiz-navidad-v1', PUNTOS = 100;
+const inicial = () => ({equipos:['Estrellas','Pastores','Magos'].map(n=>({n,pts:0,total:0})), jugadas:[], desempate:0, usados:[]});
+let E = inicial();
+try { E = Object.assign(E, JSON.parse(localStorage.getItem(CLAVE)||'{}')); } catch {}
+let J = null, timer = null;
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch {} };
+const app = document.getElementById('app');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const on = (sel, ev, fn) => app.querySelectorAll(sel).forEach(e => e.addEventListener(ev, () => fn(e)));
+const orden = () => [...E.equipos].sort((a,b)=>b.pts-a.pts);
+
+function inicio() {
+  clearInterval(timer); J = null;
+  app.innerHTML = `<div><h1>Quiz de Navidad</h1><p class="suave">Escribe los equipos y elige una sesión.</p></div>
+  <section class="tarjeta"><div class="fila"><h2>Equipos</h2><div><button id="menos">Quitar</button> <button id="mas">Agregar</button></div></div>
+  <div class="rejilla">${E.equipos.map((q,i)=>`<label>Equipo ${i+1} <span class="suave">· ${q.total} en total</span><input maxlength="24" data-eq="${i}" value="${esc(q.n)}"></label>`).join('')}</div></section>
+  <section class="rejilla">${DATOS.sesiones.map((s,i)=>`<div class="tarjeta"><h2>${esc(s.titulo)}</h2>
+    <p class="suave">${esc(s.nivel)}<br>${s.preguntas.length} preguntas, ${s.segundos} segundos cada una${E.jugadas.includes(i)?'<br>Ya jugada ✓':''}</p>
+    <button class="principal" data-jugar="${i}">Jugar sesión ${i+1}</button></div>`).join('')}</section>
+  <section class="tarjeta"><h2>Adivina el personaje</h2><p class="suave">Sale una sola palabra. Si acierta el primer equipo que responde, gana 300 puntos. Con la segunda palabra son 200 y con la tercera, 100.</p>
+  <div class="fila"><button class="principal" data-per="navidad">Personajes de Navidad (${DATOS.personajes.navidad.length})</button><button class="principal" data-per="biblia">Toda la Biblia (10 al azar)</button></div></section>
+  <div class="fila pie"><button id="cero">Borrar puntos</button><button id="full">Pantalla completa</button></div>`;
+  on('[data-eq]','input',e=>{E.equipos[e.dataset.eq].n=e.value;guardar()});
+  on('#mas','click',()=>{if(E.equipos.length<8)E.equipos.push({n:'Equipo '+(E.equipos.length+1),pts:0,total:0});guardar();inicio()});
+  on('#menos','click',()=>{if(E.equipos.length>2)E.equipos.pop();guardar();inicio()});
+  on('#cero','click',()=>{if(confirm('¿Borrar los puntos de todas las sesiones?')){E.equipos.forEach(q=>q.pts=q.total=0);E.jugadas=[];E.desempate=0;guardar();inicio()}});
+  on('#full','click',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen());
+  on('[data-jugar]','click',e=>{E.equipos.forEach((q,i)=>{q.pts=0;q.n=q.n.trim()||'Equipo '+(i+1)});
+    const s=+e.dataset.jugar;J={s,i:0,lista:DATOS.sesiones[s].preguntas,extra:false,titulo:DATOS.sesiones[s].titulo,seg:DATOS.sesiones[s].segundos};abrir()});
+  on('[data-per]','click',e=>personajes(e.dataset.per));
+}
+
+function personajes(g) {
+  E.equipos.forEach((q,i)=>{q.pts=0;q.n=q.n.trim()||'Equipo '+(i+1)});
+  const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  let lista=DATOS.personajes[g];
+  if(g==='biblia'){ let libres=lista.filter(p=>!E.usados.includes(p[0]));
+    if(libres.length<10){E.usados=[];libres=lista}
+    lista=mezcla(libres).slice(0,10); E.usados.push(...lista.map(p=>p[0])); guardar(); } else lista=mezcla(lista);
+  J={s:g,i:0,lista,extra:false,per:true,seg:20,titulo:'Adivina el personaje'}; abrir();
+}
+const valor = () => J.per ? 300-100*(J.pista-1) : PUNTOS;
+function abrir() { J.ver=false; J.pista=1; J.marcas=new Set(); J.fin=Date.now()+J.seg*1000;
+  clearInterval(timer); timer=setInterval(reloj,200); pregunta(); }
+const quedan = () => Math.max(0, Math.ceil((J.fin-Date.now())/1000));
+function reloj() { const r=document.getElementById('reloj'); if(!r) return; const q=quedan();
+  r.textContent=q; r.classList.toggle('poco',q<=5); if(!q){ clearInterval(timer); r.textContent='¡Tiempo!'; } }
+
+function pregunta() {
+  const q=J.lista[J.i];
+  app.innerHTML = `<div class="fila"><p class="suave">${esc(J.titulo)} · ${J.extra?'Desempate':`${J.per?'Personaje':'Pregunta'} ${J.i+1} de ${J.lista.length}`}</p>
+    ${J.ver?'':`<div class="reloj" id="reloj" role="timer">${quedan()}</div>`}</div>
+  ${J.per?`<h1>${J.ver?esc(q[0]):'¿Quién es?'}</h1><div class="pistas">${q[1].slice(0,J.pista).map(p=>`<div class="pista">${esc(p)}</div>`).join('')}</div>`:`<img class="foto" alt="" src="data:image/svg+xml,${encodeURIComponent(DATOS.imagenes[q.image])}"><h1>${esc(q.prompt)}</h1>
+  <div class="ops">${q.options.map((o,k)=>`<div class="op ${J.ver?(k===q.correct_index?'bien':'no'):''}"><b>${'ABCD'[k]}</b><span>${esc(o)}</span></div>`).join('')}</div>`}
+  ${J.ver?`<p><strong>${esc(J.per?q[2]:q.reference)}</strong></p><p>${J.per?'Toca el equipo que acertó':'Toca los equipos que acertaron'} (+${valor()}):</p>`:`<p class="suave">${J.per?`Responde el primer equipo que levante la mano. Ahora vale ${valor()} puntos.`:'Cada equipo levanta su letra cuando termine el tiempo.'}</p>`}
+  <div class="equipos">${E.equipos.map((e,k)=>`<button class="equipo ${J.marcas.has(k)?'marca':''}" data-k="${k}" aria-pressed="${J.marcas.has(k)}" ${J.ver?'':'disabled'}><span>${esc(e.n)}</span><b>${e.pts+(J.marcas.has(k)?valor():0)}</b></button>`).join('')}</div>
+  <div class="fila pie"><button id="salir">Salir</button>${J.per&&!J.ver&&J.pista<3?'<button id="otra">Otra palabra</button>':''}<button class="principal" id="sig">${!J.ver?(J.per?'Mostrar personaje':'Mostrar respuesta'):J.i+1<J.lista.length?(J.per?'Siguiente personaje':'Siguiente pregunta'):'Ver resultados'}</button></div>`;
+  on('[data-k]','click',e=>{const k=+e.dataset.k;if(J.per&&!J.marcas.has(k))J.marcas.clear();J.marcas.has(k)?J.marcas.delete(k):J.marcas.add(k);pregunta()});
+  on('#salir','click',()=>{if(confirm('¿Salir de esta sesión? Se pierden sus puntos.'))inicio()});
+  on('#otra','click',()=>{J.pista++;J.fin=Date.now()+J.seg*1000;clearInterval(timer);timer=setInterval(reloj,200);pregunta()});
+  on('#sig','click',seguir);
+  if(!J.ver) reloj();
+}
+function seguir() {
+  if(!J.ver){J.ver=true;clearInterval(timer);return pregunta()}
+  J.marcas.forEach(k=>E.equipos[k].pts+=valor());
+  if(++J.i<J.lista.length) abrir(); else resultados();
+}
+function resultados() {
+  const r=orden(), empatados=r.filter(q=>q.pts===r[0].pts), empate=empatados.length>1;
+  app.innerHTML=`<h1>${empate?'¡Empate!':`¡Ganó ${esc(r[0].n)}!`}</h1>
+  <div class="tarjeta">${r.map((q,i)=>`<div class="fila"><span>${r.findIndex(x=>x.pts===q.pts)+1}.º ${esc(q.n)}</span><b>${q.pts}</b></div>`).join('')}</div>
+  ${empate?`<p>Empatados: ${empatados.map(q=>esc(q.n)).join(', ')}. Solo ellos responden el desempate.</p>`:''}
+  <div class="fila pie"><button id="volver">Terminar sesión</button>${empate?'<button class="principal" id="des">Pregunta de desempate</button>':''}</div>`;
+  on('#des','click',()=>{J.lista=[DATOS.desempates[E.desempate++%DATOS.desempates.length]];J.i=0;J.extra=true;J.per=false;abrir()});
+  on('#volver','click',()=>{E.equipos.forEach(q=>q.total+=q.pts);if(!E.jugadas.includes(J.s))E.jugadas.push(J.s);guardar();inicio()});
+}
+inicio();
+</script>
+</body>
+</html>

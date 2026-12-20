@@ -11,6 +11,39 @@ import '../../domain/repositories/quiz_repository.dart';
 /// phone's camera without installing anything.
 const quizWebAppUrl = 'https://davmanz99.github.io/vivomanantial/';
 
+/// The drawings anyone can put on a question, kept in `web/quiz/` so every
+/// version of the app shows them without carrying them.
+const quizDrawings = {
+  'angel': 'Ángel',
+  'arbol': 'Árbol',
+  'arpa': 'Arpa',
+  'camellos': 'Camellos',
+  'cantaro': 'Cántaro',
+  'casa': 'Casa',
+  'cofres': 'Cofres',
+  'columnas': 'Columnas',
+  'corona': 'Corona',
+  'cuervo': 'Cuervos',
+  'espigas': 'Espigas',
+  'hombre': 'Hombre',
+  'lampara': 'Lámpara',
+  'langosta': 'Langosta',
+  'libro': 'Libro',
+  'mudo': 'Mudo',
+  'mujer': 'Mujer',
+  'ovejas': 'Ovejas',
+  'pesebre': 'Pesebre',
+  'pregunta': 'Pregunta',
+  'pueblo': 'Pueblo',
+  'rollo': 'Rollo',
+  'templo': 'Templo',
+  'tunica': 'Túnica',
+  'viaje': 'Viaje',
+  'zarza': 'Zarza',
+};
+
+String quizDrawingUrl(String name) => '${quizWebAppUrl}quiz/$name.webp';
+
 String quizJoinRoute(String code) => '/unirse?codigo=${Uri.encodeQueryComponent(code)}';
 
 String quizJoinUrl(String code) => '$quizWebAppUrl#${quizJoinRoute(code)}';

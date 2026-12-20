@@ -144,7 +144,9 @@ class _PlaySessionPageState extends ConsumerState<PlaySessionPage> {
         final revealed = session.status == LiveStatus.reveal && question.correctIndex != null;
         final chosen = _choices[session.currentIndex];
         final secondsLeft = session.secondsLeft(DateTime.now());
-        final canAnswer = !revealed && chosen == null && secondsLeft > 0;
+        final myTurn = session.isFor(me);
+        final turn = nicknameOf(players, session.targetUserId) ?? 'otra persona';
+        final canAnswer = myTurn && !revealed && chosen == null && secondsLeft > 0;
 
         return ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
@@ -166,48 +168,59 @@ class _PlaySessionPageState extends ConsumerState<PlaySessionPage> {
               ],
             ),
             const SizedBox(height: 12),
+            if (session.targetUserId != null) ...[
+              TurnBanner(text: myTurn ? '¡Te toca a ti!' : 'Responde $turn'),
+              const SizedBox(height: 12),
+            ],
             Text(
               question.prompt,
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: scheme.onSurface),
             ),
             const SizedBox(height: 18),
-            for (var i = 0; i < question.options.length; i++) ...[
-              AnswerTile(
-                index: i,
-                text: question.options[i],
-                onTap: canAnswer ? () => _answer(session, i) : null,
-                state: revealed
-                    ? i == question.correctIndex
-                        ? AnswerTileState.correct
-                        : i == chosen
-                            ? AnswerTileState.wrong
-                            : AnswerTileState.dimmed
-                    : chosen == null
-                        ? AnswerTileState.normal
-                        : i == chosen
-                            ? AnswerTileState.chosen
-                            : AnswerTileState.dimmed,
-              ),
-              const SizedBox(height: 10),
-            ],
+            PictureAndAnswers(
+              image: question.image,
+              answers: [
+                for (var i = 0; i < question.options.length; i++)
+                  AnswerTile(
+                    index: i,
+                    text: question.options[i],
+                    onTap: canAnswer ? () => _answer(session, i) : null,
+                    state: revealed
+                        ? i == question.correctIndex
+                            ? AnswerTileState.correct
+                            : i == chosen
+                                ? AnswerTileState.wrong
+                                : AnswerTileState.dimmed
+                        : chosen == null
+                            ? AnswerTileState.normal
+                            : i == chosen
+                                ? AnswerTileState.chosen
+                                : AnswerTileState.dimmed,
+                  ),
+              ],
+            ),
             const SizedBox(height: 8),
             if (!revealed)
               Text(
-                chosen != null
-                    ? 'Respuesta enviada. Espera el resultado…'
-                    : secondsLeft == 0
-                        ? 'Se acabó el tiempo.'
-                        : 'Toca tu respuesta.',
+                !myTurn
+                    ? 'Esta pregunta es para $turn.'
+                    : chosen != null
+                        ? 'Respuesta enviada. Espera el resultado…'
+                        : secondsLeft == 0
+                            ? 'Se acabó el tiempo.'
+                            : 'Toca tu respuesta.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 15, color: scheme.onSurfaceVariant),
               )
             else ...[
               Text(
-                chosen == null
-                    ? 'No alcanzaste a responder.'
-                    : chosen == question.correctIndex
-                        ? '¡Correcto! 🎉'
-                        : 'Esta vez no.',
+                !myTurn
+                    ? 'Era el turno de $turn.'
+                    : chosen == null
+                        ? 'No alcanzaste a responder.'
+                        : chosen == question.correctIndex
+                            ? '¡Correcto! 🎉'
+                            : 'Esta vez no.',
                 textAlign: TextAlign.center,
                 style:
                     TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: scheme.onSurface),

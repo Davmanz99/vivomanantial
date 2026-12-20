@@ -328,7 +328,11 @@ class _QuestionCard extends StatelessWidget {
               onChanged: (text) => onChanged(draft.item.copyWith(prompt: text)),
             ),
           ),
-          const SizedBox(height: 4),
+          _ImageField(
+            image: item.image,
+            onChanged: (image) => onChanged(draft.item.copyWith(image: image)),
+          ),
+          const SizedBox(height: 10),
           Text(
             'Toca el círculo de la respuesta correcta.',
             style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant),
@@ -414,5 +418,96 @@ class _QuestionCard extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// The question's picture: one of the app's drawings, or a link to any other.
+class _ImageField extends StatelessWidget {
+  const _ImageField({required this.image, required this.onChanged});
+
+  final String? image;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasImage = image != null && image!.trim().isNotEmpty;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (hasImage) QuizImage(image, height: 140),
+        Wrap(
+          spacing: 8,
+          children: [
+            OutlinedButton.icon(
+              icon: const Icon(Icons.image_outlined),
+              label: Text(hasImage ? 'Cambiar imagen' : 'Agregar imagen'),
+              onPressed: () => _pick(context),
+            ),
+            if (hasImage)
+              TextButton(onPressed: () => onChanged(''), child: const Text('Quitar imagen')),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Future<void> _pick(BuildContext context) async {
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => Padding(
+        padding: EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.viewInsetsOf(context).bottom + 16),
+        child: SizedBox(
+          height: MediaQuery.sizeOf(context).height * 0.7,
+          child: Column(
+            children: [
+              TextField(
+                keyboardType: TextInputType.url,
+                maxLength: 300,
+                decoration: const InputDecoration(
+                  labelText: 'Enlace de una imagen',
+                  hintText: 'https://…',
+                  helperText: 'Pégalo y presiona Enter, o toca un dibujo.',
+                  counterText: '',
+                ),
+                onSubmitted: (link) => Navigator.pop(context, link.trim()),
+              ),
+              const SizedBox(height: 14),
+              Expanded(
+                child: GridView.extent(
+                  maxCrossAxisExtent: 190,
+                  childAspectRatio: 2,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  children: [
+                    for (final entry in quizDrawings.entries)
+                      Tooltip(
+                        message: entry.value,
+                        child: InkWell(
+                          onTap: () => Navigator.pop(context, quizDrawingUrl(entry.key)),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.network(
+                              quizDrawingUrl(entry.key),
+                              fit: BoxFit.cover,
+                              semanticLabel: entry.value,
+                              errorBuilder: (context, error, stack) =>
+                                  Center(child: Text(entry.value)),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null) onChanged(picked);
   }
 }

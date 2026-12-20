@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../auth/presentation/pages/account_page.dart';
+import '../../domain/entities/quiz.dart';
 
 /// Shown instead of a quiz screen to someone who hasn't signed in: quizzes
 /// are only for readers with an account.
@@ -261,4 +262,102 @@ Future<bool> confirmAction(
 
 void showQuizError(BuildContext context, Object error) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$error')));
+}
+
+/// The answers under the question's picture, or next to it where there is
+/// room, so a projector shows everything without scrolling.
+class PictureAndAnswers extends StatelessWidget {
+  const PictureAndAnswers({required this.image, required this.answers, super.key});
+
+  final String? image;
+  final List<Widget> answers;
+
+  @override
+  Widget build(BuildContext context) {
+    final column = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final answer in answers) ...[answer, const SizedBox(height: 10)],
+      ],
+    );
+    if (!isImageLink(image)) return column;
+
+    return LayoutBuilder(
+      builder: (context, constraints) => constraints.maxWidth >= 720
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: QuizImage(image, height: 300)),
+                const SizedBox(width: 18),
+                Expanded(child: column),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [QuizImage(image, height: 150), column],
+            ),
+    );
+  }
+}
+
+/// Says whose turn it is when a question is for one player only.
+class TurnBanner extends StatelessWidget {
+  const TurnBanner({required this.text, super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w900,
+          color: scheme.onPrimaryContainer,
+        ),
+      ),
+    );
+  }
+}
+
+/// A question's picture, or nothing when it has none or it can't be loaded.
+class QuizImage extends StatelessWidget {
+  const QuizImage(this.url, {this.height = 240, super.key});
+
+  final String? url;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isImageLink(url)) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: height),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.network(
+              url!.trim(),
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+              // Pictures from sites that don't allow being read by other
+              // pages still show on the web this way.
+              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+              errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

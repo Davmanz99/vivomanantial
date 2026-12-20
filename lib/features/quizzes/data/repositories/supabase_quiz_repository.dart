@@ -208,6 +208,15 @@ class SupabaseLiveSessionRepository implements LiveSessionRepository {
       });
 
   @override
+  Future<LiveSession> askPlayer(String sessionId, String userId) => _guard(() async {
+        final row = await _client.rpc('ask_quiz_player', params: {
+          'p_session': sessionId,
+          'p_player': userId,
+        });
+        return LiveSession.fromRow(Map<String, dynamic>.from(row as Map));
+      });
+
+  @override
   Future<void> finish(String sessionId) => _guard(() async {
         await _client.rpc('finish_quiz_session', params: {'p_session': sessionId});
       });

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -98,6 +99,23 @@ void main() {
     expect(back.options, _question.options);
     expect(back.correctIndex, 0);
     expect(back.reference, 'Génesis 6:14');
+  });
+
+  test('a picture is saved with its question, survives a change of kind, and must be https', () {
+    final item = _question.copyWith(image: quizDrawingUrl('arpa'));
+    expect(QuizItem.fromRow(item.toJson()).image, endsWith('/quiz/arpa.webp'));
+    expect(item.withKind(QuizItemKind.trueFalse).image, item.image);
+    expect(quizProblems(Quiz(title: 'x', questions: [item, item.copyWith(image: '')])), isEmpty);
+    expect(
+      quizProblems(Quiz(title: 'x', questions: [item.copyWith(image: 'foto.jpg')])),
+      ['Pregunta 1: el enlace de la imagen debe empezar con https://'],
+    );
+  });
+
+  test('every drawing offered is published with the web', () {
+    for (final name in quizDrawings.keys) {
+      expect(File('web/quiz/$name.webp').existsSync(), isTrue, reason: name);
+    }
   });
 
   test('a quiz row loads its questions in order, or only their count in lists', () {

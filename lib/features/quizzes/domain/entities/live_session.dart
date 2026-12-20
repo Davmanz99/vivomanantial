@@ -24,6 +24,7 @@ class LiveSession {
     required this.questionCount,
     required this.secondsPerQuestion,
     this.questionStartedAt,
+    this.targetUserId,
   });
 
   final String id;
@@ -42,6 +43,12 @@ class LiveSession {
 
   /// From the server's clock, when the open question started.
   final DateTime? questionStartedAt;
+
+  /// The only player who may answer the open question, or null when it is for
+  /// everyone.
+  final String? targetUserId;
+
+  bool isFor(String? userId) => targetUserId == null || targetUserId == userId;
 
   bool get isLastQuestion => currentIndex + 1 >= questionCount;
 
@@ -63,6 +70,7 @@ class LiveSession {
         questionCount: (row['question_count'] as num?)?.toInt() ?? 0,
         secondsPerQuestion: (row['seconds_per_question'] as num?)?.toInt() ?? 20,
         questionStartedAt: DateTime.tryParse(row['question_started_at'] as String? ?? ''),
+        targetUserId: row['target_user_id'] as String?,
       );
 }
 
@@ -89,6 +97,7 @@ class LiveQuestion {
     required this.prompt,
     required this.options,
     this.reference,
+    this.image,
     this.correctIndex,
   });
 
@@ -97,6 +106,7 @@ class LiveQuestion {
   final String prompt;
   final List<String> options;
   final String? reference;
+  final String? image;
   final int? correctIndex;
 
   static LiveQuestion fromJson(Map<String, dynamic> json) => LiveQuestion(
@@ -105,8 +115,17 @@ class LiveQuestion {
         prompt: json['prompt'] as String? ?? '',
         options: [for (final option in json['options'] as List? ?? const []) '$option'],
         reference: json['reference'] as String?,
+        image: json['image'] as String?,
         correctIndex: (json['correct_index'] as num?)?.toInt(),
       );
+}
+
+/// The name [userId] plays under, or null when there is no such player.
+String? nicknameOf(Iterable<LivePlayer> players, String? userId) {
+  for (final player in players) {
+    if (player.userId == userId) return player.nickname;
+  }
+  return null;
 }
 
 /// Highest score first; ties keep the order they joined in.

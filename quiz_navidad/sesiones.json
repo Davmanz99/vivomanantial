@@ -1,0 +1,80 @@
+{
+  "sesiones": [
+    {
+      "titulo": "Navidad 1: El nacimiento de Jesús",
+      "nivel": "Fácil · para toda la familia",
+      "segundos": 20,
+      "preguntas": [
+        {"img": "pueblo", "p": "¿En qué ciudad nació Jesús?", "ok": "Belén", "no": ["Nazaret", "Jerusalén", "Capernaúm"], "ref": "Mateo 2:1"},
+        {"img": "angel", "p": "¿Qué ángel le anunció a María que tendría un hijo?", "ok": "Gabriel", "no": ["Miguel", "Rafael", "La Biblia no dice su nombre"], "ref": "Lucas 1:26-27"},
+        {"img": "viaje", "p": "¿Dónde acostó María a Jesús al nacer?", "ok": "En un pesebre", "no": ["En una cuna de madera", "En una canasta", "En el templo"], "ref": "Lucas 2:7"},
+        {"img": "ovejas", "p": "¿Quiénes cuidaban sus rebaños cuando un ángel les anunció el nacimiento?", "ok": "Unos pastores", "no": ["Los magos", "Los pescadores", "Los sacerdotes"], "ref": "Lucas 2:8-11"},
+        {"img": "camellos", "p": "¿Qué guio a los magos hasta donde estaba el niño?", "ok": "Una estrella", "no": ["Una nube", "Un ángel", "Una columna de fuego"], "ref": "Mateo 2:9"},
+        {"img": "camellos", "p": "La Biblia dice que los magos eran tres.", "vf": false, "ref": "Mateo 2:1"},
+        {"img": "cofres", "p": "¿Qué regalos le dieron los magos a Jesús?", "ok": "Oro, incienso y mirra", "no": ["Oro, plata y bronce", "Pan, vino y aceite", "Perlas, incienso y miel"], "ref": "Mateo 2:11"},
+        {"img": "hombre", "p": "¿Qué oficio tenía José?", "ok": "Carpintero", "no": ["Pescador", "Pastor", "Recaudador de impuestos"], "ref": "Mateo 13:55"},
+        {"img": "pesebre", "p": "¿Qué significa el nombre «Emanuel»?", "ok": "Dios con nosotros", "no": ["Dios salva", "Príncipe de paz", "Hijo del Rey"], "ref": "Mateo 1:23"},
+        {"img": "viaje", "p": "José y María viajaron a Belén por causa de un censo.", "vf": true, "ref": "Lucas 2:3-5"}
+      ]
+    },
+    {
+      "titulo": "Navidad 2: Personajes de la Navidad",
+      "nivel": "Intermedio · jóvenes y adultos",
+      "segundos": 20,
+      "preguntas": [
+        {"img": "corona", "p": "¿Qué rey quiso matar al niño Jesús?", "ok": "Herodes", "no": ["Nabucodonosor", "Faraón", "Agripa"], "ref": "Mateo 2:13"},
+        {"img": "rollo", "p": "¿Quién ordenó el censo que llevó a José y María a Belén?", "ok": "Augusto César", "no": ["Poncio Pilato", "Tiberio César", "Herodes"], "ref": "Lucas 2:1"},
+        {"img": "mujer", "p": "¿Cómo se llamaba la madre de Juan el Bautista?", "ok": "Elisabet", "no": ["Ana", "Marta", "Salomé"], "ref": "Lucas 1:13"},
+        {"img": "templo", "p": "¿Qué le pasó a Zacarías por no creerle al ángel?", "ok": "Quedó mudo", "no": ["Quedó ciego", "Quedó cojo", "Enfermó de lepra"], "ref": "Lucas 1:20"},
+        {"img": "templo", "p": "¿Quién tomó a Jesús en sus brazos en el templo y bendijo a Dios?", "ok": "Simeón", "no": ["Zacarías", "Nicodemo", "Caifás"], "ref": "Lucas 2:25-28"},
+        {"img": "lampara", "p": "¿Qué profetisa habló del niño Jesús en el templo?", "ok": "Ana", "no": ["Débora", "Hulda", "Miriam"], "ref": "Lucas 2:36-38"},
+        {"img": "viaje", "p": "¿A qué país huyeron José, María y el niño?", "ok": "Egipto", "no": ["Siria", "Babilonia", "Persia"], "ref": "Mateo 2:13-14"},
+        {"img": "angel", "p": "Un ángel le habló a José en sueños.", "vf": true, "ref": "Mateo 1:20"},
+        {"img": "casa", "p": "¿Qué pasó cuando Elisabet oyó el saludo de María?", "ok": "El bebé saltó en su vientre", "no": ["Se desmayó", "Apareció un ángel", "Se quedó sin habla"], "ref": "Lucas 1:41"},
+        {"img": "camellos", "p": "Después de ver a Jesús, los magos volvieron a contarle a Herodes.", "vf": false, "ref": "Mateo 2:12"}
+      ]
+    },
+    {
+      "titulo": "Navidad 3: Profecías y detalles",
+      "nivel": "Difícil · la gran final",
+      "segundos": 30,
+      "preguntas": [
+        {"img": "pueblo", "p": "¿Qué profeta anunció que de Belén saldría el Señor de Israel?", "ok": "Miqueas", "no": ["Jeremías", "Malaquías", "Daniel"], "ref": "Miqueas 5:2"},
+        {"img": "rollo", "p": "¿Qué profeta anunció que la virgen concebiría y daría a luz un hijo?", "ok": "Isaías", "no": ["Ezequiel", "Joel", "Zacarías"], "ref": "Isaías 7:14"},
+        {"img": "pesebre", "p": "¿Cuál de estos nombres NO aparece en Isaías 9:6?", "ok": "Buen Pastor", "no": ["Príncipe de paz", "Dios fuerte", "Padre eterno"], "ref": "Isaías 9:6"},
+        {"img": "lampara", "p": "¿A los cuántos días fue circuncidado el niño y le pusieron por nombre Jesús?", "ok": "A los 8 días", "no": ["A los 3 días", "A los 12 días", "A los 40 días"], "ref": "Lucas 2:21"},
+        {"img": "templo", "p": "Según la ley citada en Lucas 2, ¿qué se ofrecía al presentar al niño?", "ok": "Dos tórtolas o dos palominos", "no": ["Un becerro", "Dos carneros", "Harina y aceite"], "ref": "Lucas 2:24"},
+        {"img": "casa", "p": "¿Cuánto tiempo se quedó María con Elisabet?", "ok": "Como tres meses", "no": ["Una semana", "Cuarenta días", "Un año"], "ref": "Lucas 1:56"},
+        {"img": "columnas", "p": "¿Quién gobernaba Siria cuando se hizo el censo?", "ok": "Cirenio", "no": ["Félix", "Festo", "Pilato"], "ref": "Lucas 2:2"},
+        {"img": "mujer", "p": "¿De qué tribu era la profetisa Ana?", "ok": "Aser", "no": ["Judá", "Leví", "Benjamín"], "ref": "Lucas 2:36"},
+        {"img": "corona", "p": "¿Quién reinaba en Judea cuando José volvió de Egipto?", "ok": "Arquelao", "no": ["Agripa", "Felipe", "Augusto César"], "ref": "Mateo 2:22"},
+        {"img": "libro", "p": "El Evangelio de Marcos cuenta el nacimiento de Jesús en Belén.", "vf": false, "ref": "Marcos 1:1-9"}
+      ]
+    },
+    {
+      "titulo": "Adivina el personaje con una palabra",
+      "nivel": "Una sola palabra como pista · Navidad y toda la Biblia",
+      "solo_app": true,
+      "segundos": 20,
+      "preguntas": [
+        {"img": "mudo", "p": "Pista: MUDO. ¿Quién es?", "ok": "Zacarías", "no": ["José", "Simeón", "Herodes"], "ref": "Lucas 1:20"},
+        {"img": "mujer", "p": "Pista: VIUDA. ¿Quién es?", "ok": "Ana, la profetisa", "no": ["Elisabet", "Marta", "Ester"], "ref": "Lucas 2:36-37"},
+        {"img": "langosta", "p": "Pista: LANGOSTAS. ¿Quién es?", "ok": "Juan el Bautista", "no": ["Simeón", "Pedro", "Zacarías"], "ref": "Mateo 3:4"},
+        {"img": "rollo", "p": "Pista: MENSAJERO. ¿Quién es?", "ok": "Gabriel", "no": ["Herodes", "José", "Simeón"], "ref": "Lucas 1:26"},
+        {"img": "cantaro", "p": "Pista: SIERVA. ¿Quién es?", "ok": "María", "no": ["Eva", "Ester", "Dalila"], "ref": "Lucas 1:38"},
+        {"img": "arpa", "p": "Pista: ARPA. ¿Quién es?", "ok": "David", "no": ["Moisés", "Daniel", "Pedro"], "ref": "1 Samuel 16:23"},
+        {"img": "arbol", "p": "Pista: SICÓMORO. ¿Quién es?", "ok": "Zaqueo", "no": ["Tomás", "Lázaro", "Mateo"], "ref": "Lucas 19:4"},
+        {"img": "cuervo", "p": "Pista: CUERVOS. ¿Quién es?", "ok": "Elías", "no": ["Eliseo", "Jonás", "Daniel"], "ref": "1 Reyes 17:6"},
+        {"img": "tunica", "p": "Pista: TÚNICA. ¿Quién es?", "ok": "José, hijo de Jacob", "no": ["Abraham", "Sansón", "Salomón"], "ref": "Génesis 37:3"},
+        {"img": "zarza", "p": "Pista: ZARZA. ¿Quién es?", "ok": "Moisés", "no": ["Noé", "David", "Jeremías"], "ref": "Éxodo 3:2"},
+        {"img": "espigas", "p": "Pista: ESPIGAS. ¿Quién es?", "ok": "Rut", "no": ["Ester", "Eva", "Marta"], "ref": "Rut 2:2"},
+        {"img": "pregunta", "p": "Pista: DUDA. ¿Quién es?", "ok": "Tomás", "no": ["Judas Iscariote", "Juan", "Andrés"], "ref": "Juan 20:24-25"}
+      ]
+    }
+  ],
+  "desempates": [
+    {"img": "rollo", "p": "¿Cuántas generaciones hay de Abraham a David, según Mateo?", "ok": "14", "no": ["7", "12", "40"], "ref": "Mateo 1:17"},
+    {"img": "ovejas", "p": "¿Qué fue lo primero que el ángel les dijo a los pastores?", "ok": "«No temáis»", "no": ["«Seguidme»", "«Gloria a Dios»", "«Id a Belén»"], "ref": "Lucas 2:10"},
+    {"img": "pesebre", "p": "¿Por qué debía llamarse Jesús?", "ok": "Porque salvaría a su pueblo de sus pecados", "no": ["Porque reinaría en Roma", "Porque así se llamaba su abuelo", "Porque nació en Belén"], "ref": "Mateo 1:21"}
+  ]
+}

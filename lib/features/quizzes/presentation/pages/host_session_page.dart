@@ -33,6 +33,9 @@ class _HostSessionPageState extends ConsumerState<HostSessionPage> {
   int _answered = 0;
   int? _revealedFor;
   bool _busy = false;
+
+  /// Who the next question is for; null for everyone.
+  String? _target;
   DateTime _lastPoll = DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
@@ -69,7 +72,8 @@ class _HostSessionPageState extends ConsumerState<HostSessionPage> {
     }
 
     final players = ref.read(livePlayersProvider(widget.sessionId)).valueOrNull ?? const [];
-    final everyoneAnswered = players.isNotEmpty && _answered >= players.length;
+    final expected = session.targetUserId == null ? players.length : 1;
+    final everyoneAnswered = players.isNotEmpty && _answered >= expected;
     if ((session.secondsLeft(now) == 0 || everyoneAnswered) &&
         _revealedFor != session.currentIndex) {
       _revealedFor = session.currentIndex;
@@ -78,12 +82,20 @@ class _HostSessionPageState extends ConsumerState<HostSessionPage> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _advance() async {
+  /// Opens the next question, for the chosen player or for everyone.
+  Future<void> _next(LiveSession session) =>
+      _advance(target: session.isLastQuestion ? null : _target);
+
+  Future<void> _advance({String? target}) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
-      final session = await ref.read(liveSessionRepositoryProvider)!.advance(widget.sessionId);
+      final repository = ref.read(liveSessionRepositoryProvider)!;
+      final session = target == null
+          ? await repository.advance(widget.sessionId)
+          : await repository.askPlayer(widget.sessionId, target);
       if (session.status == LiveStatus.question) {
+        _target = null;
         _answered = 0;
         _lastPoll = DateTime.fromMillisecondsSinceEpoch(0);
       }
@@ -153,7 +165,9 @@ class _HostSessionPageState extends ConsumerState<HostSessionPage> {
           quiz: quiz,
           players: players,
           busy: _busy,
-          onStart: _advance,
+          target: _target,
+          onTarget: (userId) => setState(() => _target = userId),
+          onStart: () => _next(session),
         ),
       LiveStatus.question || LiveStatus.reveal => _QuestionView(
           session: session,
@@ -161,7 +175,9 @@ class _HostSessionPageState extends ConsumerState<HostSessionPage> {
           players: players,
           answered: _answered,
           busy: _busy,
-          onAdvance: _advance,
+          target: _target,
+          onTarget: (userId) => setState(() => _target = userId),
+          onAdvance: () => session.status == LiveStatus.reveal ? _next(session) : _advance(),
         ),
       LiveStatus.finished => _Final(players: players, onClose: () => _close(session)),
     };
@@ -174,6 +190,8 @@ class _Lobby extends StatelessWidget {
     required this.quiz,
     required this.players,
     required this.busy,
+    required this.target,
+    required this.onTarget,
     required this.onStart,
   });
 
@@ -181,6 +199,8 @@ class _Lobby extends StatelessWidget {
   final Quiz quiz;
   final List<LivePlayer> players;
   final bool busy;
+  final String? target;
+  final ValueChanged<String?> onTarget;
   final VoidCallback onStart;
 
   @override
@@ -242,12 +262,13 @@ class _Lobby extends StatelessWidget {
           style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: scheme.onSurface),
         ),
         const SizedBox(height: 10),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: [for (final player in players) Chip(label: Text(player.nickname))],
-        ),
+        if (players.isNotEmpty)
+          _TargetPicker(
+            title: '¿Para quién es la primera pregunta?',
+            players: players,
+            target: target,
+            onTarget: onTarget,
+          ),
         const SizedBox(height: 24),
         FilledButton.icon(
           icon: const Icon(Icons.play_arrow),
@@ -269,6 +290,8 @@ class _QuestionView extends StatelessWidget {
     required this.players,
     required this.answered,
     required this.busy,
+    required this.target,
+    required this.onTarget,
     required this.onAdvance,
   });
 
@@ -277,6 +300,8 @@ class _QuestionView extends StatelessWidget {
   final List<LivePlayer> players;
   final int answered;
   final bool busy;
+  final String? target;
+  final ValueChanged<String?> onTarget;
   final VoidCallback onAdvance;
 
   @override
@@ -284,6 +309,7 @@ class _QuestionView extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final revealed = session.status == LiveStatus.reveal;
     final ranked = rankPlayers(players);
+    final turn = nicknameOf(players, session.targetUserId);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
@@ -308,23 +334,30 @@ class _QuestionView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
+        if (turn != null) ...[
+          TurnBanner(text: 'Responde $turn'),
+          const SizedBox(height: 12),
+        ],
         Text(
           item.prompt,
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: scheme.onSurface),
         ),
         const SizedBox(height: 18),
-        for (var i = 0; i < item.options.length; i++) ...[
-          AnswerTile(
-            index: i,
-            text: item.options[i],
-            state: !revealed
-                ? AnswerTileState.normal
-                : i == item.correctIndex
-                    ? AnswerTileState.correct
-                    : AnswerTileState.dimmed,
-          ),
-          const SizedBox(height: 10),
-        ],
+        PictureAndAnswers(
+          image: item.image,
+          answers: [
+            for (var i = 0; i < item.options.length; i++)
+              AnswerTile(
+                index: i,
+                text: item.options[i],
+                state: !revealed
+                    ? AnswerTileState.normal
+                    : i == item.correctIndex
+                        ? AnswerTileState.correct
+                        : AnswerTileState.dimmed,
+              ),
+          ],
+        ),
         if (revealed && item.reference != null) ...[
           const SizedBox(height: 4),
           Row(
@@ -341,7 +374,9 @@ class _QuestionView extends StatelessWidget {
         const SizedBox(height: 16),
         if (!revealed) ...[
           Text(
-            '$answered de ${players.length} respondieron',
+            turn != null
+                ? 'Esperando la respuesta de $turn'
+                : '$answered de ${players.length} respondieron',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 15, color: scheme.onSurfaceVariant),
           ),
@@ -362,12 +397,70 @@ class _QuestionView extends StatelessWidget {
               for (final p in ranked) (nickname: p.nickname, score: p.score, userId: p.userId),
             ],
           ),
+          if (!session.isLastQuestion) ...[
+            const SizedBox(height: 16),
+            _TargetPicker(
+              title: '¿Para quién es la siguiente?',
+              players: players,
+              target: target,
+              onTarget: onTarget,
+            ),
+          ],
           const SizedBox(height: 12),
           FilledButton(
             onPressed: busy ? null : onAdvance,
             child: Text(session.isLastQuestion ? 'Ver resultados' : 'Siguiente pregunta'),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Chips to point the next question at one player, or at everyone.
+class _TargetPicker extends StatelessWidget {
+  const _TargetPicker({
+    required this.title,
+    required this.players,
+    required this.target,
+    required this.onTarget,
+  });
+
+  final String title;
+  final List<LivePlayer> players;
+  final String? target;
+  final ValueChanged<String?> onTarget;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Column(
+      children: [
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: scheme.onSurface),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            ChoiceChip(
+              label: const Text('Todos'),
+              selected: target == null,
+              onSelected: (_) => onTarget(null),
+            ),
+            for (final player in players)
+              ChoiceChip(
+                label: Text(player.nickname),
+                selected: target == player.userId,
+                onSelected: (_) => onTarget(player.userId),
+              ),
+          ],
+        ),
       ],
     );
   }

@@ -47,6 +47,7 @@ class QuizItem {
     required this.options,
     required this.correctIndex,
     this.reference,
+    this.image,
   });
 
   /// A fresh multiple-choice question with two empty answers, the first
@@ -56,7 +57,8 @@ class QuizItem {
         prompt = '',
         options = const ['', ''],
         correctIndex = 0,
-        reference = null;
+        reference = null,
+        image = null;
 
   final QuizItemKind kind;
   final String prompt;
@@ -66,12 +68,16 @@ class QuizItem {
   /// The Bible passage the answer comes from, as written ("Juan 3:16").
   final String? reference;
 
+  /// The https address of a picture shown with the question.
+  final String? image;
+
   QuizItem copyWith({
     QuizItemKind? kind,
     String? prompt,
     List<String>? options,
     int? correctIndex,
     String? reference,
+    String? image,
   }) {
     return QuizItem(
       kind: kind ?? this.kind,
@@ -79,6 +85,7 @@ class QuizItem {
       options: options ?? this.options,
       correctIndex: correctIndex ?? this.correctIndex,
       reference: reference ?? this.reference,
+      image: image ?? this.image,
     );
   }
 
@@ -93,6 +100,7 @@ class QuizItem {
       options: kind == QuizItemKind.trueFalse ? trueFalseOptions : List.of(options),
       correctIndex: correctIndex.clamp(0, 1),
       reference: reference,
+      image: image,
     );
   }
 
@@ -102,6 +110,7 @@ class QuizItem {
         'options': [for (final option in options) option.trim()],
         'correct_index': correctIndex,
         'reference': reference?.trim() ?? '',
+        'image': image?.trim() ?? '',
       };
 
   static QuizItem fromRow(Map<String, dynamic> row) {
@@ -112,6 +121,7 @@ class QuizItem {
       options: [for (final option in row['options'] as List? ?? const []) '$option'],
       correctIndex: (row['correct_index'] as num?)?.toInt() ?? 0,
       reference: reference == null || reference.isEmpty ? null : reference,
+      image: row['image'] as String?,
     );
   }
 }
@@ -212,6 +222,12 @@ class Quiz {
   }
 }
 
+/// Whether [link] can be shown as a question's picture.
+bool isImageLink(String? link) {
+  final uri = Uri.tryParse(link?.trim() ?? '');
+  return uri != null && uri.scheme == 'https' && uri.host.isNotEmpty;
+}
+
 /// What still stops [quiz] from being played, in plain words. Empty when it
 /// is ready. A draft can be saved with any of these still open.
 List<String> quizProblems(Quiz quiz) {
@@ -229,6 +245,10 @@ List<String> quizProblems(Quiz quiz) {
     }
     if (item.correctIndex < 0 || item.correctIndex >= item.options.length) {
       problems.add('$label: marca la respuesta correcta.');
+    }
+    final image = item.image?.trim() ?? '';
+    if (image.isNotEmpty && !isImageLink(image)) {
+      problems.add('$label: el enlace de la imagen debe empezar con https://');
     }
   }
   return problems;

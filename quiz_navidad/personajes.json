@@ -1,0 +1,36 @@
+{
+  "navidad": [
+    ["María", ["Sierva", "Virgen", "Madre"], "Lucas 1:27-38"],
+    ["José, esposo de María", ["Justo", "Carpintero", "Belén"], "Mateo 1:19; 13:55"],
+    ["Herodes", ["Rey", "Engaño", "Magos"], "Mateo 2:1-16"],
+    ["Gabriel", ["Mensajero", "Ángel", "Anuncio"], "Lucas 1:26-38"],
+    ["Simeón", ["Espera", "Templo", "Brazos"], "Lucas 2:25-28"],
+    ["Ana, la profetisa", ["Ayuno", "Viuda", "Aser"], "Lucas 2:36-38"],
+    ["Zacarías", ["Incienso", "Sacerdote", "Mudo"], "Lucas 1:5-22"],
+    ["Elisabet", ["Estéril", "Parienta", "Juan"], "Lucas 1:7-60"],
+    ["Juan el Bautista", ["Langostas", "Desierto", "Jordán"], "Mateo 3:1-6"]
+  ],
+  "biblia": [
+    ["Eva", ["Costilla", "Huerto", "Fruto"], "Génesis 2–3"],
+    ["Noé", ["Lluvia", "Animales", "Arca"], "Génesis 6–8"],
+    ["Abraham", ["Estrellas", "Promesa", "Isaac"], "Génesis 15–22"],
+    ["José, hijo de Jacob", ["Túnica", "Cisterna", "Faraón"], "Génesis 37–41"],
+    ["Moisés", ["Canasta", "Zarza", "Tablas"], "Éxodo 2; 3; 34"],
+    ["Sansón", ["Miel", "Cabello", "Dalila"], "Jueces 14–16"],
+    ["Rut", ["Espigas", "Nuera", "Noemí"], "Rut 1–2"],
+    ["David", ["Arpa", "Honda", "Goliat"], "1 Samuel 16–17"],
+    ["Salomón", ["Sabiduría", "Templo", "Proverbios"], "1 Reyes 3–6"],
+    ["Elías", ["Cuervos", "Carmelo", "Torbellino"], "1 Reyes 17–18; 2 Reyes 2"],
+    ["Ester", ["Belleza", "Reina", "Mardoqueo"], "Ester 2"],
+    ["Job", ["Riquezas", "Llagas", "Paciencia"], "Job 1–2; Santiago 5:11"],
+    ["Daniel", ["Legumbres", "Oración", "Leones"], "Daniel 1; 6"],
+    ["Jonás", ["Barco", "Nínive", "Pez"], "Jonás 1–3"],
+    ["Pedro", ["Redes", "Llaves", "Gallo"], "Mateo 4; 16; 26"],
+    ["Zaqueo", ["Estatura", "Publicanos", "Sicómoro"], "Lucas 19:1-10"],
+    ["Lázaro", ["Amigo", "Betania", "Sepulcro"], "Juan 11"],
+    ["Marta", ["Quehaceres", "Afán", "María"], "Lucas 10:38-42"],
+    ["Judas Iscariote", ["Bolsa", "Monedas", "Beso"], "Juan 12:6; Mateo 26"],
+    ["Tomás", ["Ausente", "Costado", "Duda"], "Juan 20:24-29"],
+    ["Pablo", ["Tiendas", "Cartas", "Damasco"], "Hechos 9; 18"]
+  ]
+}
