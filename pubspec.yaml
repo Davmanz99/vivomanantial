@@ -45,12 +45,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_launcher_icons: ^0.14.2
   flutter_lints: ^5.0.0
 
-flutter_launcher_icons:
-  android: true
-  image_path: "assets/icon.png"
+# The launcher icons are drawn by `python tool/build_icons.py`.
 
 flutter:
   uses-material-design: true

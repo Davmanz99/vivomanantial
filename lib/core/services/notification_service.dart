@@ -46,7 +46,7 @@ class NotificationService {
     tz_data.initializeTimeZones();
 
     const settings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('@drawable/ic_notification'),
       iOS: DarwinInitializationSettings(
         // Asked for explicitly when the reader turns the reminder on, not
         // on first launch, so the prompt arrives with its reason visible.
